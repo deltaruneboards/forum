@@ -2934,7 +2934,7 @@ dl.addrules dt.floatleft {
 	color: var(--txt-color);
 	background: var(--pri-bg-color);
 	border: 1px solid #aaa;
-	box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2), 0 0px 10px rgba(0, 0, 0, 0.05) inset;
+	box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2), 0 0 10px rgba(0, 0, 0, 0.05) inset;
 }
 
 /* Styles for popup windows */
@@ -4452,27 +4452,27 @@ img.theme_thumbnail {
 img[src*="ENEMY_SILENT_BLANK.png"] {
 	width: 16px;
 	height: 16px;
-	padding: 0px;
+	padding: 0;
 	background-image: url("/assets/items/ENEMY_SILENT.png");
 }
 	
 img[src*="ENEMY_SILENT_BLANK.png"]:hover {
 	width: 16px;
 	height: 16px;
-	padding: 0px;
+	padding: 0;
 	background-image: url("/assets/items/ENEMY_SILENT_2.png");
 }
 	
 img[src*="NPC_CACTUS_BLANK.png"] {
 	width: 14px;
 	height: 16px;
-	padding: 0px;
+	padding: 0;
 	background-image: url("/assets/items/NPC_CACTUS.png");
 }
 	
 img[src*="NPC_CACTUS_BLANK.png"]:hover {
 	width: 14px;
 	height: 16px;
-	padding: 0px;
+	padding: 0;
 	background-image: url("/assets/items/NPC_CACTUS_1.png");
 }

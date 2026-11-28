@@ -240,8 +240,8 @@ form#reported_posts .bbc_table .bbc_img,
 
 .glow {
 	/* Same as above */
-	text-shadow: attr(data-color, type(<color>)) 0px 0px 2px,
-				 attr(data-color, type(<color>)) 0px 0px 6px;
+	text-shadow: attr(data-color, type(<color>)) 0 0 2px,
+				 attr(data-color, type(<color>)) 0 0 6px;
 }
 
 /* [souptable] styles */
