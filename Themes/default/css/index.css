@@ -1424,7 +1424,7 @@ ul li.greeting {
 	margin: 0;
 }
 /* Fixes for quickbuttons
-	Fix for quote on reply box */
+   Fix for quote on reply box */
 #post_modify {
 	border-radius: 4px;
 }
@@ -2794,7 +2794,7 @@ dl.addrules dt.floatleft {
 	background: #fff;
 	border: 1px solid #aaa;
 	border-radius: 4px;
-	box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2), 0 0px 10px rgba(0, 0, 0, 0.05) inset;
+	box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2), 0 0 10px rgba(0, 0, 0, 0.05) inset;
 }
 
 /* Styles for popup windows */
@@ -4051,7 +4051,7 @@ h3.profile_hd::before,
 	margin-top: 12px;
 }
 #attachment_previews {
-	 display: none;
+    display: none;
 }
 #attachment_previews div.descbox > div,
 #attachment_previews div.errorbox > div,
@@ -4219,38 +4219,4 @@ img.theme_thumbnail {
 
 #lang_main_files_list .name, #member_list .email, #approve_list .email {
 	word-break: break-word;
-}
-
-/* BBCode */
-.spoilertxt, .spoilertxt a{ 
-color: #b1b1b1 !important;
-  background-color: #b1b1b1 !important;
-}
-
-
-.spoilertxt:hover, .spoilertxt:hover a { 
-color: inherit !important;
-  background-color: inherit !important;
-}
-
-.spoilertxt > img {display: none;}
-.spoilertxt:hover > img {display: inline;}
-
-.vertical-align-top img{vertical-align: top!important;}
-.vertical-align-bottom img{vertical-align: bottom!important;}
-.vertical-align-middle img{vertical-align: middle!important;}
-
-.bgcolor {
-	padding: 5px;
-	/**
-	 * Warning: Experimental syntax: https://caniuse.com/mdn-css_types_attr_type_function
-	 * This color is set again in JavaScript just in case.
-	 */
-	background-color: attr(data-bgcolor type(<color>));
-}
-
-.glow {
-	/* Same as above */
-	text-shadow: attr(data-color, type(<color>)) 0px 0px 2px,
-				 attr(data-color, type(<color>)) 0px 0px 6px;
 }
