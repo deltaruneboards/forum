@@ -89,6 +89,7 @@ function template_html_above()
 	loadJavaScriptFile('randChar.js', ['minimize' => true]);
 	loadJavaScriptFile('bbcode.js', ['minimize' => true]);
 	loadJavaScriptFile('goHome.js', ['minimize' => true]);
+	loadJavaScriptFile('rouxls.js', ['minimize' => true]);
 	loadJavaScriptFile('specialTitles.js', ['minimize' => true]);
 	loadJavaScriptFile('freezeframe.js', ['minimize' => true]);
 	loadCSSFile('fonts.css', ['minimize' => true]);
