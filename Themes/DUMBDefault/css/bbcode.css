@@ -100,17 +100,23 @@ span[style="color: pink;"] {
 .lefttext .bbc_table,
 .lefttext .txtbox,
 .lefttext .utxtbox,
+.lefttext .videocontainer,
 .centertext .bbc_table,
 .centertext .txtbox,
-.centertext .utxtbox {
+.centertext .utxtbox,
+.centertext .videocontainer,
+.justifytext .videocontainer {
 	margin-right: auto;
 }
 .righttext .bbc_table,
 .righttext .txtbox,
 .righttext .utxtbox,
+.righttext .videocontainer,
 .centertext .bbc_table,
 .centertext .txtbox,
-.centertext .utxtbox {
+.centertext .utxtbox,
+.centertext .videocontainer,
+.justifytext .videocontainer {
 	margin-left: auto;
 }
 .bbc_table td {
@@ -176,6 +182,28 @@ form#reported_posts .bbc_table .bbc_img,
 	width: auto;
 }
 
+/* [youtube] */
+.videocontainer {
+	max-width: 560px;
+}
+.videocontainer > div {
+	position: relative;
+	padding-bottom: 56.25%;
+}
+.videocontainer iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+.videocontainer video {
+	object-fit: contain;
+	background: black;
+	max-width: 100%;
+}
+
+/* [spoilertxt] */
 .spoilertxt:not(:hover),
 .spoilertxt:not(:hover) *,
 .spoilertxt:not(:hover) a { 

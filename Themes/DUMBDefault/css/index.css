@@ -4395,37 +4395,6 @@ tr[id^='list_news_lists_'] textarea {
 	min-height: 100px;
 }
 
-/* Responsive Youtube embed */
-.videocontainer {
-	max-width: 560px;
-}
-.centertext .videocontainer,
-.justifytext .videocontainer {
-	margin: 0 auto;
-}
-.righttext .videocontainer {
-	margin: 0 0 0 auto;
-}
-.lefttext .videocontainer {
-	margin: 0 auto 0 0;
-}
-.videocontainer > div {
-	position: relative;
-	padding-bottom: 56.25%;
-}
-.videocontainer iframe {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100% !important;
-	height: 100% !important;
-}
-.videocontainer video {
-	object-fit: contain;
-	background: black;
-	max-width: 100%;
-}
-
 .backtrace:not(:last-child) {
 	padding-bottom: 0.5em;
 	border-bottom: 1px solid #ddd;
