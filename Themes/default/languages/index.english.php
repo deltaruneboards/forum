@@ -125,6 +125,7 @@ $txt['home'] = 'Home';
 $txt['page'] = 'Page';
 $txt['prev'] = 'Previous page';
 $txt['next'] = 'Next page';
+$txt['rules'] = 'Rules';
 
 $txt['lock_unlock'] = 'Lock/Unlock Topic';
 $txt['post'] = 'Post';

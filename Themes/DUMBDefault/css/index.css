@@ -2128,7 +2128,8 @@ tr.windowbg td, tr.bg td, .table_grid tr td {
 }
 /* 9th Row */
 .main_icons.languages::before,
-.main_icons.recent_posts::before {
+.main_icons.recent_posts::before,
+.main_icons.rules::before {
 	background-position: -5px -213px;
 }
 .main_icons.members_request::before {

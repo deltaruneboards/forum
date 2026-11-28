@@ -4276,7 +4276,7 @@ function obExit($header = null, $do_footer = null, $from_index = false, $from_fa
  */
 function url_image_size($url)
 {
-	global $sourcedir;
+	global $sourcedir, $txt;
 
 	// Make sure it is a proper URL.
 	$url = str_replace(' ', '%20', $url);
@@ -5588,6 +5588,11 @@ function setupMenuContext()
 						'is_last' => true,
 					)
 				),
+			),
+			'rules' => array(
+				'title' => $txt['rules'],
+				'href' =>  $scripturl . '/topic,1.0.html',
+				'show' => true,
 			),
 			'calendar' => array(
 				'title' => $txt['calendar'],
