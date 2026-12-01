@@ -53,6 +53,7 @@ class ProfileService extends BaseService implements ProfileServiceInterface
 			? $wallUserSettings
 			: $this->userSettingsRepository->getById($currentUserId);
 		$editorContext = $context['controls']['richedit'][Breeze::NAME];
+		$editorContext['sce_options']['autofocus'] = false;
 		$token = $this->security->createToken(ResponseInterface::CSRF_TOKEN_ACTION, 'get');
 
 		$this->components->loadUIVars([
