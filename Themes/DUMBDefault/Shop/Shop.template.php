@@ -115,6 +115,10 @@ function template_home()
 				</thead>
 				<tbody>
 					<tr>
+						<td><a href="/index.php?action=shop;sa=buy;cat=14">HOLIDAY</a></td>
+						<td>Happy HOLIDAYS!</td>
+					</tr>
+					<tr>
 						<td><a href="/index.php?action=shop;sa=buy;cat=2">BADGES</a></td>
 						<td>BADGES to equip.</td>
 					</tr>
