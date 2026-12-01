@@ -59,7 +59,7 @@ class WallController extends BaseController
 		if ($memberContext[$profileId]['is_banned'] && !$this->isAllowedTo(PermissionsEnum::DELETE_STATUS)) {
 			global $smcFunc;
 			$request = $smcFunc['db_query']('', '
-				SELECT reason
+				SELECT reason, expire_time
 				FROM {db_prefix}ban_groups
 				WHERE name = {string:username}
 				',
@@ -69,7 +69,12 @@ class WallController extends BaseController
 			);
 			$row = $smcFunc['db_fetch_assoc']($request);
 			$smcFunc['db_free_result']($request);
-			fatal_lang_error('Breeze_error_user_is_banned', false, [$row['reason']]);
+			$banType = empty($row['expire_time']) ? 'permanent' : 'temporary';
+			fatal_lang_error(
+				"Breeze_error_user_is_banned_$banType",
+				false,
+				[$row['reason']],
+			);
 		}
 
 		$profileSettings = $this->profileService->getUserSettings($profileId);
