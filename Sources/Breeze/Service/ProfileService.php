@@ -62,7 +62,11 @@ class ProfileService extends BaseService implements ProfileServiceInterface
 			'editorId' => Breeze::NAME,
 			'editorOptions' => $editorContext['sce_options'],
 			'editorIsRich' => $editorContext['rich_active'],
-			'currentUserAvatar' => $userInfo['avatar']['url'],
+			'currentUserAvatar' => set_avatar_data(array(
+				'filename' => $userInfo['avatar']['filename'],
+				'avatar' => $userInfo['avatar']['url'],
+				'email' => $userInfo['email'],
+			))['url'],
 			'isCurrentUserOwner' => $currentUserId === $profileId,
 			/* DUMB change: Duplicate add to buddy list button is confusing
 			'canShowAddBuddyButton' => $this->canShowAddBuddyButton($profileId, $currentUserId, $wallUserSettings),
