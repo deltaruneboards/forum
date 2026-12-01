@@ -1258,8 +1258,8 @@ body.page-width-full #footer {
 }
 section#banner_effects {
 	width:100%;
-    height:100%;
-    position:absolute;
+	height:100%;
+	position:absolute;
 }
 #snow {
 	width:100%;
@@ -4447,6 +4447,29 @@ img.theme_thumbnail {
 	align-self: center;
 	flex: 0 0 auto;
 	margin: 1px;
+}
+
+li.avatar > a, .avatar_holder {
+	display: block;
+	height: 100%;
+	position: relative;
+}
+
+.post_wrapper:has(li.avatar > a > .birthday) > .poster > h4 {
+	position: relative;
+	z-index: 1;
+}
+
+li.avatar > a > .birthday, .avatar_holder > .birthday {
+	position: absolute;
+	right: 0;
+	top: -30px;
+	transform: rotate(45deg);
+}
+
+.avatar_holder > .birthday {
+	left: 0;
+	transform: rotate(-45deg);
 }
 
 img[src*="ENEMY_SILENT_BLANK.png"] {

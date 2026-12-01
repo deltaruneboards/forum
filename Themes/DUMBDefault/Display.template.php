@@ -547,7 +547,11 @@ function template_single_post($message)
 	if (!empty($modSettings['show_user_images']) && empty($options['show_no_avatars']) && !empty($message['member']['avatar']['image']))
 		echo '
 								<li class="avatar">
-									<a href="', $message['member']['href'], '">', $message['member']['avatar']['image'], '</a>
+									<a href="', $message['member']['href'], '">',
+										$message['member']['avatar']['image'];
+	if ($message['member']['today_is_birthday'])
+		echo '<img class="birthday" src="/Themes/DUMBDefault/images/birthday.png" alt="">';
+	echo '</a>
 								</li>';
 
 

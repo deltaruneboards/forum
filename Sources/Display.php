@@ -1489,6 +1489,11 @@ function prepareDisplayContext($reset = false)
 		$memberContext[$message['id_member']]['can_view_profile'] = allowedTo('profile_view') || ($message['id_member'] == $user_info['id'] && !$user_info['is_guest']);
 		$memberContext[$message['id_member']]['is_topic_starter'] = $message['id_member'] == $context['topic_starter_id'];
 		$memberContext[$message['id_member']]['can_see_warning'] = !isset($context['disabled_fields']['warning_status']) && $memberContext[$message['id_member']]['warning_status'] && $can_view_warning;
+		if (!empty($memberContext[$message['id_member']]['birth_date'])) {
+			[$birth_year, $birth_month, $birth_day] = sscanf($memberContext[$message['id_member']]['birth_date'], '%d-%d-%d');
+			$datearray = getdate(time());
+			$memberContext[$message['id_member']]['today_is_birthday'] = $datearray['mon'] == $birth_month && $datearray['mday'] == $birth_day && $birth_year > 1004;
+		}
 		// Show the email if it's your post...
 		/* DUMB change: dont show your own email actually
 		$memberContext[$message['id_member']]['show_email'] |= ($message['id_member'] == $user_info['id']);

@@ -177,7 +177,11 @@ function template_summary()
 			</div>';
 	}
 
-	echo $context['member']['avatar']['image']. '
+	echo '<div class="avatar_holder">', $context['member']['avatar']['image'];
+	if (!empty($context['member']['today_is_birthday']))
+		echo '<img class="birthday" src="/Themes/DUMBDefault/images/birthday.png" alt="">';
+	echo '
+		</div>
 		<div class="profile_main_info">
 			<div class="username">
 				<h4 class="group-' . $context['member']['group_id'] . '">';
