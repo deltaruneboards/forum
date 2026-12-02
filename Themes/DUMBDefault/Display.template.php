@@ -549,7 +549,7 @@ function template_single_post($message)
 								<li class="avatar">
 									<a href="', $message['member']['href'], '">',
 										$message['member']['avatar']['image'];
-	if ($message['member']['today_is_birthday'])
+	if (!empty($message['member']['today_is_birthday']))
 		echo '<img class="birthday" src="/Themes/DUMBDefault/images/birthday.png" alt="">';
 	echo '</a>
 								</li>';
