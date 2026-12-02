@@ -11,6 +11,7 @@ a.tag, a.tag:visited {
 	font-weight: bold;
 	letter-spacing: 0.5px;
 	color: black;
+	overflow: unset;
 }
 
 a.tag-shipping,
