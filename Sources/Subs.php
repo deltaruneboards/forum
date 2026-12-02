@@ -8686,95 +8686,60 @@ function tokenTxtReplace($stringSubject = '')
 	return str_replace($toFind, $replaceWith, $stringSubject);
 }
 
-const CANONICAL_TAGS = [
-	// Discussion Related
-	'spoilers',
-	'shipping',
-	'headcanons',
-	'theory',
-	'analysis',
-	'meta',
-	'gameplay',
-	'discussion',
-	'off-topic',
-	'question',
-	'guide',
-	'merch',
-
-	// Creative Works
-	'art',
-	'fan-art',
-	'music',
-	'fan-music',
-	'fan-games',
-	'writing',
-	'fan-fiction',
-	'comic',
-	'gallery',
-	'animation',
-	'complete',
-	'modding',
-	'graphics',
-	'ocs',
-	'wip',
-
-	// Forum Games + Span
-	'games',
-	'testing',
-	'ama',
-	'trading',
-	'shop',
-	'blog',
-
-	// Roleplay
-	'deltarune',
-	'undertale',
-	'crossover',
-	'ooc',
-	'adventure',
-	'open',
-	'closed',
-
-	// Help and Suggestions
-	'help',
-	'bug',
-	'suggestion',
-	'resolved',
-	'to-do',
-
-	// Misc
-	'video',
-	'poll',
-	'sensitive',
-	'suggestive',
-	'flashing',
-	'contest',
-	'silly',
-	'pizza',
-	'burger',
-	'revolution',
-
-	// Staff Only
-	'news',
-	'guidelines',
-	'denied',
-	'warning',
-	'rules',
-
-	// ???
-	'au',
-	'five',
-	'pipis',
+const TAG_ALIASES = [
+	'adv' => 'adventure',
+	'ama' => 'ama',
+	'ani' => 'animation',
+	'com' => 'comic',
+	'cross' => 'crossover',
+	'dr' => 'deltarune',
+	'dis' => 'discussion',
+	'fanart' => 'fan-art',
+	'fa' => 'fan-art',
+	'fanfiction' => 'fan-fiction',
+	'ff' => 'fan-fiction',
+	'fangames' => 'fan-games',
+	'fg' => 'fan-games',
+	'fanmusic' => 'fan-music',
+	'fm' => 'fan-music',
+	'fla' => 'flashing',
+	'gal' => 'gallery',
+	'gra' => 'graphics',
+	'gui' => 'guide',
+	'hc' => 'headcanons',
+	'mod' => 'modding',
+	'mu' => 'music',
+	'offtopic' => 'off-topic',
+	'oft' => 'off-topic',
+	'qu' => 'question',
+	'res' => 'resolved',
+	'sns' => 'sensitive',
+	'ship' => 'shipping',
+	'spoiler' => 'spoilers',
+	'suggest' => 'suggestion',
+	'sug' => 'suggestive',
+	'test' => 'testing',
+	'thr' => 'theory',
+	'todo' => 'to-do',
+	'trade' => 'trading',
+	'ut' => 'undertale',
+	'vid' => 'video',
+	'wri' => 'writing',
 ];
 
 function makeThreadTag($tag, &$extraTags)
 {
 	global $scripturl;
 	$tag = htmlspecialchars(strtolower($tag));
-	if (in_array($tag, CANONICAL_TAGS)) {
-		$extraTags = "tag-$tag";
+	$search = $tag;
+
+	if (array_key_exists($tag, TAG_ALIASES)) {
+		$extraTags = 'tag-'. TAG_ALIASES[$tag];
+		$search = TAG_ALIASES[$tag];
+	} else {
+		$extraTags = 'tag-'.$tag;
 	}
-	return '<a class="threadTag tag ' . $extraTags . '" href="' . $scripturl . '?action=search2;search=' . htmlspecialchars('[' . $tag . ']') . '" title="' . $tag . '">' . $tag . '</a>';
+	return '<a class="threadTag tag ' . $extraTags . '" href="' . $scripturl . '?action=search2;search=' . htmlspecialchars('[' . $search . ']') . '" title="' . $search . '">' . $search . '</a>';
 }
 
 function makeThreadTags($title)
