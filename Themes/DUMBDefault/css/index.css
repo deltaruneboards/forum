@@ -4162,6 +4162,9 @@ h3.profile_hd::before,
 
 .button_rules.unread {
 	background-color: var(--ter-color);
+}
+.button_rules.unread a,
+.button_rules.unread a:visited {
 	color: var(--accent-label-color-ter);
 }
 /* Well some of them has different gradient effect on hover */
