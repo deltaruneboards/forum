@@ -4162,6 +4162,7 @@ h3.profile_hd::before,
 
 .button_rules.unread {
 	background-color: var(--ter-color);
+	color: var(--accent-label-color-ter);
 }
 /* Well some of them has different gradient effect on hover */
 .button:hover, #search_form .button:hover, .quickbuttons li:hover {
