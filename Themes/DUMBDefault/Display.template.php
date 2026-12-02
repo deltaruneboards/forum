@@ -542,11 +542,20 @@ function template_single_post($message)
 		echo '
 								<li class="title">', $message['member']['title'], '</li>';
 
+	$birthday_boy = false;
+	if (!empty($message["member"]["birth_date"])) {
+    	list ($birth_year, $birth_month, $birth_day) = sscanf($message["member"]['birth_date'], '%d-%d-%d');
+    	$datearray = getdate(time());
+        $birthday_boy = $datearray['mon'] == $birth_month && $datearray['mday'] == $birth_day;
+	}
+	
 	// Show the user's avatar.
 	if (!empty($modSettings['show_user_images']) && empty($options['show_no_avatars']) && !empty($message['member']['avatar']['image']))
 		echo '
-								<li class="avatar">
-									<a href="', $message['member']['href'], '">', $message['member']['avatar']['image'], '</a>
+								<li class="avatar" style="position: relative">
+									<a href="', $message['member']['href'], '">',
+									($birthday_boy ? '<img src="/assets/special/birthday.png" class="image_hat">' : ""),
+									$message['member']['avatar']['image'], '</a>
 								</li>';
 
 

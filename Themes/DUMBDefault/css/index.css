@@ -4418,6 +4418,17 @@ img.theme_thumbnail {
 	margin: 1px;
 }
 
+.image_hat {
+    position: absolute;
+    width: 30%;
+    transform: rotate(-30deg);
+    top: -40%; left: 7%;
+}
+
+.image_hat:hover {
+    opacity: 0;
+}
+
 img[src*="ENEMY_SILENT_BLANK.png"] {
 	width: 16px;
 	height: 16px;
