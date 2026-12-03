@@ -381,7 +381,6 @@ div.topic_info_grid {
 
 .topic_starter {
 	grid-area: name;
-	white-space: nowrap;
 	margin: 10px 0 0 0;
 }
 
