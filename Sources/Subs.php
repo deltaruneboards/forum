@@ -8731,15 +8731,21 @@ function makeThreadTag($tag, &$extraTags)
 {
 	global $scripturl;
 	$tag = htmlspecialchars(strtolower($tag));
-	$search = $tag;
+	$tag_array = preg_split("/[\s]/", $tag);
+	$search = '';
+	$extraTags = 'tag';
 
-	if (array_key_exists($tag, TAG_ALIASES)) {
-		$extraTags = 'tag-'. TAG_ALIASES[$tag];
-		$search = TAG_ALIASES[$tag];
-	} else {
-		$extraTags = 'tag-'.$tag;
+	foreach($tag_array as $t) {
+		if (array_key_exists($t, TAG_ALIASES)) {
+			$extraTags = $extraTags . ' tag-'. TAG_ALIASES[$t];
+			$search = $search . ' ' . TAG_ALIASES[$t];
+		} else {
+			$extraTags = $extraTags . ' tag-'.$t;
+			$search = $search . ' ' . $t;
+		}
 	}
-	return '<a class="threadTag tag ' . $extraTags . '" href="' . $scripturl . '?action=search2;search=' . htmlspecialchars('[' . $search . ']') . '" title="' . $search . '">' . $search . '</a>';
+	$search = trim($search);
+	return '<a class="threadTag ' . $extraTags . '" href="' . $scripturl . '?action=search2;search=' . htmlspecialchars('[' . $search . ']') . '" title="' . $search . '">' . $search . '</a>';
 }
 
 function makeThreadTags($title)
