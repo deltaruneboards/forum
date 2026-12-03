@@ -26,7 +26,7 @@ class Format
 	 * Format::cash()
 	 *
 	 * It gives the money a format, adding the suffix and prefix set in the admin (if)
-	 * @param int $money A string that usually includes the amount of cash/credits
+	 * @param string $money A string that usually includes the amount of cash/credits
 	 * @param bool $formal It will put the suffix at the beginning if enabled
 	 * @param bool|int $placement Will fix the format for the title placement in the posts only
 	 * @return string A text containing the specified money/string with format
@@ -60,7 +60,7 @@ class Format
 		// Item images...
 		self::$items_url = $boardurl . Shop::$itemsdir;
 
-		$formatname = '<img' . (!empty($class) ? ' class="' . $class . '" id="' . $class . '"' : ''). ' src="' . self::$items_url . $image . '" alt="' . $description . '" title="' . $description . '" style="vertical-align: middle;" />';
+		$formatname = '<img' . (!empty($class) ? ' class="' . $class . '" id="' . $class . '"' : ''). ' src="' . self::$items_url . $image . '" alt="' . $description . '" title="' . $description . '" />';
 
 		return $formatname;
 	}

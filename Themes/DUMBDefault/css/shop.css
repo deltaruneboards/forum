@@ -44,3 +44,32 @@ table.shop-items-table th {
 td.item_image img {
 	max-width: fit-content;
 }
+
+.stats {
+	padding: 5px;
+	display: flex;
+	flex-flow: row wrap;
+}
+.statsbar {
+	align-self: center;
+}
+
+.shop_buttons {
+	padding: 5px 0 5px 0;
+	text-align: right;
+}
+.shop_main .shop_buttons {
+	text-align: left;
+}
+
+.shop_top {
+	display:flex;
+	flex-flow:row wrap;
+	justify-content: space-between;
+}
+
+.shop_category_list {
+	margin: 5px 0 10px;
+	text-align: right;
+	margin-left:auto;
+}

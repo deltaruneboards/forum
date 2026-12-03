@@ -39,7 +39,7 @@ function template_shop_above()
 		<div class="clear"></div>';
 
 	echo '
-		<div class="buttonlist floatright">';
+		<div class="shop_buttons">';
 		
 	foreach ($context['shop']['tabs'] as $action => $tab)
 	{
@@ -148,11 +148,12 @@ function template_options_above()
 {
 	global $scripturl, $context, $txt;
 
+	echo '<div class="shop_top">';
 	// Tabs??
 	if (!empty($context['section_tabs']))
 	{
 		echo '
-		<div class="buttonlist floatleft">';
+		<div class="shop_buttons">';
 		
 		foreach ($context['section_tabs'] as $action => $tab)
 			echo '
@@ -166,7 +167,7 @@ function template_options_above()
 	if (!empty($context['shop_categories_list']))
 	{
 		echo '
-		<form action="'. $scripturl. $context['form_url']. '" method="post" class="floatright" style="margin: 5px 0 10px">
+		<form action="'. $scripturl. $context['form_url']. '" method="post" class="shop_category_list">
 			<select name="cat" id="cat">
 				<optgroup label="'. $txt['Shop_categories']. '">
 					<option value="-1"'. (!isset($_REQUEST['cat']) || $_REQUEST['cat'] == -1 ? ' selected="selected"' : ''). '>'. $txt['Shop_categories_all']. '</option>
@@ -183,11 +184,7 @@ function template_options_above()
 			<input class="button" type="submit" value="'. $txt['go']. '" />
 		</form>';
 	}
-
-	// Extra space when we have tabs
-	if (!empty($context['section_tabs']))
-		echo '
-	<div class="clear"></div>';
+	echo '</div>';
 }
 
 function template_options_below() {}
@@ -649,25 +646,24 @@ function template_stats()
 			continue;
 
 		$stats_content++;
-		
 		echo '
 			<div class="half_content">
 				<div class="title_bar">
 					<h4 class="titlebg">
-						<img class="centericon" src="', $settings['default_images_url'], '/icons/shop/', $stat, '.png" alt="" /> ', $txt['Shop_stats_' . $stat], '
+						<img class="centericon" src="', $settings['images_url'], '/icons/shop/', $stat, '.png" alt="" /> ', $txt['Shop_stats_' . $stat], '
 					</h4>
 				</div>
-					<dl class="stats" style="padding: 5px; display: flex; flex-wrap: wrap;">';
+					<dl class="stats">';
 
 		foreach ($block['call'] as $item)
 		{
 			echo '
-						<dt style="align-self: center;">
+						<dt>
 							', (isset($item['num']) ? (!empty($item['image']) ? ($item['image'] . ' &nbsp;') : '') . (empty($item['link']) ? 
 								$item['name'] : 
 								'<a href="' . $scripturl. '?action=profile;u=' . $item['id'] . '" style="font-weight: initial;">' . $item['name'] . '</a>') : $item['image']), '
 						</dt>
-						<dd class="statsbar', isset($item['num']) ? ' generic_bar righttext' : '', '" style="align-self: center;">';
+						<dd class="statsbar', isset($item['num']) ? ' generic_bar righttext' : '', '">';
 
 				if (!empty($item['percent']))
 					echo '
