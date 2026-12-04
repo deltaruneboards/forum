@@ -26,6 +26,10 @@ $txt['Shop_main_trade'] = 'Trade Center';
 $txt['Shop_main_games'] = 'Games Room';
 $txt['Shop_main_yourinventory'] = 'Your Inventory';
 
+// extra formatting for global seap buttons
+$txt["Shop_main_buy_display"] = "Buy (you have %d" . (!empty($modSettings['Shop_credits_suffix']) ? $modSettings['Shop_credits_suffix'] : 'Credits') .  ")";
+$txt["Shop_main_bank_display"] = "Bank (contains %d" . (!empty($modSettings['Shop_credits_suffix']) ? $modSettings['Shop_credits_suffix'] : 'Credits') . ")";
+
 // Shop Home
 $txt['Shop_user_info'] = 'User information';
 $txt['Shop_welcome_to'] = 'Seap';
