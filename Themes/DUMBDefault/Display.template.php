@@ -563,7 +563,7 @@ function template_single_post($message)
 
 		// Show the level and title
 		echo '<li class="icons">', ($message['member']['is_banned'] ?
-			'<img src="/shop_items/items/BANNED.png" alt="Banned" title="Banned">' :
+			'<img src="/Themes/DUMBDefault/images/membericons/banned.png" alt="Banned" title="Banned">' :
 			($postgroup . ' ' . $message['member']['group_icons'])), '</li>';
 	}
 
@@ -604,7 +604,6 @@ function template_single_post($message)
 		// Any custom fields for standard placement?
 		if (!empty($message['custom_fields']['standard']))
 			foreach ($message['custom_fields']['standard'] as $custom)
-				if ($custom['col_name'] !== 'cust_pronou')
 					echo '
 								<li class="custom ', $custom['col_name'], '">', $custom['title'], ': ', $custom['value'], '</li>';
 
