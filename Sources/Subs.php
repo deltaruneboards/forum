@@ -2204,6 +2204,23 @@ function parse_bbc($message, $smileys = true, $cache_id = '', $parse_tags = arra
 				'type' => 'unparsed_equals',
 				'before' => '<a href="' . $scripturl . '?action=profile;u=$1" class="mention" data-mention="$1">@',
 				'after' => '</a>',
+				'validate' => function(&$tag, &$data, $disabled, $params) {
+    				global $smcFunc;
+                    
+    				$requestDUMBIE = $smcFunc["db_query"]('', '
+                        SELECT id_group FROM {db_prefix}members
+                        WHERE id_member = {int:memid}
+                    ',
+                    array(
+                        "memid" => $data
+                    ));
+                    
+                    $gid = $smcFunc["db_fetch_row"]($requestDUMBIE)[0];
+                    $smcFunc["db_free_result"]($requestDUMBIE);
+                    
+                    $tag["before"] = '<span class="group-' . $gid . '">' . $tag["before"];
+                    $tag["after"] = '</span>' . $tag["after"];
+				},
 			),
 			// Legacy (horrible memories of the 1990s)
 			array(
@@ -3441,7 +3458,7 @@ function parse_bbc($message, $smileys = true, $cache_id = '', $parse_tags = arra
 				$blobs = preg_split('~\]~i', $blob[1]);
 
 				$splitters = implode('=|', array_keys($possible['parameters'])) . '=';
-
+				
 				// Progressively append more blobs until we find our parameters or run out of blobs
 				$blob_counter = 1;
 				while ($blob_counter <= count($blobs))
@@ -3849,7 +3866,6 @@ function parse_bbc($message, $smileys = true, $cache_id = '', $parse_tags = arra
 				continue;
 
 			$data = substr($message, $pos1, $pos2 - $pos1);
-
 			// Validation for my parking, please!
 			if (isset($tag['validate']))
 				$tag['validate']($tag, $data, $disabled, $params);
