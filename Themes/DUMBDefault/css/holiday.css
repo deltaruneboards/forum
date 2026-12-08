@@ -2,5 +2,9 @@ section#banner_effects {
     background: url("/assets/special/snow.gif");
 }
 #snow {
-    background: url("/assets/special/snow_2.png");
+    position:relative;
+}
+#snow img {
+    position:absolute;
+    bottom:0;
 }

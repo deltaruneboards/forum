@@ -1260,11 +1260,6 @@ section#banner_effects {
 	height:100%;
 	position:absolute;
 }
-#snow {
-	width:100%;
-	height:100%;
-	position:absolute;
-}
 
 /* Even guests need to be aligned */
 .welcome {
