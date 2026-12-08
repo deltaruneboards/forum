@@ -305,6 +305,16 @@ span.group-63, a.group-63, a.group-63:visited {
   	paint-order: stroke fill;
 }
 
+/* Angel */
+span.group-64, a.group-64, a.group-64:visited {
+	-webkit-background-clip:text;
+	-webkit-text-fill-color:transparent;
+	background-clip:text;
+	background-image:linear-gradient(0deg,rgba(245, 249, 250, 1) 0%, rgba(255, 246, 194, 1) 100%);
+	filter: drop-shadow(0px 1px 2px #000000);
+	font-weight:700;
+}
+
 /* BLAZER, ICE BLAZER, SOUTH OF THE BORDER, The Youthful Days */
 span.group-27, span.group-32, span.group-41, span.group-59,
 a.group-27, a.group-32, a.group-41, a.group-59 {
