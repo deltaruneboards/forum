@@ -377,7 +377,7 @@ function Display()
 
 	// Censor the title...
 	censorText($context['topicinfo']['subject']);
-	$context['page_title'] = stripThreadTags($context['topicinfo']['subject']);;
+	$context['page_title'] = stripThreadTags($context['topicinfo']['subject']);
 
 	// Default this topic to not marked for notifications... of course...
 	$context['is_marked_notify'] = false;
@@ -496,14 +496,11 @@ function Display()
 	// Make our tags.
 	$threadTags = makeThreadTags($context['topicinfo']['subject']);
 
-	$context['topicinfo']['subject'] = $threadTags[0];
-	$threadTags = $threadTags[1];
-
 	// Build the link tree.
 	$context['linktree'][] = array(
 		'url' => $scripturl . '?topic=' . $topic . '.0',
-		'name' => $context['topicinfo']['subject'],
-		'tags' => $threadTags,
+		'name' => $threadTags[0],
+		'tags' => $threadTags[1],
 	);
 
 	// Build a list of this board's moderators.

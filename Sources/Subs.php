@@ -8731,7 +8731,7 @@ function makeThreadTag($tag, &$extraTags)
 {
 	global $scripturl;
 	$tag = htmlspecialchars(strtolower($tag));
-	$tag_array = preg_split("/[\s]/", $tag);
+	$tag_array = preg_split("/\s+/", $tag, -1, PREG_SPLIT_NO_EMPTY);
 	$search = '';
 	$extraTags = 'tag';
 
@@ -8758,6 +8758,7 @@ function makeThreadTags($title)
 	$tagged = [];
 	$extraTags = '';
 	preg_match_all('/\[(.*?)\]/', $title, $matches);
+
 	foreach ($matches[1] as $tag) {
 		if (!isset($tagged[$tag])) {
 			$tagged[$tag] = true;

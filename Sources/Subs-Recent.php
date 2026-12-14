@@ -97,9 +97,6 @@ function getLastPosts($latestPostOptions)
 				'link' => empty($row['id_member']) ? $row['poster_name'] : '<a href="' . $scripturl . '?action=profile;u=' . $row['id_member'] . '" class="group-' . $row['id_group'] . '">' . $row['poster_name'] . '</a>'
 			),
 			'subject' => $row['subject'],
-				$threadTags = makeThreadTags($row_board['subject']);
-				$row_board['subject'] = $threadTags[0] . ' ' . $threadTags[1];
-			
 			'short_subject' => shorten_subject($row['subject'], 24),
 			'preview' => $row['body'],
 			'time' => timeformat($row['poster_time']),
