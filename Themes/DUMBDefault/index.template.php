@@ -242,7 +242,7 @@ function template_body_above()
 			<section id="banner_effects" aria-hidden="true" style="display:'. (isset($options['banner_effects']) ? ($options['banner_effects'] ? 'block' : 'none') : 'none') .'"></section>
 		', '<img id="banner" src="/assets/banners/' . ($options['banner'] ?? 'Beheeyemite.png') . '" alt="DELTARUNE Unofficial Message Boards" title="DELTARUNE Unofficial Message Boards">
 			<section id="snow" aria-hidden="true">
-				<img src="/assets/special/snow_2.png">
+				<img src="/assets/special/snow_3.png">
 			</section>
 			<div class="randombanner"><img id="randomImage" aria-hidden="true" src="" alt=""></div>
 			 ', '</a></div>';
