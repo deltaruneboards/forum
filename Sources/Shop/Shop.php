@@ -342,11 +342,19 @@ class Shop
 	 */
 	public static function hookButtons(&$buttons)
 	{
-		global $scripturl, $modSettings;
+		global $scripturl, $modSettings, $user_info;
 
 		// Languages
 		loadLanguage(__NAMESPACE__ . '/Shop');
 
+		$label_buy = self::getText('main_buy');
+		$label_bank = self::getText('main_bank');
+		if (isset($user_info, $user_info["shopMoney"], $user_info["shopBank"])) {
+            $label_buy = sprintf(self::getText("main_buy_display"), $user_info["shopMoney"]);
+            $label_bank = sprintf(self::getText("main_bank_display"), $user_info["shopBank"]);
+		}
+		
+		
 		$before = 'mlist';
 		$temp_buttons = [];
 		foreach ($buttons as $k => $v) {
@@ -362,6 +370,21 @@ class Shop
 							'href' => $scripturl . '?action=admin;area=shopinfo',
 							'show' => allowedTo('shop_canManage'),
 						],
+						'shobuy' => [
+						    'title' => $label_buy,
+							'href' => $scripturl . '?action=shop;sa=buy',
+							'show' => (allowedTo('shop_canAccess') || allowedTo('shop_canManage')) && !empty($modSettings['Shop_enable_shop']),
+						],
+						'shopinv' => [
+						    'title' => self::getText("main_inventory"),
+							'href' => $scripturl . '?action=shop;sa=inventory',
+							'show' => (allowedTo('shop_canAccess') || allowedTo('shop_canManage')) && !empty($modSettings['Shop_enable_shop']),
+						],
+						'shopbank' => [
+						    'title' => $label_bank,
+							'href' => $scripturl . '?action=shop;sa=bank',
+							'show' => (allowedTo('shop_canAccess') || allowedTo('shop_canManage')) && !empty($modSettings['Shop_enable_shop']),
+						]
 					],
 				];
 			}
