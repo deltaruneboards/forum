@@ -3384,23 +3384,20 @@ span.postby {
 
 /* Poll results */
 #poll_options dl.options {
-	padding: 12px 0 12px 25px;
+	padding: 12px 25px 12px 25px;
 	line-height: 1.4em;
+	display:grid;
+    grid-template-columns: 40% 60%;
 }
 #poll_options dl.options dt {
 	padding: 4px 0;
-	width: 30%;
 	max-width: 30em;
-	float: left;
-	clear: left;
 }
 #poll_options dl.options .voted {
 	font-weight: bold;
 }
 #poll_options dl.options dd {
-	width: 60%;
 	max-width: 45em;
-	float: left;
 	margin: 0 0 4px 0;
 	text-align: right;
 }

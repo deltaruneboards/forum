@@ -823,8 +823,6 @@
 	#poll_options dl.options {
 		padding: 0;
 	}
-	#poll_options dl.options dt,
-	#poll_options dl.options dd,
 	dl.settings dt, dl.settings dd,
 	#creator .settings dt, #creator .settings dd,
 	div#report_form dl.settings dd, div#report_form dl.settings dt,
