@@ -3400,6 +3400,7 @@ span.postby {
 	max-width: 45em;
 	margin: 0 0 4px 0;
 	text-align: right;
+	align-self: center;
 }
 
 /* Poll notices */
