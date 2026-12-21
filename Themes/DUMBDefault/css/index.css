@@ -29,6 +29,7 @@
 	--ut-icon-filter: hue-rotate(180deg);
 	--background-image: url('/Themes/DUMBDefault/images/background.png');
 	--background-pos: -50px;
+	color-scheme: dark;
 }
 /* Light theme colors - when updating this block don't forget to update the block below */
 body.color-scheme-light {
@@ -61,6 +62,7 @@ body.color-scheme-light {
 	--ut-icon-filter: hue-rotate(0);
 	--background-image: url('/Themes/DUMBDefault/images/background_light.png');
 	--background-pos: 0;
+	color-scheme: light;
 }
 /* System default theme colors - same as the above block */
 @media (prefers-color-scheme: light) {
@@ -94,6 +96,7 @@ body.color-scheme-light {
 		--ut-icon-filter: hue-rotate(0);
 		--background-image: url('/Themes/DUMBDefault/images/background_light.png');
 		--background-pos: 0;
+		color-scheme: light;
 	}
 }
 body {
