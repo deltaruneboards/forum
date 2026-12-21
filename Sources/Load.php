@@ -1821,8 +1821,10 @@ function loadMemberContext($user, $display_custom_fields = false)
 			'is_buddy' => $profile['buddy'],
 			'is_reverse_buddy' => in_array($user_info['id'], $buddy_list),
 			'buddies' => $buddy_list,
-			'ignoreusers_hide_posts' => $user_info['ignoreusers_hide_posts'],
-			'ignoreusers_hide_topics' => $user_info['ignoreusers_hide_topics'],
+			// TODO: This should not be here? ignoreusers_* are preferences of
+			// the current member, not necessarily the member we are loading.
+			'ignoreusers_hide_posts' => $user_info['ignoreusers_hide_posts'] ?? [],
+			'ignoreusers_hide_topics' => $user_info['ignoreusers_hide_topics'] ?? [],
 			'title' => !empty($modSettings['titlesEnable']) ? $profile['usertitle'] : '',
 			'blurb' => $profile['personal_text'],
 			'website' => array(
