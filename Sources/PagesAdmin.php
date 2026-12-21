@@ -256,19 +256,6 @@ function AdminPages()
 					'reverse' => 'title DESC',
 				),
 			),
-			'user_id' => array(
-				'header' => array(
-					'value' => $txt['username'],
-				),
-				'data' => array(
-					'db' => 'user_id',
-					'style' => 'width: 20%; text-align: center;',
-				),
-				'sort' =>  array(
-					'default' => 'user_id',
-					'reverse' => 'user_id DESC',
-				),
-			),
 			'views' => array(
 				'header' => array(
 					'value' => $txt['views'],

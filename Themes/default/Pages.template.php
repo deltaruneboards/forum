@@ -160,8 +160,6 @@ function template_view_page()
 		    </div>';
 			echo '
 			<div class="roundframe information">
-			    <span class="smalltext"><strong>', $txt['page_added_by'], ':</strong> ', $page['user_id'] , '; ', $page['time'] , '; <strong>', $txt['views'], ':</strong> ', $page['views'] , '</span>
-				<hr class="hrcolor clear" />
 				', $page['content'], '
 			</div>';
 		}
