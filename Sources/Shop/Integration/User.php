@@ -160,31 +160,40 @@ class User
 		$data['gamesPass'] = $this->_profile['gamesPass'];
 
 		// Pocket credits
-		if ($modSettings['Shop_display_pocket'] == 1 || $modSettings['Shop_display_pocket'] == 3)
+		if ($modSettings['Shop_display_pocket'] == 1 || $modSettings['Shop_display_pocket'] == 3) {
+			$shopMoney = Format::cash($this->_profile['shopMoney'], false, $modSettings['Shop_display_bank_placement']);
 			$data['custom_fields']['shopMoney'] = [
 				'title' => Shop::getText('posting_credits_pocket'),
 				'col_name' => 'Shop_pocket',
-				'value' => Format::cash($this->_profile['shopMoney'], false, $modSettings['Shop_display_bank_placement']),
+				'value' => $shopMoney,
+				'simple' => $shopMoney,
 				'placement' => $modSettings['Shop_display_pocket_placement'],
 			];
+		}
 
 		// Bank credits
-		if (($modSettings['Shop_display_bank'] == 1) || ($modSettings['Shop_display_bank'] == 3) && !empty($modSettings['Shop_enable_shop']) && !empty($modSettings['Shop_enable_bank']))
+		if (($modSettings['Shop_display_bank'] == 1) || ($modSettings['Shop_display_bank'] == 3) && !empty($modSettings['Shop_enable_shop']) && !empty($modSettings['Shop_enable_bank'])) {
+			$shopBank = Format::cash($this->_profile['shopBank'], false, $modSettings['Shop_display_bank_placement']);
 			$data['custom_fields']['shopBank'] = [
 				'title' => Shop::getText('posting_credits_bank'),
 				'col_name' => 'Shop_bank',
-				'value' => Format::cash($this->_profile['shopBank'], false, $modSettings['Shop_display_bank_placement']),
+				'value' => $shopBank,
+				'simple' => $shopBank,
 				'placement' => $modSettings['Shop_display_bank_placement'],
 			];
+		}
 
 		// Inventory
-		if (empty($this->_profile['shopInventory_hide']) && !empty($modSettings['Shop_inventory_enable']) && !empty($modSettings['Shop_enable_shop']) && !empty($topic) && allowedTo('shop_viewInventory') && !empty($user_field_inventory = $this->_inventory->display($user)))
+		if (empty($this->_profile['shopInventory_hide']) && !empty($modSettings['Shop_inventory_enable']) && !empty($modSettings['Shop_enable_shop']) && !empty($topic) && allowedTo('shop_viewInventory') && !empty($user_field_inventory = $this->_inventory->display($user))) {
+			$shopInventory = template_shop_inventory($user_field_inventory, $user, false);
 			$data['custom_fields']['shop_inventory'] = [
 				'title' => Shop::getText('posting_inventory'),
 				'col_name' => 'Shop_inventory',
-				'value' => template_shop_inventory($user_field_inventory, $user, false),
+				'value' => $shopInventory,
+				'simple' => $shopInventory,
 				'placement' => $modSettings['Shop_inventory_placement'],
 			];
+		}
 	}
 
 	/**
