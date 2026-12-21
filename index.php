@@ -72,6 +72,7 @@ if (empty($cachedir) || !is_dir($cachedir) || !is_writable($cachedir))
 // Without those we can't go anywhere
 require_once($sourcedir . '/QueryString.php');
 require_once($sourcedir . '/Subs.php');
+require_once($sourcedir . '/DUMB.php');
 profileSpanStart('setup');
 require_once($sourcedir . '/Subs-Auth.php');
 require_once($sourcedir . '/Errors.php');
