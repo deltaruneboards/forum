@@ -2358,18 +2358,11 @@ function Post2()
 		);
 
 		// Create each answer choice.
-		$i = 0;
-		$pollOptions = array();
-		foreach ($_POST['options'] as $option)
-		{
-			$pollOptions[] = array($id_poll, $i, $option);
-			$i++;
-		}
-
+		$options = $_POST['options'];
 		$smcFunc['db_insert']('insert',
 			'{db_prefix}poll_choices',
 			array('id_poll' => 'int', 'id_choice' => 'int', 'label' => 'string-255'),
-			$pollOptions,
+			array_map(fn ($val, $i) => [$id_poll, $i, $val], $options, range(0, count($options) - 1)),
 			array('id_poll', 'id_choice')
 		);
 
