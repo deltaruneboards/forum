@@ -330,7 +330,7 @@ function smf_error_handler_cron($error_level, $error_string, $file, $line)
 	global $modSettings;
 
 	// Ignore errors that should not be logged.
-	if (error_reporting() == 0)
+	if (error_reporting() == 0 || error_reporting() == (E_ERROR | E_PARSE | E_CORE_ERROR | E_COMPILE_ERROR | E_USER_ERROR | E_RECOVERABLE_ERROR))
 		return;
 
 	$error_type = 'cron';
