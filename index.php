@@ -95,59 +95,11 @@ $smcFunc = array();
 // Initiate the database connection and define some database functions to use.
 loadDatabase();
 
-/**
- * An autoloader for certain classes.
- *
- * @param string $class The fully-qualified class name.
- */
-spl_autoload_register(function($class) use ($sourcedir) {
-	global $modSettings;
-
-	static $hook_value = '';
-	static $class_map = array(
-		'ReCaptcha\\' => 'ReCaptcha/',
-		'MatthiasMullie\\Minify\\' => 'minify/src/',
-		'MatthiasMullie\\PathConverter\\' => 'minify/path-converter/src/',
-		'SMF\\Cache\\' => 'Cache/',
-	);
-
-	// Do any third-party scripts want in on the fun?
-	if ($hook_value !== (isset($modSettings['integrate_autoload']) ? $modSettings['integrate_autoload'] : ''))
-	{
-		call_integration_hook('integrate_autoload', array(&$class_map));
-		$hook_value = $modSettings['integrate_autoload'];
-	}
-
-	foreach ($class_map as $prefix => $dirname)
-	{
-		// does the class use the namespace prefix?
-		$len = strlen($prefix);
-		if (strncmp($prefix, $class, $len) !== 0)
-		{
-			continue;
-		}
-
-		// get the relative class name
-		$relative_class = substr($class, $len);
-
-		// replace the namespace prefix with the base directory, replace namespace
-		// separators with directory separators in the relative class name, append
-		// with .php
-		$filename = $dirname . strtr($relative_class, '\\', '/') . '.php';
-
-		// if the file exists, require it
-		if (file_exists($filename = $sourcedir . '/' . $filename))
-		{
-			require_once $filename;
-
-			return;
-		}
-	}
-});
-
 // Load the settings from the settings table, and perform operations like optimizing.
 $context = array();
+dumbHooks();
 reloadSettings();
+registerAutoloader();
 
 // Clean the request variables, add slashes, etc.
 cleanRequest();

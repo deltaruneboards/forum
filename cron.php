@@ -122,7 +122,9 @@ $smcFunc = array();
 // This is our general bootstrap, a la SSI.php but with a few differences.
 unset ($db_show_debug);
 loadDatabase();
+dumbHooks();
 reloadSettings();
+registerAutoloader();
 
 // Just in case there's a problem...
 set_error_handler('smf_error_handler_cron');

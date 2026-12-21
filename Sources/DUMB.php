@@ -1,5 +1,36 @@
 <?php
 
+function registerAutoloader() {
+	spl_autoload_register(function(string $class) {
+		global $sourcedir;
+
+		static $classMap = [];
+		if (empty($classMap)) {
+			$classMap += [
+				'ReCaptcha\\' => 'ReCaptcha/',
+				'MatthiasMullie\\Minify\\' => 'minify/src/',
+				'MatthiasMullie\\PathConverter\\' => 'minify/path-converter/src/',
+				'SMF\\Cache\\' => 'Cache/',
+			];
+			call_integration_hook('integrate_autoload', [&$classMap]);
+		}
+
+		foreach ($classMap as $prefix => $dirname) {
+			if (!str_starts_with($class, $prefix)) {
+				continue;
+			}
+			$filename = $sourcedir . '/' . $dirname . strtr(substr($class, strlen($prefix)), '\\', '/') . '.php';
+			if (file_exists($filename)) {
+				require_once($filename);
+				return;
+			}
+		}
+	});
+}
+
+function dumbHooks() {
+}
+
 const TAG_ALIASES = [
 	'adv' => 'adventure',
 	'ama' => 'ama',
