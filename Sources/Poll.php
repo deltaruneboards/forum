@@ -98,8 +98,7 @@ function Vote()
 	// If they have already voted and aren't allowed to change their vote - hence they are outta here!
 	if (!$user_info['is_guest'] && $row['selected'] != -1 && empty($row['change_vote']))
 		fatal_lang_error('poll_error', false);
-	// Otherwise if they can change their vote yet they haven't sent any options... remove their vote and redirect.
-	elseif (!empty($row['change_vote']) && !$user_info['is_guest'] && empty($_POST['options']))
+	elseif (!empty($row['change_vote']) && !$user_info['is_guest'])
 	{
 		checkSession('request');
 		$pollOptions = array();
@@ -125,11 +124,12 @@ function Vote()
 			// Update the poll totals.
 			$smcFunc['db_query']('', '
 				UPDATE {db_prefix}poll_choices
-				SET votes = votes - 1
+				SET votes = votes - {int:decrease_by}
 				WHERE id_poll = {int:id_poll}
 					AND id_choice IN ({array_int:poll_options})
 					AND votes > {int:votes}',
 				array(
+					'decrease_by' => count($pollOptions),
 					'poll_options' => $pollOptions,
 					'id_poll' => $row['id_poll'],
 					'votes' => 0,
