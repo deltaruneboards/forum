@@ -2526,7 +2526,7 @@ function getGameInfo($id_game, $raw = false, $rom = 0)
 	}
 
 	$subsystem = strpos($game['submit_system'], 'html5') !== false ? true : false;
-	$initiateFull = !empty($_SESSION['arcade_isMobile']) || $extra['type'] == 'fullscreen' ? true : false;
+	$initiateFull = $extra['type'] == 'fullscreen' ? true : false;
 	if ($subsystem && $extra['type'] == 'fullscreen' && file_exists($path) && empty($rom))
 	{
 		$filesdir = dirname($game['game_file']) !== '.' ? dirname($game['game_file']) . '/' : '';
@@ -2685,8 +2685,8 @@ function getGameInfo($id_game, $raw = false, $rom = 0)
 		'is_favorite' => $context['arcade']['can_favorite'] ? $game['is_favorite'] > 0 : false,
 		'favorite' => $game['num_favorites'],
 		'member_groups' => isset($game['member_groups']) ? explode(',', $game['member_groups']) : array(),
-		'width' => !empty($_SESSION['arcade_isMobile']) ? '100vw' : (!empty($extra['width']) ? (int)$extra['width'] : 400),
-		'height' => !empty($_SESSION['arcade_isMobile']) ? '100vh' : (!empty($extra['height']) ? (int)$extra['height'] : 600),
+		'width' => !empty($extra['width']) ? (int)$extra['width'] : 400,
+		'height' => !empty($extra['height']) ? (int)$extra['height'] : 600,
 		'type' => !empty($extra['type']) ? trim($extra['type']) : '',
 		'smf_version' => $version,
 		'js_insertion' => !empty($game['js_insertion']) ? (int)$game['js_insertion'] : 0,

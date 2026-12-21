@@ -438,8 +438,8 @@ function template_arcade_html5_game_play()
 				<span class="topslice"><span>&nbsp;</span></span>
 				<div style="display: flex;align-items: center;justify-content: center;">
 					<div id="gamearea" class="centertext">
-						<div tabindex="-1" id="gamecontainer" style="display: inline;overflow: hidden;border: 0px;height: ' . ((int)$context['game']['height'] + 8) . 'px;width: ' . ((int)$context['game']['width'] + 8) . 'px;">
-							<object onerror="reloadArcadeGameContainer(1)" onload="arcadeGameOnloadEvent()" id="gameObj" type="text/html" style="overflow: hidden;height: ' . ((int)$context['game']['height'] + 50) . 'px;width: ' . ((int)$context['game']['width'] + 50) . 'px;" data="' . $arcadeModSettings['gamesUrl'] . '/' . $context['game']['directory'] . '/' . $context['game']['file'] . '">
+						<div tabindex="-1" id="gamecontainer" style="display: inline;overflow: hidden;border: 0px;height: ' . $context['game']['height'] . 'px;width: min(' . $context['game']['width'] . 'px, 100vw);">
+							<object onerror="reloadArcadeGameContainer(1)" onload="arcadeGameOnloadEvent()" id="gameObj" type="text/html" style="overflow: hidden;height: ' . $context['game']['height'] . 'px;width: min(' . $context['game']['width'] . 'px, 100vw);" data="' . $arcadeModSettings['gamesUrl'] . '/' . $context['game']['directory'] . '/' . $context['game']['file'] . '">
 								<param name="gameSmfName" value="' . $context['game']['internal_name'] . '">
 							</object>
 						</div>' . (!$context['arcade']['can_submit'] ? '
