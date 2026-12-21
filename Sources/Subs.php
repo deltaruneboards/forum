@@ -2486,6 +2486,21 @@ function parse_bbc($message, $smileys = true, $cache_id = '', $parse_tags = arra
 					$tag['content'] = makeThreadTag($data, $unused);
 				},
 			],
+			[
+				'tag' => 'tag',
+				'type' => 'unparsed_equals',
+				'before' => '',
+				'after' => '',
+				'validate' => function(&$tag, &$data, $disabled)
+				{
+					$unused = '';
+					$matches = [];
+					if (preg_match('/^(<a [^>]+>)/', makeThreadTag($data, $unused), $matches)) {
+						$tag['before'] = $matches[1];
+						$tag['after'] = '</a>';
+					}
+				},
+			],
 		);
 
 		// Inside these tags autolink is not recommendable.
