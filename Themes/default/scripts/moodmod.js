@@ -24,10 +24,11 @@
 			.map(post => [
 				Number(post
 					.querySelector('.poster > .user_info > li.avatar > a')
-					.href
-					.match(/;u=(\d+)$/)[1]),
+					?.href
+					?.match(/;u=(\d+)$/)[1]),
 				post.querySelector('.postinfo .spacer'),
-			]);
+			])
+			.filter(([userId]) => Number.isFinite(userId));
 		const response = await fetch(`${smf_scripturl}?${new URLSearchParams({
 			action: 'moodmod',
 			sa: 'getmoods',
