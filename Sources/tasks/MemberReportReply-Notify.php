@@ -148,10 +148,10 @@ class MemberReportReply_Notify_Background extends SMF_BackgroundTask
 			foreach ($emails as $this_lang => $recipients)
 			{
 				$replacements = array(
-					'MEMBERNAME' => $this->_details['member_name'],
+					'MEMBERNAME' => $this->_details['user_name'],
 					'COMMENTERNAME' => $this->_details['sender_name'],
-					'PROFILELINK' => $scripturl . 'action=profile;u=' . $this->_details['user_id'],
-					'REPORTLINK' => $scripturl . '?action=moderate;area=userreports;report=' . $this->_details['report_id'],
+					'PROFILELINK' => $scripturl . '?action=profile;u=' . $this->_details['user_id'],
+					'REPORTLINK' => $scripturl . '?action=moderate;area=reportedmembers;sa=details;rid=' . $this->_details['report_id'],
 				);
 
 				$emaildata = loadEmailTemplate('reply_to_member_report', $replacements, empty($modSettings['userLanguage']) ? $language : $this_lang);
