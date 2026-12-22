@@ -43,6 +43,7 @@ class Alerts extends SMF_BackgroundTask
 				'mem' => is_array($this->_details['receivers']) ? $this->_details['receivers'] : [$this->_details['receivers']],
 			]
 		);
+		$members = [];
 		while ($row = $smcFunc['db_fetch_assoc']($request))
 			$members[] = $row['id_member'];
 		$smcFunc['db_free_result']($request);
