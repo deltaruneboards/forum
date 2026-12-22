@@ -4452,6 +4452,7 @@ li.avatar > a, .avatar_holder {
 	display: block;
 	height: 100%;
 	position: relative;
+	text-align: center;
 }
 
 .post_wrapper:has(li.avatar > a > .birthday) > .poster > h4 {

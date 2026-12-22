@@ -463,6 +463,11 @@
 	.pagelinks {
 		margin: 0;
 	}
+	li.avatar > a > .birthday, .avatar_holder > .birthday {
+		position: absolute;
+		top: -30px;
+		transform: rotate(45deg);
+	}
 
 	/* Profile */
 	#admin_content .content {
@@ -489,6 +494,9 @@
 	#profile_main img.avatar, .cust_person img {
 		max-width:200px;
 		max-height: 200px;
+	}
+	.avatar_holder > .birthday {
+		left: 60px;
 	}
 
 	/* Buddies & Ignore List */
