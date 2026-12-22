@@ -661,7 +661,7 @@ function template_stats()
 						<dt>
 							', (isset($item['num']) ? (!empty($item['image']) ? ($item['image'] . ' &nbsp;') : '') . (empty($item['link']) ? 
 								$item['name'] : 
-								'<a href="' . $scripturl. '?action=profile;u=' . $item['id'] . '" style="font-weight: initial;">' . $item['name'] . '</a>') : $item['image']), '
+								'<a href="' . $scripturl. '?action=profile;u=' . $item['id'] . '">' . $item['name'] . '</a>') : $item['image']), '
 						</dt>
 						<dd class="statsbar', isset($item['num']) ? ' generic_bar righttext' : '', '">';
 

@@ -175,12 +175,7 @@ function template_main()
 			<div id="topic_container">';
 
 		foreach ($context['topics'] as $topic)
-		{
-				$oldSubject = $topic['first_post']['subject'];
-				$threadTags = makeThreadTags($topic['first_post']['subject']);
-				$newSubject = $threadTags[0] . ' ' . $threadTags[1];
-				$topic['first_post']['link'] = str_replace($oldSubject, $newSubject, $topic['first_post']['link']);
-			
+		{	
 			echo '
 				<div class="topic_grid ', $topic['css_class'], '" aria-label="Topic">
 					<div class="board_icon">
