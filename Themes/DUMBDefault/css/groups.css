@@ -46,21 +46,32 @@ span[class*="group-"], a[class*="group-"], a[class*="group-"]:visited {
 	font-weight: bold;
 }
 
-/* Administrator */
+/* Administrator 
 span.group-1, a.group-1, a.group-1:visited {
 	color: #00ffff;
 	text-shadow: 0 0 5px #b5b5b5;
 	-webkit-text-stroke: 3px #0000c1;
 	paint-order: stroke fill;
 }
-
-/* Global Moderator, Moderator */
+*/
+/* Global Moderator, Moderator 
 span.group-2, a.group-2, a.group-2:visited, span.group-3, a.group-3, a.group-3:visited {
 	color: black;
 	text-shadow: 0 0 5px white, 0 0 2px white;
 	-webkit-text-stroke: 1px white;
 	paint-order: stroke fill;
-}
+}*/
+
+span.group-1, a.group-1, a.group-1:visited,
+span.group-2, a.group-2, a.group-2:visited, span.group-3, a.group-3, a.group-3:visited {
+	color: #43bade;
+	text-decoration-line: underline overline;
+	text-decoration-thickness: 2px;
+	text-decoration-color: #99ebff;
+	background-color: #ceebff;
+	border-bottom: 2px solid #45c0e6;
+	text-shadow:0 0 5px #ceebff;
+ }
 
 /* Bed Inspector */
 span.group-26, a.group-26, a.group-26:visited {
@@ -317,6 +328,17 @@ span.group-64, a.group-64, a.group-64:visited {
 	-webkit-text-stroke: rgba(255, 226, 97, 0.47) .2px;
 	text-shadow: 0 0 5px #fff9;
 }
+
+/* Frozen */
+span.group-65, a.group-65, a.group-65:visited{
+	color: #43bade;
+	text-decoration-line: underline overline;
+	text-decoration-thickness: 2px;
+	text-decoration-color: #99ebff;
+	background-color: #ceebff;
+	border-bottom: 2px solid #45c0e6;
+	text-shadow:0 0 5px #ceebff;
+ }
 
 /* BLAZER, ICE BLAZER, SOUTH OF THE BORDER, The Youthful Days */
 span.group-27, span.group-32, span.group-41, span.group-59,

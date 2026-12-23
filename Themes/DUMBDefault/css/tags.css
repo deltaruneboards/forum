@@ -265,9 +265,9 @@ a.tag-burger:visited {
 }
 
 a.tag-fan-fiction, 
-a.tag-fan-fiction:visited ,
+a.tag-fan-fiction:visited,
 a.tag-writing, 
-a.tag-writing:visited , 
+a.tag-writing:visited, 
 a.tag-comic,
 a.tag-comic:visited {
 	color: black;
@@ -290,4 +290,11 @@ a.tag.tag-pipis:visited {
 	margin: 0;
 	padding: 0;
 	visibility: hidden;
+}
+
+a.tag.tag-frozen,
+a.tag.tag-frozen:visited {
+	color: #006285;
+	background: #99EBFF;
+	background: linear-gradient(0deg,rgba(153, 235, 255, 1) 0%, rgba(206, 235, 255, 1) 100%);
 }
