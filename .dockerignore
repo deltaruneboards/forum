@@ -1,0 +1,4 @@
+*
+!docker
+docker/db_data
+dump.sql

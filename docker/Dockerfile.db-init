@@ -1,0 +1,8 @@
+FROM python:3.15-alpine
+
+RUN apk add --no-cache mariadb-client
+
+WORKDIR /app
+COPY docker/import_db.py /app/import_db.py
+
+ENTRYPOINT ["python3", "/app/import_db.py"]

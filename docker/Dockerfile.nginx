@@ -1,0 +1,19 @@
+FROM nginx:alpine
+
+RUN sed -i -e "s/^nginx:x:101:101:/nginx:x:33:33:/" /etc/passwd \
+		-e "s/^nginx:x:101:/nginx:x:33:/" /etc/group && \
+	sed -i -e "s|^pid .*|pid /run/nginx/nginx.pid;|" \
+		-e "s|error_log .*|error_log /dev/stderr notice;|" \
+		-e "s|access_log .*|access_log /dev/stdout;|" \
+		/etc/nginx/nginx.conf && \
+	mkdir -p /run/nginx && \
+	chmod 0755 /run/nginx && \
+	chown -R nginx:nginx /run/nginx /var/cache/nginx /etc/nginx/conf.d
+
+COPY docker/forum.conf /etc/nginx/conf.d/default.conf
+
+COPY docker/nginx-entrypoint.sh /usr/local/bin/nginx-entrypoint
+RUN chmod +x /usr/local/bin/nginx-entrypoint
+ENTRYPOINT ["/usr/local/bin/nginx-entrypoint"]
+
+CMD ["nginx", "-g", "daemon off;"]
