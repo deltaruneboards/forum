@@ -4,8 +4,6 @@ $deploy_secret = $_ENV['FORUM_DEPLOY_SECRET'] ?? '';
 $deploy_ref = $_ENV['FORUM_DEPLOY_REF'] ?? 'refs/heads/main';
 $deploy_file = $_ENV['FORUM_DEPLOY_FILE'] ?? '/tmp/dumbdeploy';
 
-require_once(dirname(__FILE__) . '/Settings_private.php');
-
 /**
  * The settings file contains all of the basic settings that need to be present when a database/cache is not available.
  *
@@ -50,13 +48,13 @@ $mmessage = 'DUMB is transferring to the public site! Please check back soon.';
  *
  * @var string
  */
-$boardurl = $dumb_is_dev ? 'http://localhost:4000' : 'https://deltaruneboards.net';
+$boardurl = $_ENV['FORUM_URL'] ?? 'http://localhost:4000';
 /**
  * Email address to send emails from. (like noreply@yourdomain.com.)
  *
  * @var string
  */
-$webmaster_email = $dumb_is_dev ? 'noreply@example.com' : 'admin@deltaruneboards.net';
+$webmaster_email = $_ENV['FORUM_EMAIL'] ?? 'noreply@example.com';
 /**
  * The name of your forum.
  *
@@ -70,6 +68,17 @@ $mbname = 'DELTARUNE Unofficial Message Boards';
  */
 $language = 'english';
 /**
+ * Secret key used to create and verify cookies, tokens, etc.
+ * Do not change this unless absolutely necessary, and NEVER share it.
+ *
+ * Note: Changing this will immediately log out all members of your forum
+ * and break the token-based links in all previous email notifications,
+ * among other possible effects.
+ *
+ * @var string
+ */
+$auth_secret = $_ENV['FORUM_AUTH_SECRET'] ?? 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+/**
  * Name of the cookie to set for authentication.
  *
  * @var string
@@ -77,6 +86,12 @@ $language = 'english';
 $cookiename = 'SMFCookie850';
 
 ########## Database Info ##########
+/**
+ * The server to connect to (or a Unix socket)
+ *
+ * @var string
+ */
+$db_server = 'localhost';
 /**
  * The database type
  * Default options: mysql, postgresql
@@ -96,13 +111,19 @@ $db_port = 0;
  *
  * @var string
  */
-$db_name = 'deltaruneboards';
+$db_name = $_ENV['FORUM_DATABASE_NAME'] ?? 'deltaruneboards';
 /**
  * Database username
  *
  * @var string
  */
-$db_user = 'dumb';
+$db_user = $_ENV['FORUM_DATABASE_USER'] ?? 'dumb';
+/**
+ * Database password
+ *
+ * @var string
+ */
+$db_passwd = $_ENV['FORUM_DATABASE_PASSWORD'] ?? 'aaaaaaaaaaaaaaaa';
 /**
  * Database user for when connecting with SSI
  *
@@ -187,7 +208,13 @@ $cachedir = __DIR__ . '/cache';
  *
  * @var bool
  */
-$image_proxy_enabled = true;
+$image_proxy_enabled = false;
+/**
+ * Secret key to be used by the proxy
+ *
+ * @var string
+ */
+$image_proxy_secret = '';
 /**
  * Maximum file size (in KB) for individual files
  *
@@ -223,6 +250,8 @@ $packagesdir = __DIR__ . '/Packages';
 $tasksdir = __DIR__ . '/Sources/tasks';
 $cachedir_sqlite = __DIR__ . '/cache';
 
+$cron_key = '';
+
 # Make sure the paths are correct... at least try to fix them.
 if (!is_dir(realpath($boarddir)) && file_exists(dirname(__FILE__) . '/agreement.txt'))
 	$boarddir = dirname(__FILE__);
@@ -250,5 +279,8 @@ if (!isset($db_last_error))
 	file_put_contents((isset($cachedir) ? $cachedir : dirname(__FILE__)) . '/db_last_error.php', '<' . '?' . "php\n" . '$db_last_error = 0;' . "\n" . '?' . '>');
 	$db_last_error = 0;
 }
+
+if (file_exists(dirname(__FILE__) . '/Settings_private.php'))
+	require_once(dirname(__FILE__) . '/Settings_private.php');
 
 ?>
