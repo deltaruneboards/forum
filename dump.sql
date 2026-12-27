@@ -1,6 +1,6 @@
 /*M!999999\- enable the sandbox mode */ 
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_admin_info_files` (
   `id_file` tinyint(3) unsigned NOT NULL AUTO_INCREMENT,
   `filename` varchar(255) NOT NULL DEFAULT '',
@@ -11,17 +11,17 @@ CREATE TABLE `smf_admin_info_files` (
   PRIMARY KEY (`id_file`),
   KEY `idx_filename` (`filename`(30))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_approval_queue` (
   `id_msg` int(10) unsigned NOT NULL DEFAULT 0,
   `id_attach` int(10) unsigned NOT NULL DEFAULT 0,
   `id_event` smallint(5) unsigned NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_categories` (
   `id_cat` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `cat_name` varchar(255) DEFAULT '',
@@ -34,11 +34,11 @@ CREATE TABLE `smf_arcade_categories` (
   `cat_js` int(10) unsigned DEFAULT 0,
   PRIMARY KEY (`id_cat`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_arcade_categories` VALUES
 (1,'Default',0,1,0,'-2,-1,0,1,2','Default.gif',0,0);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_favorite` (
   `id_favorite` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_member` int(10) unsigned DEFAULT NULL,
@@ -46,9 +46,9 @@ CREATE TABLE `smf_arcade_favorite` (
   PRIMARY KEY (`id_favorite`),
   KEY `id_game` (`id_game`,`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_files` (
   `id_file` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_game` int(10) unsigned DEFAULT NULL,
@@ -60,21 +60,21 @@ CREATE TABLE `smf_arcade_files` (
   `submit_system` varchar(255) DEFAULT '',
   PRIMARY KEY (`id_file`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_game_info` (
   `id_game` int(11) NOT NULL,
   `icon_position` int(11) DEFAULT 0,
   `icon_position_hide` int(11) DEFAULT 0,
   PRIMARY KEY (`id_game`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_arcade_game_info` VALUES
 (1,0,0),
 (2,0,0);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_games` (
   `id_game` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `internal_name` varchar(255) DEFAULT '',
@@ -107,12 +107,12 @@ CREATE TABLE `smf_arcade_games` (
   PRIMARY KEY (`id_game`),
   UNIQUE KEY `internal_name` (`internal_name`(191))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_arcade_games` VALUES
 (1,'jigsawry-fashion-fever','Jigsawry Fashion Fever','jigsawry-fashion-fever.swf','jigsawry-fashion-fever','Made for [url=https://deltaruneboards.jcink.net/index.php?showtopic=8711]April Fools 2026[/url] by [member=34]FloweryScarf[/member].','','thumbnail.png','69ccbea5e85aa1780bf33ce52.png','arcadegamecover.png','v1game','none',0,1,0,0,2,0,'-2,-1,0,2',0,0,0,'a:6:{s:5:\"width\";s:3:\"640\";s:6:\"height\";s:3:\"480\";s:13:\"flash_version\";s:2:\"15\";s:4:\"type\";s:6:\"normal\";s:16:\"background_color\";a:3:{i:0;s:1:\"0\";i:1;s:1:\"0\";i:2;s:1:\"0\";}s:7:\"bgcolor\";s:0:\"\";}',0,0,0,0,0),
-(2,'flappy-berdly','Flappy Berdly','index.html','flappy-berdly','Made by [member=32]crushpunchh[/member].','','cover.gif','/game.gif','arcadegamecover.png','html5','none',0,1,0,0,0,2,'-2,-1,0,2',0,0,0,'a:5:{s:5:\"width\";s:3:\"800\";s:6:\"height\";s:3:\"648\";s:13:\"flash_version\";s:1:\"0\";s:4:\"type\";s:6:\"normal\";s:16:\"background_color\";a:3:{i:0;s:1:\"0\";i:1;s:1:\"0\";i:2;s:1:\"0\";}}',0,0,0,0,0);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(2,'flappy-berdly','Flappy Berdly','index.html','flappy-berdly','Made by [member=32]crushpunchh[/member].','','cover.gif','/game.gif','arcadegamecover.png','html5','none',0,1,0,0,0,2,'-2,-1,0,2',0,0,0,'a:5:{s:5:\"width\";s:3:\"850\";s:6:\"height\";s:3:\"648\";s:13:\"flash_version\";s:1:\"0\";s:4:\"type\";s:6:\"normal\";s:16:\"background_color\";a:3:{i:0;s:1:\"0\";i:1;s:1:\"0\";i:2;s:1:\"0\";}}',0,0,0,0,0);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_guest_data` (
   `online_ip` varchar(255) NOT NULL DEFAULT '',
   `online_time` int(10) unsigned DEFAULT 0,
@@ -123,9 +123,9 @@ CREATE TABLE `smf_arcade_guest_data` (
   `temp_name` varchar(255) DEFAULT '',
   PRIMARY KEY (`online_ip`(191))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_guest_extra_data` (
   `online_ip` varchar(255) NOT NULL DEFAULT '',
   `year` int(10) unsigned DEFAULT 0,
@@ -133,9 +133,9 @@ CREATE TABLE `smf_arcade_guest_extra_data` (
   `count` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`online_ip`(191))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_internal_game_conflicts` (
   `id_conflict` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_game` int(11) DEFAULT NULL,
@@ -145,9 +145,9 @@ CREATE TABLE `smf_arcade_internal_game_conflicts` (
   `submit_system_flag` int(11) DEFAULT 0,
   PRIMARY KEY (`id_conflict`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_lists` (
   `id_list` int(11) NOT NULL AUTO_INCREMENT,
   `list_name` varchar(255) NOT NULL,
@@ -159,13 +159,13 @@ CREATE TABLE `smf_arcade_lists` (
   `enabled` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_list`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_arcade_lists` VALUES
 (1,'Retro','','','','','ArcadeSkinListB',1),
 (2,'Vintage','','','','','ArcadeSkinListA',1),
 (3,'Generic','','','','','ArcadeList',1);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_matches` (
   `id_match` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) DEFAULT '',
@@ -181,9 +181,9 @@ CREATE TABLE `smf_arcade_matches` (
   `match_data` text DEFAULT NULL,
   PRIMARY KEY (`id_match`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_matches_players` (
   `id_match` int(10) unsigned NOT NULL,
   `id_member` int(10) unsigned NOT NULL,
@@ -192,9 +192,9 @@ CREATE TABLE `smf_arcade_matches_players` (
   `player_data` text DEFAULT NULL,
   PRIMARY KEY (`id_match`,`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_matches_results` (
   `id_match` int(10) unsigned NOT NULL,
   `id_member` int(10) unsigned NOT NULL,
@@ -206,9 +206,9 @@ CREATE TABLE `smf_arcade_matches_results` (
   `validate_hash` varchar(255) DEFAULT '',
   PRIMARY KEY (`id_match`,`id_member`,`round`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_matches_rounds` (
   `id_match` int(10) unsigned NOT NULL,
   `round` int(10) unsigned NOT NULL DEFAULT 0,
@@ -216,9 +216,9 @@ CREATE TABLE `smf_arcade_matches_rounds` (
   `status` int(10) unsigned DEFAULT 0,
   PRIMARY KEY (`id_match`,`round`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_member_data` (
   `id_member` int(10) unsigned NOT NULL,
   `online_ip` varchar(255) DEFAULT '',
@@ -231,15 +231,15 @@ CREATE TABLE `smf_arcade_member_data` (
   `game_section` int(10) unsigned DEFAULT 0,
   PRIMARY KEY (`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_membergroups` (
   `id_group` int(11) NOT NULL DEFAULT -2,
   `download_limit` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_group`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_arcade_membergroups` VALUES
 (-1,0),
 (0,0),
@@ -299,8 +299,8 @@ INSERT INTO `smf_arcade_membergroups` VALUES
 (57,0),
 (58,0),
 (59,0);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_members` (
   `id_member` int(10) unsigned NOT NULL DEFAULT 0,
   `arena_invite` int(10) unsigned NOT NULL DEFAULT 0,
@@ -328,9 +328,9 @@ CREATE TABLE `smf_arcade_members` (
   `download_count` int(10) unsigned DEFAULT 0,
   PRIMARY KEY (`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_mobile_lists` (
   `id_list` int(11) NOT NULL AUTO_INCREMENT,
   `list_name` varchar(255) NOT NULL,
@@ -342,12 +342,12 @@ CREATE TABLE `smf_arcade_mobile_lists` (
   `enabled` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_list`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_arcade_mobile_lists` VALUES
 (1,'arcade_list_mobile_generic','','','','','ArcadeListMobileGeneric',1),
 (2,'arcade_list_mobile0','','','','','ArcadeListMobileLight',1);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_mobile_skins` (
   `id_skin` int(11) NOT NULL AUTO_INCREMENT,
   `skin_name` varchar(255) NOT NULL,
@@ -359,18 +359,18 @@ CREATE TABLE `smf_arcade_mobile_skins` (
   `enabled` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_skin`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_arcade_mobile_skins` VALUES
 (1,'arcade_skin_mobile_generic','','','','','ArcadeSkinMobileGeneric',1),
 (2,'arcade_skin_mobile0','','','','','ArcadeSkinMobileLight',1);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_modsettings` (
   `variable` varchar(255) NOT NULL DEFAULT '',
   `value` text NOT NULL,
   PRIMARY KEY (`variable`(191))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_arcade_modsettings` VALUES
 ('arcadeBehaviorCDN','1'),
 ('arcadeButtonPlacement','search'),
@@ -476,8 +476,8 @@ INSERT INTO `smf_arcade_modsettings` VALUES
 ('skin_most_popularB','5'),
 ('skin_most_rom_popular','30'),
 ('smfVersion','2.1.7');
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_newshouts` (
   `id_shout` int(11) NOT NULL AUTO_INCREMENT,
   `id_member` int(11) NOT NULL,
@@ -485,9 +485,9 @@ CREATE TABLE `smf_arcade_newshouts` (
   `time` int(11) NOT NULL,
   PRIMARY KEY (`id_shout`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_pdl1` (
   `id_member` int(10) unsigned NOT NULL,
   `count` int(10) unsigned DEFAULT NULL,
@@ -498,9 +498,9 @@ CREATE TABLE `smf_arcade_pdl1` (
   `permission` int(10) unsigned DEFAULT NULL,
   PRIMARY KEY (`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_pdl2` (
   `pdl_gameid` int(10) unsigned NOT NULL,
   `game_name` varchar(255) DEFAULT '',
@@ -514,9 +514,9 @@ CREATE TABLE `smf_arcade_pdl2` (
   `rom_arcade` int(10) unsigned DEFAULT 0,
   PRIMARY KEY (`pdl_gameid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_rates` (
   `id_member` int(10) unsigned NOT NULL,
   `id_game` int(10) unsigned NOT NULL,
@@ -525,9 +525,9 @@ CREATE TABLE `smf_arcade_rates` (
   PRIMARY KEY (`id_game`,`id_member`),
   KEY `id_game` (`id_game`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_scores` (
   `id_score` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_game` int(10) unsigned DEFAULT NULL,
@@ -548,9 +548,9 @@ CREATE TABLE `smf_arcade_scores` (
   KEY `id_game` (`id_game`),
   KEY `personal_best` (`id_member`,`personal_best`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_arcade_skins` (
   `id_skin` int(11) NOT NULL AUTO_INCREMENT,
   `skin_name` varchar(255) NOT NULL,
@@ -562,14 +562,14 @@ CREATE TABLE `smf_arcade_skins` (
   `enabled` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_skin`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_arcade_skins` VALUES
 (1,'Enterprise-C','Subs-ArcadeSkinC.php','','','','ArcadeSkinC',1),
 (2,'Defiant','Subs-ArcadeSkinB.php','','','','ArcadeSkinB',1),
 (3,'Classic','Subs-ArcadeSkinA.php','','','ArcadeEnterpriseLang','Arcade',1),
 (4,'Enterprise-A','Subs-ArcadeSkinA.php','ArcadeSkinA','ArcadeEnterpriseAdmin','ArcadeEnterpriseLang','ArcadeSkinA',1);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_attachments` (
   `id_attach` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_thumb` int(10) unsigned NOT NULL DEFAULT 0,
@@ -592,9 +592,9 @@ CREATE TABLE `smf_attachments` (
   KEY `idx_attachment_type` (`attachment_type`),
   KEY `idx_id_thumb` (`id_thumb`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_awards` (
   `ID_AWARD` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `ITEM_ID` int(10) unsigned NOT NULL,
@@ -604,9 +604,9 @@ CREATE TABLE `smf_awards` (
   `sortorder` int(10) NOT NULL DEFAULT 0,
   PRIMARY KEY (`ID_AWARD`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_awards_extinfo` (
   `ITEM_ID` int(10) unsigned NOT NULL,
   `sort_order` int(10) unsigned NOT NULL DEFAULT 1000,
@@ -614,7 +614,7 @@ CREATE TABLE `smf_awards_extinfo` (
   `badge_sprite` tinytext DEFAULT NULL,
   PRIMARY KEY (`ITEM_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_awards_extinfo` VALUES
 (1,1000,'Potassium.',NULL),
 (2,1000,'Climb, climb we must!',NULL),
@@ -738,7 +738,7 @@ INSERT INTO `smf_awards_extinfo` VALUES
 (120,1000,'NO ONE WILL SHED A TEAR FOR HIM. INSIDE, HE WAS PROBABLY STONE ALREADY.',NULL),
 (121,1000,'ARE WE PLAYING A GAME?',NULL),
 (122,1000,'IF YOU CHIBBIES KEEP BULLYING ME, I\'M GONNA TELL!!!',NULL),
-(123,1000,'',NULL),
+(123,1000,'IT\'S TIME FOR MY ULTIMATE TACTIC!',NULL),
 (193,1000,'Contributor of site graphics, theme, or code!',NULL),
 (194,1000,'A MAN OF THE [PIPIS]. A REAL [PIPIS] PERSON!',NULL),
 (195,1000,'(Its lack of facial features is unsettling.)',NULL),
@@ -759,18 +759,37 @@ INSERT INTO `smf_awards_extinfo` VALUES
 (213,1000,'3rd Place Winner of the \"Design a Better Banner\" Contest!',NULL),
 (214,1000,'2nd Place Winner of the \"Design a Better Banner\" Contest!',NULL),
 (215,1000,'Successfully used the $5 pizza gift card!',NULL),
-(216,1000,'#1 Burger Discoverer!',NULL);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(216,1000,'#1 Burger Discoverer!',NULL),
+(221,1000,'SORRY TO KEEP YOU WAITING!',NULL),
+(222,1000,'',NULL),
+(223,1000,'I WAS THE CRIMINELL ALL ALONG...',NULL),
+(224,1000,'GO FORTH... WITH LOVE IN YOUR STEPS!',NULL),
+(225,1000,'MEW~!',NULL),
+(226,1000,'MEW. MEW! MEW!!!',NULL),
+(227,1000,'FLOWERS ARE SWEETER THAN DIAMONDS.',NULL),
+(228,1000,'HALF-OFF? OFF-HALF?',NULL),
+(229,1000,'(SWISCHES MY BIG FLUFFY $$$$-ING TAIL)',NULL),
+(230,1000,'KON KON~ KEE KEE~',NULL),
+(231,1000,'BLACKBIRDS, CALLING TO THE DEAD OF NIGHT.',NULL),
+(232,1000,'HEH, BEHIND YOU!',NULL),
+(233,1000,'NYON!',NULL),
+(234,1000,'FLY AWAY, FLY AWAY...',NULL),
+(235,1000,'SORRY, I HAVE TO TAKE A CALL.',NULL),
+(236,1000,'LITTLE DIRT NEVER HURT',NULL),
+(237,1000,'NOW GO AND DON\'T COME BACK UNTIL YOUR ENLIGHTENED... BINCH',NULL),
+(238,1000,'WAVES CRASH FAR, FAR, FAR BELOW.',NULL),
+(241,1000,'*(It\'s frozen solid...)',NULL);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_awards_overrides` (
   `ID_AWARD` int(10) NOT NULL,
   `image` tinytext DEFAULT NULL,
   `hover_text` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`ID_AWARD`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_background_tasks` (
   `id_task` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `task_file` varchar(255) NOT NULL DEFAULT '',
@@ -779,9 +798,9 @@ CREATE TABLE `smf_background_tasks` (
   `claimed_time` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_task`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_ban_groups` (
   `id_ban_group` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
@@ -795,9 +814,9 @@ CREATE TABLE `smf_ban_groups` (
   `notes` text NOT NULL,
   PRIMARY KEY (`id_ban_group`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_ban_items` (
   `id_ban` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `id_ban_group` smallint(5) unsigned NOT NULL DEFAULT 0,
@@ -811,9 +830,9 @@ CREATE TABLE `smf_ban_items` (
   KEY `idx_id_ban_group` (`id_ban_group`),
   KEY `idx_id_ban_ip` (`ip_low`,`ip_high`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_board_permissions` (
   `id_group` smallint(6) NOT NULL DEFAULT 0,
   `id_profile` smallint(5) unsigned NOT NULL DEFAULT 0,
@@ -821,7 +840,7 @@ CREATE TABLE `smf_board_permissions` (
   `add_deny` tinyint(4) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id_group`,`id_profile`,`permission`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_board_permissions` VALUES
 (-1,1,'poll_view',1),
 (-1,1,'view_attachments',1),
@@ -3625,16 +3644,208 @@ INSERT INTO `smf_board_permissions` VALUES
 (63,5,'post_draft',1),
 (63,5,'post_reply_any',1),
 (63,5,'post_reply_own',1),
-(63,5,'report_any',1);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(63,5,'report_any',1),
+(64,1,'delete_own',1),
+(64,1,'lock_own',1),
+(64,1,'modify_own',1),
+(64,1,'poll_add_own',1),
+(64,1,'poll_edit_own',1),
+(64,1,'poll_lock_own',1),
+(64,1,'poll_post',1),
+(64,1,'poll_view',1),
+(64,1,'poll_vote',1),
+(64,1,'post_attachment',1),
+(64,1,'post_draft',1),
+(64,1,'post_new',1),
+(64,1,'post_reply_any',1),
+(64,1,'post_reply_own',1),
+(64,1,'post_unapproved_attachments',1),
+(64,1,'post_unapproved_replies_any',1),
+(64,1,'post_unapproved_replies_own',1),
+(64,1,'post_unapproved_topics',1),
+(64,1,'remove_own',1),
+(64,1,'report_any',1),
+(64,1,'view_attachments',1),
+(64,2,'delete_own',1),
+(64,2,'lock_own',1),
+(64,2,'modify_own',1),
+(64,2,'poll_view',1),
+(64,2,'poll_vote',1),
+(64,2,'post_attachment',1),
+(64,2,'post_draft',1),
+(64,2,'post_new',1),
+(64,2,'post_reply_any',1),
+(64,2,'post_reply_own',1),
+(64,2,'post_unapproved_attachments',1),
+(64,2,'post_unapproved_replies_any',1),
+(64,2,'post_unapproved_replies_own',1),
+(64,2,'post_unapproved_topics',1),
+(64,2,'remove_own',1),
+(64,2,'report_any',1),
+(64,2,'view_attachments',1),
+(64,3,'delete_own',1),
+(64,3,'lock_own',1),
+(64,3,'modify_own',1),
+(64,3,'poll_view',1),
+(64,3,'poll_vote',1),
+(64,3,'post_attachment',1),
+(64,3,'post_reply_any',1),
+(64,3,'post_reply_own',1),
+(64,3,'post_unapproved_attachments',1),
+(64,3,'post_unapproved_replies_any',1),
+(64,3,'post_unapproved_replies_own',1),
+(64,3,'remove_own',1),
+(64,3,'report_any',1),
+(64,3,'view_attachments',1),
+(64,4,'poll_view',1),
+(64,4,'poll_vote',1),
+(64,4,'report_any',1),
+(64,4,'view_attachments',1),
+(64,5,'delete_own',1),
+(64,5,'modify_own',1),
+(64,5,'poll_view',1),
+(64,5,'poll_vote',1),
+(64,5,'post_draft',1),
+(64,5,'post_reply_any',1),
+(64,5,'post_reply_own',1),
+(64,5,'report_any',1),
+(65,1,'delete_own',1),
+(65,1,'lock_own',1),
+(65,1,'modify_own',1),
+(65,1,'poll_add_own',1),
+(65,1,'poll_edit_own',1),
+(65,1,'poll_lock_own',1),
+(65,1,'poll_post',1),
+(65,1,'poll_view',1),
+(65,1,'poll_vote',1),
+(65,1,'post_attachment',1),
+(65,1,'post_draft',1),
+(65,1,'post_new',1),
+(65,1,'post_reply_any',1),
+(65,1,'post_reply_own',1),
+(65,1,'post_unapproved_attachments',1),
+(65,1,'post_unapproved_replies_any',1),
+(65,1,'post_unapproved_replies_own',1),
+(65,1,'post_unapproved_topics',1),
+(65,1,'remove_own',1),
+(65,1,'report_any',1),
+(65,1,'view_attachments',1),
+(65,2,'delete_own',1),
+(65,2,'lock_own',1),
+(65,2,'modify_own',1),
+(65,2,'poll_view',1),
+(65,2,'poll_vote',1),
+(65,2,'post_attachment',1),
+(65,2,'post_draft',1),
+(65,2,'post_new',1),
+(65,2,'post_reply_any',1),
+(65,2,'post_reply_own',1),
+(65,2,'post_unapproved_attachments',1),
+(65,2,'post_unapproved_replies_any',1),
+(65,2,'post_unapproved_replies_own',1),
+(65,2,'post_unapproved_topics',1),
+(65,2,'remove_own',1),
+(65,2,'report_any',1),
+(65,2,'view_attachments',1),
+(65,3,'delete_own',1),
+(65,3,'lock_own',1),
+(65,3,'modify_own',1),
+(65,3,'poll_view',1),
+(65,3,'poll_vote',1),
+(65,3,'post_attachment',1),
+(65,3,'post_reply_any',1),
+(65,3,'post_reply_own',1),
+(65,3,'post_unapproved_attachments',1),
+(65,3,'post_unapproved_replies_any',1),
+(65,3,'post_unapproved_replies_own',1),
+(65,3,'remove_own',1),
+(65,3,'report_any',1),
+(65,3,'view_attachments',1),
+(65,4,'poll_view',1),
+(65,4,'poll_vote',1),
+(65,4,'report_any',1),
+(65,4,'view_attachments',1),
+(65,5,'delete_own',1),
+(65,5,'modify_own',1),
+(65,5,'poll_view',1),
+(65,5,'poll_vote',1),
+(65,5,'post_draft',1),
+(65,5,'post_reply_any',1),
+(65,5,'post_reply_own',1),
+(65,5,'report_any',1),
+(66,1,'delete_own',1),
+(66,1,'lock_own',1),
+(66,1,'modify_own',1),
+(66,1,'poll_add_own',1),
+(66,1,'poll_edit_own',1),
+(66,1,'poll_lock_own',1),
+(66,1,'poll_post',1),
+(66,1,'poll_view',1),
+(66,1,'poll_vote',1),
+(66,1,'post_attachment',1),
+(66,1,'post_draft',1),
+(66,1,'post_new',1),
+(66,1,'post_reply_any',1),
+(66,1,'post_reply_own',1),
+(66,1,'post_unapproved_attachments',1),
+(66,1,'post_unapproved_replies_any',1),
+(66,1,'post_unapproved_replies_own',1),
+(66,1,'post_unapproved_topics',1),
+(66,1,'remove_own',1),
+(66,1,'report_any',1),
+(66,1,'view_attachments',1),
+(66,2,'delete_own',1),
+(66,2,'lock_own',1),
+(66,2,'modify_own',1),
+(66,2,'poll_view',1),
+(66,2,'poll_vote',1),
+(66,2,'post_attachment',1),
+(66,2,'post_draft',1),
+(66,2,'post_new',1),
+(66,2,'post_reply_any',1),
+(66,2,'post_reply_own',1),
+(66,2,'post_unapproved_attachments',1),
+(66,2,'post_unapproved_replies_any',1),
+(66,2,'post_unapproved_replies_own',1),
+(66,2,'post_unapproved_topics',1),
+(66,2,'remove_own',1),
+(66,2,'report_any',1),
+(66,2,'view_attachments',1),
+(66,3,'delete_own',1),
+(66,3,'lock_own',1),
+(66,3,'modify_own',1),
+(66,3,'poll_view',1),
+(66,3,'poll_vote',1),
+(66,3,'post_attachment',1),
+(66,3,'post_reply_any',1),
+(66,3,'post_reply_own',1),
+(66,3,'post_unapproved_attachments',1),
+(66,3,'post_unapproved_replies_any',1),
+(66,3,'post_unapproved_replies_own',1),
+(66,3,'remove_own',1),
+(66,3,'report_any',1),
+(66,3,'view_attachments',1),
+(66,4,'poll_view',1),
+(66,4,'poll_vote',1),
+(66,4,'report_any',1),
+(66,4,'view_attachments',1),
+(66,5,'delete_own',1),
+(66,5,'modify_own',1),
+(66,5,'poll_view',1),
+(66,5,'poll_vote',1),
+(66,5,'post_draft',1),
+(66,5,'post_reply_any',1),
+(66,5,'post_reply_own',1),
+(66,5,'report_any',1);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_board_permissions_view` (
   `id_group` smallint(6) NOT NULL DEFAULT 0,
   `id_board` smallint(5) unsigned NOT NULL,
   `deny` smallint(6) NOT NULL,
   PRIMARY KEY (`id_group`,`id_board`,`deny`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_board_permissions_view` VALUES
 (-1,1,0),
 (-1,2,0),
@@ -3653,6 +3864,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (-1,16,1),
 (-1,17,0),
 (-1,18,0),
+(-1,19,1),
 (0,1,0),
 (0,2,0),
 (0,3,0),
@@ -3670,6 +3882,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (0,16,1),
 (0,17,0),
 (0,18,0),
+(0,19,1),
 (2,1,0),
 (2,2,0),
 (2,3,0),
@@ -3688,6 +3901,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (2,16,0),
 (2,17,0),
 (2,18,0),
+(2,19,0),
 (4,1,0),
 (4,2,0),
 (4,3,0),
@@ -3780,6 +3994,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (26,16,1),
 (26,17,0),
 (26,18,0),
+(26,19,1),
 (27,1,0),
 (27,4,0),
 (27,5,0),
@@ -3795,6 +4010,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (27,16,1),
 (27,17,0),
 (27,18,0),
+(27,19,1),
 (28,1,0),
 (28,4,0),
 (28,5,0),
@@ -3810,6 +4026,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (28,16,1),
 (28,17,0),
 (28,18,0),
+(28,19,1),
 (29,1,0),
 (29,4,0),
 (29,5,0),
@@ -3825,6 +4042,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (29,16,1),
 (29,17,0),
 (29,18,0),
+(29,19,1),
 (30,1,0),
 (30,4,0),
 (30,5,0),
@@ -3840,6 +4058,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (30,16,1),
 (30,17,0),
 (30,18,0),
+(30,19,1),
 (31,1,0),
 (31,4,0),
 (31,5,0),
@@ -3855,6 +4074,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (31,16,1),
 (31,17,0),
 (31,18,0),
+(31,19,1),
 (32,1,0),
 (32,4,0),
 (32,5,0),
@@ -3870,6 +4090,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (32,16,1),
 (32,17,0),
 (32,18,0),
+(32,19,1),
 (33,1,0),
 (33,4,0),
 (33,5,0),
@@ -3885,6 +4106,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (33,16,1),
 (33,17,0),
 (33,18,0),
+(33,19,1),
 (34,1,0),
 (34,4,0),
 (34,5,0),
@@ -3900,6 +4122,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (34,16,1),
 (34,17,0),
 (34,18,0),
+(34,19,1),
 (35,1,0),
 (35,4,0),
 (35,5,0),
@@ -3915,6 +4138,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (35,16,1),
 (35,17,0),
 (35,18,0),
+(35,19,1),
 (36,1,0),
 (36,4,0),
 (36,5,0),
@@ -3930,6 +4154,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (36,16,1),
 (36,17,0),
 (36,18,0),
+(36,19,1),
 (37,1,0),
 (37,4,0),
 (37,5,0),
@@ -3945,6 +4170,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (37,16,1),
 (37,17,0),
 (37,18,0),
+(37,19,1),
 (38,1,0),
 (38,4,0),
 (38,5,0),
@@ -3960,6 +4186,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (38,16,1),
 (38,17,0),
 (38,18,0),
+(38,19,1),
 (39,1,0),
 (39,4,0),
 (39,5,0),
@@ -3975,6 +4202,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (39,16,1),
 (39,17,0),
 (39,18,0),
+(39,19,1),
 (40,1,0),
 (40,4,0),
 (40,5,0),
@@ -3990,6 +4218,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (40,16,1),
 (40,17,0),
 (40,18,0),
+(40,19,1),
 (41,1,0),
 (41,4,0),
 (41,5,0),
@@ -4005,6 +4234,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (41,16,1),
 (41,17,0),
 (41,18,0),
+(41,19,1),
 (42,1,0),
 (42,4,0),
 (42,5,0),
@@ -4020,6 +4250,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (42,16,1),
 (42,17,0),
 (42,18,0),
+(42,19,1),
 (43,1,0),
 (43,4,0),
 (43,5,0),
@@ -4035,6 +4266,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (43,16,1),
 (43,17,0),
 (43,18,0),
+(43,19,1),
 (44,1,0),
 (44,4,0),
 (44,5,0),
@@ -4050,6 +4282,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (44,16,1),
 (44,17,0),
 (44,18,0),
+(44,19,1),
 (45,1,0),
 (45,4,0),
 (45,5,0),
@@ -4065,6 +4298,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (45,16,1),
 (45,17,0),
 (45,18,0),
+(45,19,1),
 (46,1,0),
 (46,4,0),
 (46,5,0),
@@ -4080,6 +4314,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (46,16,1),
 (46,17,0),
 (46,18,0),
+(46,19,1),
 (47,1,0),
 (47,4,0),
 (47,5,0),
@@ -4095,6 +4330,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (47,16,1),
 (47,17,0),
 (47,18,0),
+(47,19,1),
 (48,1,0),
 (48,4,0),
 (48,5,0),
@@ -4110,6 +4346,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (48,16,1),
 (48,17,0),
 (48,18,0),
+(48,19,1),
 (49,1,0),
 (49,4,0),
 (49,5,0),
@@ -4125,6 +4362,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (49,16,1),
 (49,17,0),
 (49,18,0),
+(49,19,1),
 (50,1,0),
 (50,4,0),
 (50,5,0),
@@ -4140,6 +4378,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (50,16,1),
 (50,17,0),
 (50,18,0),
+(50,19,1),
 (51,1,0),
 (51,4,0),
 (51,5,0),
@@ -4155,6 +4394,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (51,16,1),
 (51,17,0),
 (51,18,0),
+(51,19,1),
 (52,1,0),
 (52,4,0),
 (52,5,0),
@@ -4170,6 +4410,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (52,16,1),
 (52,17,0),
 (52,18,0),
+(52,19,1),
 (53,1,0),
 (53,4,0),
 (53,5,0),
@@ -4185,6 +4426,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (53,16,1),
 (53,17,0),
 (53,18,0),
+(53,19,1),
 (54,1,0),
 (54,4,0),
 (54,5,0),
@@ -4200,6 +4442,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (54,16,1),
 (54,17,0),
 (54,18,0),
+(54,19,1),
 (55,1,0),
 (55,4,0),
 (55,5,0),
@@ -4215,6 +4458,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (55,16,1),
 (55,17,0),
 (55,18,0),
+(55,19,1),
 (56,1,0),
 (56,4,0),
 (56,5,0),
@@ -4230,6 +4474,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (56,16,1),
 (56,17,0),
 (56,18,0),
+(56,19,1),
 (57,1,0),
 (57,4,0),
 (57,5,0),
@@ -4245,6 +4490,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (57,16,1),
 (57,17,0),
 (57,18,0),
+(57,19,1),
 (58,1,0),
 (58,4,0),
 (58,5,0),
@@ -4260,6 +4506,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (58,16,1),
 (58,17,0),
 (58,18,0),
+(58,19,1),
 (59,1,0),
 (59,4,0),
 (59,5,0),
@@ -4275,6 +4522,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (59,16,1),
 (59,17,0),
 (59,18,0),
+(59,19,1),
 (60,1,0),
 (60,4,0),
 (60,5,0),
@@ -4291,6 +4539,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (60,16,1),
 (60,17,0),
 (60,18,0),
+(60,19,1),
 (61,1,0),
 (61,2,0),
 (61,3,0),
@@ -4309,6 +4558,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (61,16,1),
 (61,17,0),
 (61,18,0),
+(61,19,1),
 (62,1,0),
 (62,2,0),
 (62,3,0),
@@ -4327,6 +4577,7 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (62,16,1),
 (62,17,0),
 (62,18,0),
+(62,19,1),
 (63,1,0),
 (63,2,0),
 (63,3,0),
@@ -4344,9 +4595,67 @@ INSERT INTO `smf_board_permissions_view` VALUES
 (63,15,1),
 (63,16,1),
 (63,17,0),
-(63,18,0);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(63,18,0),
+(63,19,1),
+(64,1,0),
+(64,2,0),
+(64,3,0),
+(64,4,0),
+(64,5,0),
+(64,6,0),
+(64,7,0),
+(64,8,0),
+(64,9,0),
+(64,10,0),
+(64,11,0),
+(64,12,0),
+(64,13,0),
+(64,14,0),
+(64,15,1),
+(64,16,1),
+(64,17,0),
+(64,18,0),
+(64,19,1),
+(65,1,0),
+(65,2,0),
+(65,3,0),
+(65,4,0),
+(65,5,0),
+(65,6,0),
+(65,7,0),
+(65,8,0),
+(65,9,0),
+(65,10,0),
+(65,11,0),
+(65,12,0),
+(65,13,0),
+(65,14,0),
+(65,15,1),
+(65,16,1),
+(65,17,0),
+(65,18,0),
+(65,19,1),
+(66,1,0),
+(66,2,0),
+(66,3,0),
+(66,4,0),
+(66,5,0),
+(66,6,0),
+(66,7,0),
+(66,8,0),
+(66,9,0),
+(66,10,0),
+(66,11,0),
+(66,12,0),
+(66,13,0),
+(66,14,0),
+(66,15,1),
+(66,16,1),
+(66,17,0),
+(66,18,0),
+(66,19,0);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_boards` (
   `id_board` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
   `id_cat` tinyint(3) unsigned NOT NULL DEFAULT 0,
@@ -4378,28 +4687,29 @@ CREATE TABLE `smf_boards` (
   KEY `idx_id_msg_updated` (`id_msg_updated`),
   KEY `idx_member_groups` (`member_groups`(48))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_boards` VALUES
-(1,1,0,0,3,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,51,59,57,56,32,52,4,5,6,7,8,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,60,61,63,62',5,'Rules, News, and Announcements','Information and news about the DELTARUNE Unofficial Message Boards. Remember to read the rules!',0,0,0,0,0,0,0,'','',1,1,2,0),
-(2,1,0,0,4,0,0,'-1,0,2,4,5,6,7,8,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,61,63,62',1,'Help and Suggestions','Ask questions and give suggestions about the DELTARUNE Unofficial Message Boards.',0,0,0,0,0,0,0,'','',1,1,2,0),
-(3,1,0,0,5,0,0,'-1,0,2,4,5,6,7,8,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,61,63,62',1,'Introductions','New to the boards? Introduce yourself here!',0,0,0,0,0,0,0,'','',1,1,2,0),
-(4,2,0,0,7,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62',1,'General DELTARUNE Discussions','Discuss DELTARUNE here.',0,0,0,0,0,0,0,'','',1,3,5,0),
-(5,2,0,0,8,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62',1,'DELTARUNE Creative Works','Post DELTARUNE-related fan-art, fan-fiction, and more!',0,0,0,0,0,0,0,'','',1,4,6,0),
-(6,2,1,5,9,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62',1,'DELTARUNE Original Characters','Share and discuss DELTARUNE-related original characters here!',0,0,0,0,0,0,0,'','',1,4,6,0),
-(7,3,0,0,10,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62',1,'General UNDERTALE Discussions','Discuss UNDERTALE here.',0,0,0,0,0,0,0,'','',1,3,5,0),
-(8,3,0,0,11,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62',1,'UNDERTALE Creative Works','Post UNDERTALE-related fan-art, fan-fiction, and more!',0,0,0,0,0,0,0,'','',1,4,6,0),
-(9,4,0,0,12,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62',1,'Off-Topic Discussions','Talk about things that aren\'t DELTARUNE or UNDERTALE here!',0,0,0,0,0,0,0,'','',1,3,5,0),
-(10,4,0,0,13,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62',1,'Off-Topic Creative Works','Post your creative works here!',0,0,0,0,0,0,0,'','',1,4,6,0),
-(11,4,0,0,14,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,51,59,57,56,32,52,60,61,63,62',1,'Forum Games + Spam','Play forum games, test BBCode, and more! YOU CAN DO ANYTHING!',0,0,0,0,0,0,0,'','',1,1,2,0),
-(12,4,0,0,16,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62',1,'Blogging Threads','Threads for blogging.',0,0,0,0,0,0,0,'','',1,1,2,0),
-(13,5,0,0,17,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62',1,'General Roleplay','Engage in any kind of roleplay here! (Please refrain from roleplaying outside of this board.)',0,0,0,0,0,0,0,'','',1,5,7,0),
-(14,5,1,13,18,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62',1,'OOC Roleplay Discussion','Discuss and plan roleplay here!',0,0,0,0,0,0,0,'','',1,5,7,0),
-(15,7,0,0,1,0,0,'2',1,'Staff','Private board for moderators to discuss moderation.',0,0,0,0,0,0,0,'','60,61,63,62',0,1,2,0),
-(16,7,0,0,2,0,0,'2',1,'Trash Can','',0,0,1,0,0,0,0,'','-1,0,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,51,59,57,56,10,32,52,60,61,63,62',0,1,2,0),
-(17,1,0,0,6,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,51,59,57,56,32,52,60,61,63,62',5,'Site Contribution','Want to help the DUMB? Check this board!',0,0,0,0,0,0,0,'','',1,1,2,0),
-(18,4,1,11,15,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,51,59,57,56,32,52,60,61,63,62',1,'D$ Marketplace','',0,0,0,0,0,0,0,'','',1,1,2,0);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(1,1,0,0,4,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,51,59,57,56,32,52,4,5,6,7,8,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,60,61,63,62,64,65,66',5,'Rules, News, and Announcements','Information and news about the DELTARUNE Unofficial Message Boards. Remember to read the rules!',0,0,0,0,0,0,0,'','',1,1,2,0),
+(2,1,0,0,5,0,0,'-1,0,2,4,5,6,7,8,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,61,63,62,64,65,66',1,'Help and Suggestions','Ask questions and give suggestions about the DELTARUNE Unofficial Message Boards.',0,0,0,0,0,0,0,'','',1,1,2,0),
+(3,1,0,0,6,0,0,'-1,0,2,4,5,6,7,8,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,61,63,62,64,65,66',1,'Introductions','New to the boards? Introduce yourself here!',0,0,0,0,0,0,0,'','',1,1,2,0),
+(4,2,0,0,8,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62,64,65,66',1,'General DELTARUNE Discussions','Discuss DELTARUNE here.',0,0,0,0,0,0,0,'','',1,3,5,0),
+(5,2,0,0,9,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62,64,65,66',1,'DELTARUNE Creative Works','Post DELTARUNE-related fan-art, fan-fiction, and more!',0,0,0,0,0,0,0,'','',1,4,6,0),
+(6,2,1,5,10,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62,64,65,66',1,'DELTARUNE Original Characters','Share and discuss DELTARUNE-related original characters here!',0,0,0,0,0,0,0,'','',1,4,6,0),
+(7,3,0,0,11,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62,64,65,66',1,'General UNDERTALE Discussions','Discuss UNDERTALE here.',0,0,0,0,0,0,0,'','',1,3,5,0),
+(8,3,0,0,12,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62,64,65,66',1,'UNDERTALE Creative Works','Post UNDERTALE-related fan-art, fan-fiction, and more!',0,0,0,0,0,0,0,'','',1,4,6,0),
+(9,4,0,0,13,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62,64,65,66',1,'Off-Topic Discussions','Talk about things that aren\'t DELTARUNE or UNDERTALE here!',0,0,0,0,0,0,0,'','',1,3,5,0),
+(10,4,0,0,14,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62,64,65,66',1,'Off-Topic Creative Works','Post your creative works here!',0,0,0,0,0,0,0,'','',1,4,6,0),
+(11,4,0,0,15,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,51,59,57,56,32,52,60,61,63,62,64,65,66',1,'Forum Games + Spam','Play forum games, test BBCode, and more! YOU CAN DO ANYTHING!',0,0,0,0,0,0,0,'','',1,1,2,0),
+(12,4,0,0,17,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62,64,65,66',1,'Blogging Threads','Threads for blogging.',0,0,0,0,0,0,0,'','',1,1,2,0),
+(13,5,0,0,18,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62,64,65,66',1,'General Roleplay','Engage in any kind of roleplay here! (Please refrain from roleplaying outside of this board.)',0,0,0,0,0,0,0,'','',1,5,7,0),
+(14,5,1,13,19,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,60,51,59,57,56,32,52,61,63,62,64,65,66',1,'OOC Roleplay Discussion','Discuss and plan roleplay here!',0,0,0,0,0,0,0,'','',1,5,7,0),
+(15,7,0,0,1,0,0,'2',1,'Staff','Private board for moderators to discuss moderation.',0,0,0,0,0,0,0,'','60,61,63,62,64,65,66',0,1,2,0),
+(16,7,0,0,3,0,0,'2',1,'Trash Can','',0,0,1,0,0,0,0,'','-1,0,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,51,59,57,56,10,32,52,60,61,63,62,64,65,66',0,1,2,0),
+(17,1,0,0,7,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,51,59,57,56,32,52,60,61,63,62,64,65,66',5,'Site Contribution','Want to help the DUMB? Check this board!',0,0,0,0,0,0,0,'','',1,1,2,0),
+(18,4,1,11,16,0,0,'-1,0,2,49,26,58,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,53,45,54,46,47,55,48,50,51,59,57,56,32,52,60,61,63,62,64,65,66',1,'D$ Marketplace','',0,0,0,0,0,0,0,'','',1,1,2,0),
+(19,7,0,0,2,0,0,'2,66',1,'Event Planning','For planning DUMB events.',0,0,0,0,0,0,0,'','-1,0,49,64,26,58,27,28,29,30,31,33,34,35,36,65,37,62,38,39,40,41,42,43,44,53,45,54,46,47,55,48,61,50,60,51,59,57,56,32,63,52',1,1,2,0);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_breeze_comments` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `status_id` int(11) NOT NULL,
@@ -4409,18 +4719,18 @@ CREATE TABLE `smf_breeze_comments` (
   `created_at` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`,`status_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_breeze_options` (
   `member_id` int(11) NOT NULL,
   `variable` varchar(255) NOT NULL DEFAULT '',
   `value` text DEFAULT NULL,
   PRIMARY KEY (`member_id`,`variable`(191))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_breeze_status` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `wall_id` int(11) NOT NULL,
@@ -4430,9 +4740,9 @@ CREATE TABLE `smf_breeze_status` (
   `created_at` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`,`wall_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_calendar` (
   `id_event` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
   `start_date` date NOT NULL DEFAULT '1004-01-01',
@@ -4450,9 +4760,9 @@ CREATE TABLE `smf_calendar` (
   KEY `idx_end_date` (`end_date`),
   KEY `idx_topic` (`id_topic`,`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_calendar_holidays` (
   `id_holiday` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
   `event_date` date NOT NULL DEFAULT '1004-01-01',
@@ -4460,9 +4770,9 @@ CREATE TABLE `smf_calendar_holidays` (
   PRIMARY KEY (`id_holiday`),
   KEY `idx_event_date` (`event_date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_categories` (
   `id_cat` tinyint(3) unsigned NOT NULL AUTO_INCREMENT,
   `cat_order` tinyint(4) NOT NULL DEFAULT 0,
@@ -4471,7 +4781,7 @@ CREATE TABLE `smf_categories` (
   `can_collapse` tinyint(4) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id_cat`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_categories` VALUES
 (1,1,'The Message Boards','',1),
 (2,2,'DELTARUNE','',1),
@@ -4479,8 +4789,8 @@ INSERT INTO `smf_categories` VALUES
 (4,4,'UNRELATED','',1),
 (5,5,'Roleplaying','',1),
 (7,0,'Staff Only','',1);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_custom_fields` (
   `id_field` smallint(6) NOT NULL AUTO_INCREMENT,
   `col_name` varchar(12) NOT NULL DEFAULT '',
@@ -4505,7 +4815,7 @@ CREATE TABLE `smf_custom_fields` (
   PRIMARY KEY (`id_field`),
   UNIQUE KEY `idx_col_name` (`col_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_custom_fields` VALUES
 (3,'cust_loca','{location}','{location_desc}','text',50,'',2,'nohtml',0,1,0,'forumprofile',0,1,0,0,'','',0),
 (5,'cust_descri','About Me','You can write a short summary for your profile here. (BBCode is allowed!)','textarea',0,'',7,'nohtml',0,0,0,'forumprofile',0,1,1,0,'20,60','',2),
@@ -4517,39 +4827,39 @@ INSERT INTO `smf_custom_fields` VALUES
 (12,'cust_intere','Interests','','textarea',255,'',1,'nohtml',0,0,0,'forumprofile',0,1,0,0,'4,30','',0),
 (13,'cust_person','Personal Photo','Enter a URL to an image to be shown as your personal photo on your profile.','text',255,'',9,'regex/^[^\'\"<>&]+$/',0,0,0,'forumprofile',0,1,0,0,'','<img src=\"{INPUT}\" alt=\"Personal photo\">',6),
 (14,'cust_disabl','Disable GIFs?','If checked, animations on the mini-profile will only play when hovered over. Otherwise, mini-profile animations will always play.','check',255,'',10,'nohtml',0,0,0,'theme',2,1,0,0,'','',0);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_eventscore` (
   `id_member` mediumint(8) unsigned NOT NULL,
   `event` varchar(50) NOT NULL,
   `score` int(10) DEFAULT NULL,
   PRIMARY KEY (`id_member`,`event`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_group_moderators` (
   `id_group` smallint(5) unsigned NOT NULL DEFAULT 0,
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_group`,`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_interestmod` (
   `USER_ID` int(10) NOT NULL,
   `interest` int(10) DEFAULT NULL,
   PRIMARY KEY (`USER_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_itemlongtext` (
   `ITEM_ID` int(10) NOT NULL,
   `value` text DEFAULT NULL,
   PRIMARY KEY (`ITEM_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_itemlongtext` VALUES
 (158,'It slipped through your hand\r\n\r\nAnd you couldn\'t find it anymore.'),
 (159,'(...The ticket phases through your hand.)'),
@@ -4581,8 +4891,8 @@ INSERT INTO `smf_itemlongtext` VALUES
 (186,'(You open up the Trash Bag...)\r\n\r\n(Among other items, there are novelty pencils and fake tattoos inside.)\r\n\r\n(You don\'t need any of this.)'),
 (187,'<img src=\"/assets/items/spr_bromide_f_0.png\" alt=\"BromideF\">'),
 (188,'<img src=\"/assets/items/spr_bromide_r_0.png\" alt=\"BromideR\">');
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_actions` (
   `id_action` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_log` tinyint(3) unsigned NOT NULL DEFAULT 1,
@@ -4602,9 +4912,9 @@ CREATE TABLE `smf_log_actions` (
   KEY `idx_id_msg` (`id_msg`),
   KEY `idx_id_topic_id_log` (`id_topic`,`id_log`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_activity` (
   `date` date NOT NULL,
   `hits` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -4614,9 +4924,9 @@ CREATE TABLE `smf_log_activity` (
   `most_on` smallint(5) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_banned` (
   `id_ban_log` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -4626,18 +4936,18 @@ CREATE TABLE `smf_log_banned` (
   PRIMARY KEY (`id_ban_log`),
   KEY `idx_log_time` (`log_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_boards` (
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `id_board` smallint(5) unsigned NOT NULL DEFAULT 0,
   `id_msg` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_member`,`id_board`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_comments` (
   `id_comment` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -4654,9 +4964,9 @@ CREATE TABLE `smf_log_comments` (
   KEY `idx_log_time` (`log_time`),
   KEY `idx_comment_type` (`comment_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_digest` (
   `id_topic` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `id_msg` int(10) unsigned NOT NULL DEFAULT 0,
@@ -4664,9 +4974,9 @@ CREATE TABLE `smf_log_digest` (
   `daily` tinyint(3) unsigned NOT NULL DEFAULT 0,
   `exclude` mediumint(8) unsigned NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_errors` (
   `id_error` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `log_time` int(10) unsigned NOT NULL DEFAULT 0,
@@ -4684,18 +4994,18 @@ CREATE TABLE `smf_log_errors` (
   KEY `idx_id_member` (`id_member`),
   KEY `idx_ip` (`ip`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_floodcontrol` (
   `ip` varbinary(16) NOT NULL,
   `log_time` int(10) unsigned NOT NULL DEFAULT 0,
   `log_type` varchar(30) NOT NULL DEFAULT 'post',
   PRIMARY KEY (`ip`,`log_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_group_requests` (
   `id_request` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -4710,27 +5020,27 @@ CREATE TABLE `smf_log_group_requests` (
   PRIMARY KEY (`id_request`),
   KEY `idx_id_member` (`id_member`,`id_group`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_mark_read` (
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `id_board` smallint(5) unsigned NOT NULL DEFAULT 0,
   `id_msg` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_member`,`id_board`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_member_notices` (
   `id_notice` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `subject` varchar(255) NOT NULL DEFAULT '',
   `body` text NOT NULL,
   PRIMARY KEY (`id_notice`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_notify` (
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `id_topic` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -4740,9 +5050,9 @@ CREATE TABLE `smf_log_notify` (
   KEY `idx_id_topic` (`id_topic`,`id_member`),
   KEY `id_board` (`id_board`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_online` (
   `session` varchar(128) NOT NULL DEFAULT '',
   `log_time` int(11) NOT NULL DEFAULT 0,
@@ -4754,9 +5064,9 @@ CREATE TABLE `smf_log_online` (
   KEY `idx_log_time` (`log_time`),
   KEY `idx_id_member` (`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_packages` (
   `id_install` int(11) NOT NULL AUTO_INCREMENT,
   `filename` varchar(255) NOT NULL DEFAULT '',
@@ -4778,18 +5088,18 @@ CREATE TABLE `smf_log_packages` (
   PRIMARY KEY (`id_install`),
   KEY `idx_filename` (`filename`(15))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_polls` (
   `id_poll` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `id_choice` tinyint(3) unsigned NOT NULL DEFAULT 0,
-  KEY `idx_id_poll` (`id_poll`,`id_member`,`id_choice`)
+  UNIQUE KEY `idx_id_poll` (`id_poll`,`id_member`,`id_choice`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_reported` (
   `id_report` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `id_msg` int(10) unsigned NOT NULL DEFAULT 0,
@@ -4811,9 +5121,9 @@ CREATE TABLE `smf_log_reported` (
   KEY `idx_time_started` (`time_started`),
   KEY `idx_id_msg` (`id_msg`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_reported_comments` (
   `id_comment` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `id_report` mediumint(9) NOT NULL DEFAULT 0,
@@ -4827,9 +5137,9 @@ CREATE TABLE `smf_log_reported_comments` (
   KEY `idx_id_member` (`id_member`),
   KEY `idx_time_sent` (`time_sent`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_scheduled_tasks` (
   `id_log` mediumint(9) NOT NULL AUTO_INCREMENT,
   `id_task` smallint(6) NOT NULL DEFAULT 0,
@@ -4837,17 +5147,17 @@ CREATE TABLE `smf_log_scheduled_tasks` (
   `time_taken` float NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_log`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_search_messages` (
   `id_search` tinyint(3) unsigned NOT NULL DEFAULT 0,
   `id_msg` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_search`,`id_msg`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_search_results` (
   `id_search` tinyint(3) unsigned NOT NULL DEFAULT 0,
   `id_topic` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -4856,26 +5166,26 @@ CREATE TABLE `smf_log_search_results` (
   `num_matches` smallint(5) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_search`,`id_topic`,`id_msg`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_search_subjects` (
   `word` varchar(20) NOT NULL DEFAULT '',
   `id_topic` mediumint(8) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`word`,`id_topic`),
   KEY `idx_id_topic` (`id_topic`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_search_topics` (
   `id_search` tinyint(3) unsigned NOT NULL DEFAULT 0,
   `id_topic` mediumint(8) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_search`,`id_topic`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_spider_hits` (
   `id_hit` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_spider` smallint(5) unsigned NOT NULL DEFAULT 0,
@@ -4887,9 +5197,9 @@ CREATE TABLE `smf_log_spider_hits` (
   KEY `idx_log_time` (`log_time`),
   KEY `idx_processed` (`processed`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_spider_stats` (
   `id_spider` smallint(5) unsigned NOT NULL DEFAULT 0,
   `page_hits` int(11) NOT NULL DEFAULT 0,
@@ -4897,9 +5207,9 @@ CREATE TABLE `smf_log_spider_stats` (
   `stat_date` date NOT NULL DEFAULT '1004-01-01',
   PRIMARY KEY (`stat_date`,`id_spider`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_subscribed` (
   `id_sublog` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_subscribe` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -4920,9 +5230,9 @@ CREATE TABLE `smf_log_subscribed` (
   KEY `idx_status` (`status`),
   KEY `idx_id_member` (`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_log_topics` (
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `id_topic` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -4931,9 +5241,9 @@ CREATE TABLE `smf_log_topics` (
   PRIMARY KEY (`id_member`,`id_topic`),
   KEY `idx_id_topic` (`id_topic`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_loottable` (
   `ITEM_ID` int(10) NOT NULL,
   `ID_GRANTING` int(10) NOT NULL,
@@ -4941,7 +5251,7 @@ CREATE TABLE `smf_loottable` (
   `weight` int(10) DEFAULT NULL,
   PRIMARY KEY (`ITEM_ID`,`ID_GRANTING`,`is_category`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_loottable` VALUES
 (189,6,1,900),
 (189,7,1,19),
@@ -4949,18 +5259,19 @@ INSERT INTO `smf_loottable` VALUES
 (189,9,1,1),
 (189,143,0,1),
 (189,156,0,3),
-(190,2,1,1),
 (190,7,1,9),
 (190,9,1,1),
 (190,156,0,2),
-(191,2,1,1),
 (191,7,1,9),
 (191,8,1,90),
 (191,9,1,1),
 (191,143,0,1),
-(191,156,0,2);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(191,156,0,2),
+(220,2,1,9),
+(220,3,1,10),
+(220,14,1,6);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_mail_queue` (
   `id_mail` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `time_sent` int(11) NOT NULL DEFAULT 0,
@@ -4975,9 +5286,9 @@ CREATE TABLE `smf_mail_queue` (
   KEY `idx_time_sent` (`time_sent`),
   KEY `idx_mail_priority` (`priority`,`id_mail`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_member_logins` (
   `id_login` int(11) NOT NULL AUTO_INCREMENT,
   `id_member` mediumint(9) NOT NULL DEFAULT 0,
@@ -4988,9 +5299,9 @@ CREATE TABLE `smf_member_logins` (
   KEY `idx_id_member` (`id_member`),
   KEY `idx_time` (`time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_membergroups` (
   `id_group` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
   `group_name` varchar(80) NOT NULL DEFAULT '',
@@ -5006,10 +5317,10 @@ CREATE TABLE `smf_membergroups` (
   PRIMARY KEY (`id_group`),
   KEY `idx_min_posts` (`min_posts`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_membergroups` VALUES
-(1,'Administrator','','#00FFFF',-1,0,'1#administrator.png',0,0,-2,0),
-(2,'Global Moderator','','#000',-1,0,'1#moderator.png',0,0,-2,0),
+(1,'Administrator','','#00FFFF',-1,0,'1#frozen_title.png',0,0,-2,0),
+(2,'Global Moderator','','#000',-1,0,'1#frozen_title.png',0,0,-2,0),
 (3,'Moderator','','#000',-1,0,'1#moderator.png',0,0,-2,0),
 (4,'LV1','','',0,0,'1#blank.png',0,0,0,0),
 (5,'LV2','','',50,0,'2#blank.png',0,0,0,0),
@@ -5068,9 +5379,12 @@ INSERT INTO `smf_membergroups` VALUES
 (60,'Seapkeeper','','',-1,0,'1#seapkeeper.gif',0,0,0,0),
 (61,'Princess','','',-1,0,'1#princess.gif',0,0,0,0),
 (62,'His Best Friend','','',-1,0,'1#his_best_friend.gif',0,0,0,0),
-(63,'Their Best Friend','','',-1,0,'1#their_best_friend.gif',0,0,0,0);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(63,'Their Best Friend','','',-1,0,'1#their_best_friend.gif',0,0,0,0),
+(64,'Angel','','',-1,0,'1#angel_title.gif',0,0,0,0),
+(65,'Frozen','','',-1,0,'1#frozen_title.png',0,0,0,0),
+(66,'Event Planner','','',-1,0,'1#blank.png',0,0,0,0);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_members` (
   `id_member` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `member_name` varchar(80) NOT NULL DEFAULT '',
@@ -5144,11 +5458,11 @@ CREATE TABLE `smf_members` (
   KEY `idx_id_theme` (`id_theme`),
   KEY `idx_active_real_name` (`is_activated`,`real_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_members` VALUES
 (1,'admin',0,0,1,'',0,'admin',0,0,0,0,'','',0,'','$2y$13$BDtiyBKZihUJWMdAWBYpceViCbkzdws0VjC5asy6n7TpPFLvAp/PW','test@example.com','','1004-01-01','','',1,'','',0,'','','aaaa','aaaa','','',0,1,'',5,'','',4,0,'51d053c6f8e729c241ac337ecde8f55a','',0,'',1,'UTC','','',50,0,0,0,0,'',1,1);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_mentions` (
   `content_id` int(11) NOT NULL DEFAULT 0,
   `content_type` varchar(10) NOT NULL DEFAULT '',
@@ -5159,9 +5473,9 @@ CREATE TABLE `smf_mentions` (
   KEY `content` (`content_id`,`content_type`),
   KEY `mentionee` (`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_message_icons` (
   `id_icon` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
   `title` varchar(80) NOT NULL DEFAULT '',
@@ -5171,15 +5485,15 @@ CREATE TABLE `smf_message_icons` (
   PRIMARY KEY (`id_icon`),
   KEY `idx_id_board` (`id_board`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_message_icons` VALUES
 (1,'Standard','xx',0,0),
 (4,'Exclamation point','exclamation',0,3),
 (5,'Question mark','question',0,4),
 (6,'Lamp','lamp',0,5),
 (13,'Poll','poll',0,12);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_messages` (
   `id_msg` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_topic` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -5212,25 +5526,25 @@ CREATE TABLE `smf_messages` (
   KEY `idx_likes` (`likes`),
   FULLTEXT KEY `body` (`body`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_moderator_groups` (
   `id_board` smallint(5) unsigned NOT NULL DEFAULT 0,
   `id_group` smallint(5) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_board`,`id_group`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_moderators` (
   `id_board` smallint(5) unsigned NOT NULL DEFAULT 0,
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_board`,`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_moods` (
   `id_mood` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(80) NOT NULL DEFAULT '',
@@ -5240,7 +5554,7 @@ CREATE TABLE `smf_moods` (
   `active` tinyint(3) unsigned NOT NULL DEFAULT 1,
   PRIMARY KEY (`id_mood`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_moods` VALUES
 (1,'peaceful',':krisPeace:','',1,1),
 (2,'evil',':krisEvilEye:','',2,1),
@@ -5343,9 +5657,10 @@ INSERT INTO `smf_moods` VALUES
 (99,'mannerly',':manners:','',99,1),
 (100,'friendly',':IMAGE_FRIEND:','',100,1),
 (101,'antagonistic',':IMAGE_HATER:','',101,1),
-(102,'chill',':IMAGE_CHILL:','',102,1);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(102,'chill',':IMAGE_CHILL:','',102,1),
+(104,'frozen',':snowflake:','',1225,1);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_package_servers` (
   `id_server` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL DEFAULT '',
@@ -5354,12 +5669,12 @@ CREATE TABLE `smf_package_servers` (
   `extra` text DEFAULT NULL,
   PRIMARY KEY (`id_server`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_package_servers` VALUES
 (1,'Simple Machines Third-party Mod Site','https://custom.simplemachines.org/packages/mods','https://custom.simplemachines.org/api.php?action=validate;version=v1;smf_version={SMF_VERSION}',NULL),
 (2,'Simple Machines Downloads Site','https://download.simplemachines.org/browse.php?api=v1;smf_version={SMF_VERSION}','https://download.simplemachines.org/validate.php?api=v1;smf_version={SMF_VERSION}',NULL);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_pages` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `user_id` int(10) unsigned NOT NULL,
@@ -5369,36 +5684,37 @@ CREATE TABLE `smf_pages` (
   `views` int(10) unsigned DEFAULT 0,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_pages` VALUES
-(1,1,'BBCode Help','[center][size=6][font=Determination Mono]Text Formatting &amp; Colors[/font][/size][/center]\r\n[souptable]\r\n[table][tr][td][center][b]BBCode[/b][/center]\r\n[/td]\r\n[td][center][b]Syntax[/b][/center]\r\n[/td]\r\n[td][center][b]Example[/b][/center]\r\n[/td]\r\n[/tr]\r\n[tr][td]Bold[br][br]Makes text bold.[/td]\r\n[td][inlinecode][b]ILOVEMOUSE[/b][/inlinecode]\r\n[/td]\r\n[td][b]ILOVEMOUSE[/b][/td]\r\n[/tr]\r\n[tr][td]Italics[br][br]Makes text italicized.[/td]\r\n[td][inlinecode][i]ILOVEMOUSE[/i][/inlinecode]\r\n[/td]\r\n[td][i]ILOVEMOUSE[/i][/td]\r\n[/tr]\r\n[tr][td]Underline[br][br]Underlines text.[/td]\r\n[td][inlinecode][u]ILOVEMOUSE[/u][/inlinecode]\r\n[/td]\r\n[td][u]ILOVEMOUSE[/u][/td]\r\n[/tr]\r\n[tr][td]Strikethrough[br][br]SWOONs text.[/td]\r\n[td][inlinecode][s]ILOVEMOUSE[/s][/inlinecode]\r\n[/td]\r\n[td][s]ILOVEMOUSE[/s][/td]\r\n[/tr]\r\n[tr][td]Sub/Superscript[br][br]Places text above or below a line.[/td]\r\n[td][inlinecode]I[sub]LOVE[/sub][sup]MOUSE[/sup][/inlinecode]\r\n[/td]\r\n[td]I[sub]LOVE[/sub][sup]MOUSE[/sup][/td]\r\n[/tr]\r\n[tr][td]Font[br][br]Changes the font.[/td]\r\n[td][inlinecode][font=Comic Sans MS]i love mouse? well yeah, how else could i move my cursor.[/font][/inlinecode]\r\n[/td]\r\n[td][font=Comic Sans MS]i love mouse? well yeah, how else could i move my cursor.[/font][/td]\r\n[/tr]\r\n[tr][td]Font Size[br][br]Changes the font size.[/td]\r\n[td][inlinecode][size=1]I[/size]\r\n[size=4]LOVE[/size]\r\n[size=7]MOUSE[/size][/inlinecode]\r\n[/td]\r\n[td][size=1]I[/size]\r\n[size=4]LOVE[/size]\r\n[size=7]MOUSE[/size][/td]\r\n[/tr]\r\n[tr][td]Font Color[br][br]Changes font color.[/td]\r\n[td][inlinecode][color=hotpink]I want to eat sand on the beach with you, mew~[/color][/inlinecode]\r\n[/td]\r\n[td][color=hotpink]I want to eat sand on the beach with you, mew~[/color][/td]\r\n[/tr]\r\n[tr][td]Background Color[br][br]Changes background color of text.[/td]\r\n[td][inlinecode][bgcolor=black]EXCELLENT. TRULY EXCELLENT.[/bgcolor][/inlinecode]\r\n[/td]\r\n[td][bgcolor=black]EXCELLENT. TRULY EXCELLENT.[/bgcolor][/td]\r\n[/tr]\r\n[tr][td]Glow text[br][br]Makes text glow.[/td]\r\n[td][inlinecode][glow=red]YOUR TAKING TOO LONG[/glow][/inlinecode]\r\n[/td]\r\n[td][glow=red]YOUR TAKING TOO LONG[/glow][/td]\r\n[/tr]\r\n[tr][td]Hover text[br][br]Give text on hover.[/td]\r\n[td][inlinecode][hover=A school cross country shirt with a tear in it.]The drawer is mostly empty, except for...[/hover][/inlinecode]\r\n[/td]\r\n[td][hover=A school cross country shirt with a tear in it.]The drawer is mostly empty, except for...[/hover][/td]\r\n[/tr]\r\n[tr][td]In-line Spoiler[br][br]A spoiler that is in-line.[/td]\r\n[td][inlinecode][spoilertxt]In this land, only eyes blinded by darkness can see the way...[/spoilertxt][/inlinecode]\r\n[/td]\r\n[td][spoilertxt]In this land, only eyes blinded by darkness can see the way...[/spoilertxt][/td]\r\n[/tr]\r\n[tr][td]Title[br][br]Represent the styling of a special title.[/td]\r\n[td][inlinecode]Your rank was upgraded to &quot;[title=26]Bed Inspector[/title].&quot;[/inlinecode]\r\n[/td]\r\n[td]Your rank was upgraded to &quot;[title=26]Bed Inspector[/title].&quot;[/td]\r\n[/tr]\r\n[tr][td]Tag[br][br]Put a tag in the body of a post[/td]\r\n[td][inlinecode][tag]Pizza[/tag][/inlinecode]\r\n[/td]\r\n[td][tag]Pizza[/tag][/td]\r\n[/tr]\r\n[tr][td]Preformatted Text[br][br]Turns text into a monospace font, also preserves formatting.[/td]\r\n[td][inlinecode]\r\n[pre]THIS ISLAND IS A WORLD HERITAGE SITE![/pre]\r\n\r\n[/inlinecode]\r\n[/td]\r\n[td]\r\n[pre]THIS ISLAND IS A WORLD HERITAGE SITE![/pre]\r\n\r\n[/td]\r\n[/tr]\r\n[tr][td]No BBCode[br][br]Prevent BBCode styling.[/td]\r\n[td][inlinecode][nobbc][b]This is not bold.[/b][/nobbc][/inlinecode]\r\n[/td]\r\n[td][nobbc][b]This is not bold.[/b][/nobbc][/td]\r\n[/tr]\r\n[tr][td]In-line Code[br][br]Represent code in-line. Note: The [nobbc][nobbc][/nobbc] tag is used for demonstration purposes only.[/td]\r\n[td][inlinecode][nobbc][inlinecode]BUT YOU COLORED EACH OF US IN WITH CARE.[/inlinecode][/nobbc][/inlinecode]\r\n[/td]\r\n[td][inlinecode]BUT YOU COLORED EACH OF US IN WITH CARE.[/inlinecode][/td]\r\n[/tr]\r\n[/table]\r\n[/souptable]\r\n\r\n[hr]\r\n\r\n[center][size=6][font=Determination Mono]Media[/font][/size][/center]\r\n[souptable]\r\n[table][tr][td]Link[br][br]Makes a hyperlink.[/td]\r\n[td][inlinecode][url=&quot;https://deltarune.com/&quot;]DELTARUNE[/url][/inlinecode]\r\n[/td]\r\n[td][url=&quot;https://deltarune.com/&quot;]DELTARUNE[/url][/td]\r\n[/tr]\r\n[tr][td]Image[br][br]Inserts an image.[/td]\r\n[td][inlinecode][img]https://deltaruneboards.net/avatars/characters/jigsawry.png[/img][/inlinecode]\r\n[/td]\r\n[td][img]https://deltaruneboards.net/avatars/characters/jigsawry.png[/img][/td]\r\n[/tr]\r\n[tr][td]Smooth Image[br][br]Makes an image render with smooth rendering.[/td]\r\n[td][inlinecode][smooth][img]https://deltaruneboards.net/avatars/characters/jackenstein.png[/smooth][/img][/inlinecode][/td]\r\n[td][smooth][img]https://deltaruneboards.net/avatars/characters/jackenstein.png[/img][/smooth][/td]\r\n[/tr]\r\n[tr][td]Audio[br][br]Inserts an audio file.[/td]\r\n[td][inlinecode][audio]https://deltaruneboards.net/assets/audio/tropic.mp3[/audio][/inlinecode]\r\n[/td]\r\n[td][audio]https://deltaruneboards.net/assets/audio/tropic.mp3[/audio][/td]\r\n[/tr]\r\n[tr][td]Youtube[br][br]Embeds a Youtube video.[/td]\r\n[td][inlinecode]\r\n[youtube]YLeid-bIRQA[/youtube]\r\n[/inlinecode]\r\n[/td]\r\n[td][youtube]YLeid-bIRQA[/youtube]\r\n[/td]\r\n[/tr]\r\n[tr][td]Video[br][br]Embeds a video.[/td]\r\n[td][inlinecode]\r\n[video]https://deltarune.com/assets/sweepstakes/auction-berdly-video.webm[/video]\r\n[/inlinecode]\r\n[/td]\r\n[td][video]https://deltarune.com/assets/sweepstakes/auction-berdly-video.webm[/video]\r\n[/td]\r\n[/tr]\r\n[tr][td]Code[br][br]Inserts a codeblock (allows you to type BBCode without it formatting).[/td]\r\n[td][inlinecode]\r\n[code][b]ILOVEMOUSE[/b][/code]\r\n[/inlinecode][/td]\r\n[td][code][b]ILOVEMOUSE[/b][/code]\r\n[/td]\r\n[/tr]\r\n[tr][td]Quote[br][br]Quotes users. (Try to use the quote button on another&#39;s post whenever possible, it&#39;s much easier.)[/td]\r\n[td][inlinecode]\r\n[quote author=tobyfox]You&#39;re the Annoying now Dog![/quote]\r\n[/inlinecode][/td]\r\n[td][quote author=tobyfox]You&#39;re the Annoying now Dog![/quote]\r\n[/td]\r\n[/tr]\r\n[tr][td]Email[br][br]Inserts a link to an email.[/td]\r\n[td][inlinecode]\r\n[email]admin@deltaruneboards.net[/email]\r\n[/inlinecode][/td]\r\n[td][email]admin@deltaruneboards.net[/email]\r\n[/td]\r\n[/tr]\r\n[tr][td]Anchor[br][br]Creates an anchor to link to a part of a post. Requires a iurl tag.[/td]\r\n[td][inlinecode][anchor=anchor_example]Anchor example[/anchor][/inlinecode]\r\n[/td]\r\n[td][anchor=anchor_example]Anchor example[/anchor][/td]\r\n[/tr]\r\n[tr][td]Iurl[br][br]Creates a link to an anchor. Requires an anchor tag.[/td]\r\n[td][inlinecode][iurl=anchor_example]Anchor example[/iurl]\r\n[/inlinecode][/td]\r\n[td][iurl=anchor_example]Anchor example[/iurl]\r\n[/td]\r\n[/tr]\r\n[/table]\r\n[/souptable]\r\n\r\n[hr]\r\n\r\n[center][size=6][font=Determination Mono]Alignment[/font][/size][/center]\r\n\r\n[souptable]\r\n[table]\r\n[tr][td]Aligns text to the left of the post.[/td]\r\n[td][inlinecode]\r\n[left]Come follow me into the dark\r\nWith your heart as the ark\r\nWhich shall shine you the way\r\nBecause I&#39;m with you in the dark[/left][/inlinecode]\r\n[/td]\r\n[td]Come follow me into the dark\r\nWith your heart as the ark\r\nWhich shall shine you the way\r\nBecause I&#39;m with you in the dark[/left]\r\n[/td]\r\n[/tr]\r\n[tr][td]Align Center[br][br]Aligns text to the center of the post.[/td]\r\n[td][inlinecode]\r\n[center]With your hеart as my mark\r\nWhich shall guide you the way, through the wavеs\r\nCome follow me into the dark\r\nWith your heart as the ark\r\n[/center]\r\n[/inlinecode][/td]\r\n[td][center]With your hеart as my mark\r\nWhich shall guide you the way, through the wavеs\r\nCome follow me into the dark\r\nWith your heart as the ark[/center]\r\n[/td]\r\n[/tr]\r\n[tr][td]Align Right[br][br]Aligns text to the right of the post.[/td]\r\n[td][inlinecode][right]Which shall shine you the way\r\nBecause I&#39;m with you in the dark\r\nWith your heart as my mark\r\nWhich shall guide you the way, through the waves[/right][/inlinecode]\r\n[/td]\r\n[td][right]Which shall shine you the way\r\nBecause I&#39;m with you in the dark\r\nWith your heart as my mark\r\nWhich shall guide you the way, through the waves[/right]\r\n[/td]\r\n[/tr]\r\n[tr][td]Justify Alignment[br][br]Aligns text to take up both sides of the post.[/td]\r\n[td]\r\n[inlinecode][justify]IF YOU WILL IT, WE SHALL MEET AGAIN AT THAT PLACE... WHETHER 11 HOURS OR 11 YEARS, DELTARUNE WILL BE WAITING. SO TAKE YOUR TIME, WASH YOUR FACE, AND GET DRESSED![/justify]\r\n[/inlinecode][/td]\r\n[td][justify]IF YOU WILL IT, WE SHALL MEET AGAIN AT THAT PLACE... WHETHER 11 HOURS OR 11 YEARS, DELTARUNE WILL BE WAITING. SO TAKE YOUR TIME, WASH YOUR FACE, AND GET DRESSED![/justify]\r\n[/td]\r\n[/tr]\r\n[tr][td]Float Left[br][br]Floats content to the left.[/td]\r\n[td][inlinecode][float=left max=45%][img]https://deltaruneboards.net/avatars/characters/smallmike.png[/img][/float]It&#39;s me, Motormouth Mike! The Micro Phone who croons and groans! Nice of you to drop by... NOT! NOT AT ALL, NO no no![/inlinecode]\r\n[/td]\r\n[td][float=left max=45%][img]https://deltaruneboards.net/avatars/characters/smallmike.png[/img][/float]It&#39;s me, Motormouth Mike! The Micro Phone who croons and groans! Nice of you to drop by... NOT! NOT AT ALL, NO no no![/td]\r\n[/tr]\r\n[tr][td]Float Right[br][br]Floats content to the right.[/td]\r\n[td][inlinecode][float=right max=45%][img]https://deltaruneboards.net/avatars/characters/cowboymike.png[/img][/float]Nice to meet ya. It&#39;s me. Big mouth Mike. Dey calls me dat, &#39;cause I don&#39;ts shaddup, see?\r\n[/inlinecode][/td]\r\n[td][float=right max=45%][img]https://deltaruneboards.net/avatars/characters/cowboymike.png[/img][/float]Nice to meet ya. It&#39;s me. Big mouth Mike. Dey calls me dat, &#39;cause I don&#39;ts shaddup, see?[/td]\r\n[/tr]\r\n[tr][td]Vertical Align[br][br]Vertically aligns an image. Options include top, middle, bottom.[/td]\r\n[td][inlinecode]\r\n[valign=bottom][img]https://deltaruneboards.net/avatars/characters/cuptain.png[/img][/valign][valign=middle][img]https://deltaruneboards.net/avatars/characters/missmizzle.png[/img][/valign][valign=top][img]https://deltaruneboards.net/avatars/characters/cuptain.png[/img][/valign]\r\n[/inlinecode]\r\n[/td]\r\n[td]\r\n[valign=bottom][img]https://deltaruneboards.net/avatars/characters/cuptain.png[/img][/valign][valign=middle][img]https://deltaruneboards.net/avatars/characters/missmizzle.png[/img][/valign][valign=top][img]https://deltaruneboards.net/avatars/characters/cuptain.png[/img][/valign][/td]\r\n[/tr]\r\n[/table]\r\n[/souptable]\r\n\r\n[hr]\r\n\r\n[center][size=6][font=Determination Mono]Tables[/font][/size][/center]\r\n\r\n[souptable]\r\n[table][tr][td]Table[br][br] tr is a table row, td is table data.[/td]\r\n[td][inlinecode]\r\n[table][tr][td]This is a table[/td]\r\n[td]This is a table[/td]\r\n[/tr]\r\n[/table][/inlinecode]\r\n[/td]\r\n[td]\r\n[table][tr][td]This is a table[/td]\r\n[td]This is a table[/td]\r\n[/tr]\r\n[/table]\r\n[/td]\r\n[/tr]\r\n[tr][td]Simple Table[br][br]A simpler way to define tables.[/td]\r\n[td][inlinecode]\r\n[columns]This is a table[nextcol]This is a table[/columns]\r\n[/inlinecode]\r\n[/td]\r\n[td]\r\n[columns]This is a table[nextcol]This is a table[/columns]\r\n[/td]\r\n[/tr]\r\n[tr][td]Souptable[br][br]Adds border lines to a table.[/td]\r\n[td][inlinecode]\r\n[souptable][columns]This is a table[nextcol]This is a table[/columns][/souptable]\r\n[/inlinecode][/td]\r\n[td]\r\n[souptable][columns]This is a table[nextcol]This is a table[/columns][/souptable]\r\n[/td]\r\n[/tr]\r\n[/table]\r\n[/souptable]\r\n\r\n[hr]\r\n\r\n[center][size=6][font=Determination Mono]Misc[/font][/size][/center]\r\n[souptable]\r\n[table][tr][td]Bulleted List[br][br]Creates a bullet list.[/td]\r\n[td][inlinecode]There are many books.[list]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list]\r\n[/inlinecode]\r\n[/td]\r\n[td]There are many books.[list]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list]\r\n[/td]\r\n[/tr]\r\n[tr][td]Numbered List[br][br]Creates a number list.[/td]\r\n[td][inlinecode]There are many books.[list type=decimal]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list]\r\n[/inlinecode]\r\n[/td]\r\n[td]There are many books.[list type=decimal]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list]\r\n[/td]\r\n[/tr]\r\n[tr][td]None-styled List[br][br]Creates a list that is neither bulleted or numbered.[/td]\r\n[td][inlinecode]There are many books.[list type=none]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list][/inlinecode]\r\n[/td]\r\n[td]There are many books.[list type=none]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list]\r\n[/td]\r\n[/tr]\r\n[tr][td]Deltarune Box[br][br]Creates a Deltarune-styled text box.[/td]\r\n[td][inlinecode][txtbox]* It&#39;s only you.[/txtbox][/inlinecode][/td]\r\n[td][txtbox]* It&#39;s only you.[/txtbox][/td]\r\n[/tr]\r\n[tr][td]Undertale Box[br][br]Creates a Undertale-styled text box.[/td]\r\n[td][inlinecode][utxtbox]* It&#39;s you![/utxtbox][/inlinecode][/td]\r\n[td][utxtbox]* It&#39;s you![/utxtbox][/td]\r\n[/tr]\r\n[tr][td]Roll[br][br]Rolls a dice.[/td]\r\n[td][nobbc][roll]1d20[/roll][/nobbc][/td]\r\n[td][dicerolled]Rolled 1d20 : 12, total 12[/dicerolled][/td]\r\n[/tr]\r\n[tr][td]Horizontal Rule[br][br]Creates a horizontal rule.[/td]\r\n[td][inlinecode][hr]\r\n[/inlinecode][/td]\r\n[td][hr]\r\n[/td]\r\n[/tr]\r\n[tr][td]Time[br][br]Displays Unix timestamp.[/td]\r\n[td][inlinecode][time]1540988700[/time][/inlinecode][/td]\r\n[td][time]1540988700[/time][/td]\r\n[/tr]\r\n[tr][td]Member[br][br]Notifies a user. Can also use @[/td]\r\n[td][inlinecode][member=1]KockaAdmiralac[/member]\r\n@Antquinox [/inlinecode][/td]\r\n[td][member=1]KockaAdmiralac[/member]\r\n@Antquinox [/td]\r\n[/tr]\r\n[/table]\r\n[/souptable]',1788920896,0),
-(3,1,'Credits','The [color=cyan]DELTARUNE Unofficial Message Boards[/color] are a fan-made website, and do not have or claim to have any affiliation to Toby Fox or the DELTARUNE/UNDERTALE development teams. (That&#39;s why we have &quot;Unofficial&quot; in the name!)\r\n\r\nThis forum makes use of game assets from DELTARUNE/UNDERTALE (namely sprites), as well as assets created for or allowed for use on the forum.\r\n\r\n[center][size=6][font=Determination Mono]Smilies[/font][/size][/center]\r\nThe smilies below were created for the DELTARUNE Unofficial Message Boards. They may be used off-site with attribution.\r\n\r\n[souptable]\r\n[columns]\r\n[member=34]FloweryScarf[/member] [nextcol] :aqua: :aquaConfused: :aquaEye: :aquaGiggle: :aquaWave: :berdly: :berdlyDepressed: :berdlyNervous: :berdlyShock: :berdlySmug: :blue: :blueSideEye: :blueSwoon: :flowery: :floweryBishie: :floweryBlush: :floweryFlip: :floweryPeace: :floweryXD: :green: :greenShrug: :hackerThink: :hathyCute: :IMAGE_CHILL: :IMAGE_FRIEND: :IMAGE_HATER: :jigsawry: :jigsHappy: :jigSowwy: :knight: :knightCry: :knightLaugh: :knightRoar: :kris: :krisBlush: :krisEvilEye: :krisPeace: :lancer: :mrButterfly: :mrButterflyAngry: :mrButterflyHappy: :noelle: :noelleBlush: :noelleQuestion: :noelleShock: :noelleWhat: :noelleX3: :old: :oldman: :orange: :orangeAngry: :orangeApprove: :orangeBleh: :orangeBrave: :orangeCry: :orangeDisapprove: :pink: :pinkLaugh: :pinkMad: :pinkPeace: :pinkShock: :pinkSweatdrop: :pippinsConcern: :pippinsCool: :pippinsWink: :queenLMAO: :queenSurprise: :queenTrue: :ralsei: :ralseiAngry: :ralseiGrim: :ralseiHappy: :ralseiOkay: :ralseiSad: :ralseiUnimpressed: :rudinnSleepy: :rudinnSparkle: :seth: :sethAnguish: :sethDrool: :sethExasperated: :sethGlasses: :susie: :susieHappy: :susieIrate: :susiePolite: :susieSurprise: :susieSus: :tenna: :tennaFlower: :tennaGlooby: :tennaNormal: :virovirokun: :viroviroSick: :yellow: :yellowCry: :yellowGun: :yellowShock:\r\n[nextrow]\r\n[member=259]34521509436720948and2[/member] [nextcol] :hateWins: :loveWins:\r\n[nextrow]\r\nWerewerewire [nextcol] :werewerewire:\r\n[nextrow]\r\n[member=59]seavil[/member] [nextcol] :lancerSquish: :queenEvil:\r\n[nextrow]\r\n[member=61]PUPPET[/member] [nextcol] :spamton: :spamtonApprove: :spamtonPlease: :spamtonIsForMe: :spamtonKissy:\r\n[nextrow]\r\n[member=103]ViveeFox[/member] [nextcol] :rouxlsSobbeth: :rouxlsPirate: \r\n[nextrow]\r\n[member=718]CAR[/member] [nextcol] :annoyingYummy:\r\n[nextrow]\r\n[member=41]Paradise, Paradise[/member] [nextcol] :berdlyRose: :jigShock: :oldmanThink: :queenJoy:\r\n[nextrow]\r\n[member=267]ralsusie[/member] [nextcol] :ralseiPleading:\r\n[nextrow]\r\n[member=25]elf-hollow[/member] [nextcol] :krisApprove: :rouxlsWinketh: :rouxlsSayeth: :rouxlsLaugh: :spamtonStatic: :tennaBindle:\r\n[nextrow]\r\n[member=56]HEROs_SWORD[/member] [nextcol] :tennaSalute:\r\n[/columns]\r\n[/souptable]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Badges[/font][/size][/center]\r\n[souptable]\r\n[columns]\r\n[member=420]JoJo[/member] [nextcol] ENEMY_MANAGER, ENEMY_SPAWN, NPC_ADVERT\r\n[nextrow]\r\n[member=34]FloweryScarf[/member] [nextcol] HERO_RING, HERO_????, ENEMY_CANDLE, ENEMY_HALBERD, ENEMY_HOLYWATER, ENEMY_JOKER, ENEMY_MIC, ENEMY_MICROPHONE, ENEMY_MIKE, ENEMY_MOUSE, ENEMY_REMOTE, NPC_CASSETTE, NPC_CD, NPC_EMAIL, NPC_PALETTE, NPC_SPEAKER, NPC_STUFFEDTOY, NPC_POWERSTRIP\r\n[nextrow]\r\n[member=274]penumbraPhantism[/member] [nextcol] BOSS_COMPUTER*, BOSS_KNIGHT*, BOSS_SPADE*, ENEMY_ANTIVIRUS*, ENEMY_BLOCKS, ENEMY_CAMERA*, ENEMY_CHECKER*, ENEMY_COLOR*, ENEMY_COOLWATER*, ENEMY_CROWNED*, ENEMY_DIAMONDX*, ENEMY_DIRT, ENEMY_DUST*, ENEMY_HEART*, ENEMY_HEARTX*, ENEMY_JIGSAW*, ENEMY_PAWN*, ENEMY_POPUP*, ENEMY_VIRUS*, ENEMY_WIRE*, ENEMY_WIRELESS*, NPC_HAMMER*, NPC_OUTLET*, NPC_TRAFFIC*\r\n[nextrow]\r\n[member=59]seavil[/member] [nextcol] ENEMY_BELL*, ENEMY_INCENSE*, ENEMY_QUILL*, NPC_HALLOWEEN*, NPC_METRONOME*, NPC_CUP*, NPC_ORGAN, NPC_WAFER\r\n[nextrow]\r\n[url=&quot;https://www.spriters-resource.com/custom_edited/deltarunecustoms/asset/475419/&quot;]Burger Gaming (Spriters Resource)[/url] [nextcol] NPC_STAR, ENEMY_STAR\r\n[/columns]\r\n[/souptable]\r\n[i]Sprites edited by site administration are denoted with an asterisk.[/i]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Titles[/font][/size][/center]\r\n\r\n[souptable]\r\n[columns]\r\n[member=420]JoJo[/member] &amp; [member=34]FloweryScarf[/member] [nextcol] [img]https://deltaruneboards.net/assets/titles/tropic_full.gif[/img] [img]https://deltaruneboards.net/shop_items/items/bigshot.gif[/img] [img]https://deltaruneboards.net/shop_items/items/milklooker_Supreme.png[/img] [img]https://deltaruneboards.net/shop_items/items/tactician.png[/img] [img]https://deltaruneboards.net/shop_items/items/monster.png[/img] [img]https://deltaruneboards.net/shop_items/items/meangirl.png[/img] [img]https://deltaruneboards.net/shop_items/items/lonelyprince.png[/img] [img]https://deltaruneboards.net/shop_items/items/TOOLONG.gif[/img] [img]https://deltaruneboards.net/shop_items/items/snowcaster.png[/img] [img]https://deltaruneboards.net/shop_items/items/roommate.png[/img] [img]https://deltaruneboards.net/shop_items/items/moss_finder.gif[/img] [img]https://deltaruneboards.net/shop_items/items/milk_looker.png[/img] [img]https://deltaruneboards.net/shop_items/items/mewmewfan.png[/img] [img]https://deltaruneboards.net/shop_items/items/LUCKY.gif[/img] [img]https://deltaruneboards.net/shop_items/items/lightner.gif[/img] [img]https://deltaruneboards.net/shop_items/items/joker.gif[/img] [img]https://deltaruneboards.net/shop_items/items/icetrancer.gif[/img] [img]https://deltaruneboards.net/shop_items/items/ice_blazer.gif[/img] [img]https://deltaruneboards.net/shop_items/items/human.png[/img] [img]https://deltaruneboards.net/shop_items/items/horse.png[/img] [img]https://deltaruneboards.net/shop_items/items/hopesanddreams.gif[/img] [img]https://deltaruneboards.net/shop_items/items/glooby.png[/img] [img]https://deltaruneboards.net/shop_items/items/frostmancer.gif[/img] [img]https://deltaruneboards.net/shop_items/items/forecaster.gif[/img][img]https://deltaruneboards.net/shop_items/items/exhorse.png[/img] [img]https://deltaruneboards.net/shop_items/items/enjoying.png[/img][img]https://deltaruneboards.net/shop_items/items/determination.gif[/img] [img]https://deltaruneboards.net/shop_items/items/darkner.gif[/img] [img]https://deltaruneboards.net/shop_items/items/dark_prince.gif[/img] [img]https://deltaruneboards.net/shop_items/items/dark_knight.gif[/img] [img]https://deltaruneboards.net/shop_items/items/blazer.png[/img] [img]https://deltaruneboards.net/shop_items/items/bed_inspector.png[/img]\r\n[nextrow]\r\n[member=21]battat[/member]\r\n[nextcol][img]https://deltaruneboards.net/shop_items/items/seapkeeper.gif[/img]\r\n[nextrow]\r\n[member=25]elf-hollow[/member]\r\n[nextcol][img]https://deltaruneboards.net/shop_items/items/princess.gif[/img]\r\n[nextrow]\r\n[member=139]dreamwatchers[/member]\r\n[nextcol][img]https://deltaruneboards.net/shop_items/items/his_best_friend.gif[/img] [img]https://deltaruneboards.net/shop_items/items/their_best_friend.gif[/img]\r\n[/columns]\r\n[/souptable]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Banners[/font][/size][/center]\r\n\r\n[souptable]\r\n[columns]\r\nDefault Banner by [member=134]SNEO[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/Beheeyemite.png[/img]\r\n[nextrow]\r\nDUMB Classic by [member=420]JoJo[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/classic.png[/img]\r\n[nextrow]\r\ntoriel&#39;s Banner by [member=68]Petrikov[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/toriel.png[/img]\r\n[nextrow]\r\nsheepydwagon&#39;s Banner by sheepydwagon\r\n[nextcol]\r\n[img]https://deltaruneboards.net/assets/banners/sheepydwagon.png[/img]\r\n[nextrow]\r\n333&#39;s Banner by [member=84]333[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/333.png[/img]\r\n[nextrow]\r\nstylish-fish&#39;s Banners by stylish-fish\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/stylish-fish_dark.png[/img]\r\n[img]https://deltaruneboards.net/assets/banners/stylish-fish_light.png[/img]\r\n[nextrow]\r\ndaydreamycrustacean&#39;s Banner by [member=314]daydreamycrustacean[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/daydreamycrustacean.png[/img]\r\n[nextrow]\r\nChapter 5 Banner by [member=34]FloweryScarf[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/ch5.png[/img]\r\n[/columns]\r\n[/souptable]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Interface assets[/font][/size][/center]\r\nThe following contributors helped create assets for the forum theme.\r\n[souptable]\r\n[columns]\r\n[member=61]PUPPET[/member] [nextcol] BBCode editor icons\r\n[nextrow]\r\n[member=48]bloxy97[/member] [nextcol] [url=&quot;https://github.com/deltaruneboards/forum/pull/12&quot;]Board icons[/url]\r\n[nextrow]\r\n[member=47]lostwheretheforestwouldgrow[/member] [nextcol] Spoiler icon\r\n[nextrow]\r\n[member=73]mus_toomuch.ogg[/member] [nextcol] [img]https://deltaruneboards.net/assets/ui/stats.png[/img] [img]https://deltaruneboards.net/assets/ui/drafts.png[/img]\r\n[nextrow]\r\n[member=489]Lost_In_Soliptism[/member] [nextcol] [img]https://deltaruneboards.net/assets/ui/addbuddy.png[/img] [img]https://deltaruneboards.net/assets/ui/removebuddy.png[/img]\r\n[nextrow]\r\n[member=387]liveR[/member] [nextcol] [img]https://deltaruneboards.net/assets/ui/ignore.png[/img]\r\n[/columns]\r\n[/souptable]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Theme[/font][/size][/center]\r\nThe following contributors helped with frontend and theme development.\r\n[souptable]\r\n[columns]\r\n[url=&quot;https://web.archive.org/web/20070227004747/http://www.kskins.nbsdesignz.com/invisionfree.html&quot;]Kman of Kskins[/url] [nextcol] Base for the original DELTARUNE Unofficial Message Boards theme\r\n[nextrow]\r\n[member=420]JoJo[/member] [nextcol] Original DELTARUNE Unofficial Message Boards theme\r\n[nextrow]\r\n[url=&quot;https://deltaruneboards.net/index.php?action=credits&quot;]SMF contributors[/url] [nextcol] SMF default theme, used as a base for the current theme\r\n[nextrow]\r\n[member=2]Antquinox[/member] [nextcol] Reworking the SMF default theme to be closer to the original theme\r\n[nextrow]\r\n[member=34]FloweryScarf[/member] [nextcol] Various theme adjustments\r\n[nextrow]\r\n[member=84]333[/member] [nextcol] Light mode and various theme adjustments\r\n[nextrow]\r\n[member=32]crushpunchh[/member] [nextcol] Various theme adjustments\r\n[nextrow]\r\n[member=1]KockaAdmiralac[/member] [nextcol] Various theme adjustments\r\n[/columns]\r\n[/souptable]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Backend[/font][/size][/center]\r\n[souptable]\r\n[columns]\r\n[url=&quot;https://deltaruneboards.net/index.php?action=credits&quot;]SMF contributors[/url] [nextcol] Simple Machines Forum, used as a base for this forum\r\n[nextrow]\r\n[member=2]Antquinox[/member] [nextcol] Forum management and adjustments\r\n[nextrow]\r\n[member=1]KockaAdmiralac[/member] [nextcol] Forum management, adjustments, profile comments\r\n[nextrow]\r\n[member=13]mycringefactory[/member] [nextcol] Implementing [url=&quot;https://github.com/deltaruneboards/forum/pull/14&quot;]thread tags[/url], [url=&quot;https://github.com/deltaruneboards/forum/pull/18&quot;]user statuses[/url], and improvements around ignoring [url=&quot;https://github.com/deltaruneboards/forum/pull/20&quot;]search results[/url] and [url=&quot;https://github.com/deltaruneboards/forum/pull/21&quot;]topics[/url]\r\n[nextrow]\r\n[member=23]checkmaster[/member] [nextcol] Username system changes, hiding unnecessary personal data elements\r\n[nextrow]\r\n[member=30]candycanearter07[/member] [nextcol] Shop system modules, custom titles, badges\r\n[/columns]\r\n[/souptable]',1788922019,0),
+(1,1,'BBCode Help','[center][size=6][font=Determination Mono]Text Formatting &amp; Colors[/font][/size][/center]\r\n[souptable]\r\n[table][tr][td][center][b]BBCode[/b][/center]\r\n[/td]\r\n[td][center][b]Syntax[/b][/center]\r\n[/td]\r\n[td][center][b]Example[/b][/center]\r\n[/td]\r\n[/tr]\r\n[tr][td]Bold[br][br]Makes text bold.[/td]\r\n[td][inlinecode][b]ILOVEMOUSE[/b][/inlinecode]\r\n[/td]\r\n[td][b]ILOVEMOUSE[/b][/td]\r\n[/tr]\r\n[tr][td]Italics[br][br]Makes text italicized.[/td]\r\n[td][inlinecode][i]ILOVEMOUSE[/i][/inlinecode]\r\n[/td]\r\n[td][i]ILOVEMOUSE[/i][/td]\r\n[/tr]\r\n[tr][td]Underline[br][br]Underlines text.[/td]\r\n[td][inlinecode][u]ILOVEMOUSE[/u][/inlinecode]\r\n[/td]\r\n[td][u]ILOVEMOUSE[/u][/td]\r\n[/tr]\r\n[tr][td]Strikethrough[br][br]SWOONs text.[/td]\r\n[td][inlinecode][s]ILOVEMOUSE[/s][/inlinecode]\r\n[/td]\r\n[td][s]ILOVEMOUSE[/s][/td]\r\n[/tr]\r\n[tr][td]Sub/Superscript[br][br]Places text above or below a line.[/td]\r\n[td][inlinecode]I[sub]LOVE[/sub][sup]MOUSE[/sup][/inlinecode]\r\n[/td]\r\n[td]I[sub]LOVE[/sub][sup]MOUSE[/sup][/td]\r\n[/tr]\r\n[tr][td]Font[br][br]Changes the font.[/td]\r\n[td][inlinecode][font=Comic Sans MS]i love mouse? well yeah, how else could i move my cursor.[/font][/inlinecode]\r\n[/td]\r\n[td][font=Comic Sans MS]i love mouse? well yeah, how else could i move my cursor.[/font][/td]\r\n[/tr]\r\n[tr][td]Font Size[br][br]Changes the font size.[/td]\r\n[td][inlinecode][size=1]I[/size]\r\n[size=4]LOVE[/size]\r\n[size=7]MOUSE[/size][/inlinecode]\r\n[/td]\r\n[td][size=1]I[/size]\r\n[size=4]LOVE[/size]\r\n[size=7]MOUSE[/size][/td]\r\n[/tr]\r\n[tr][td]Font Color[br][br]Changes font color.[/td]\r\n[td][inlinecode][color=hotpink]I want to eat sand on the beach with you, mew~[/color][/inlinecode]\r\n[/td]\r\n[td][color=hotpink]I want to eat sand on the beach with you, mew~[/color][/td]\r\n[/tr]\r\n[tr][td]Background Color[br][br]Changes background color of text.[/td]\r\n[td][inlinecode][bgcolor=black]EXCELLENT. TRULY EXCELLENT.[/bgcolor][/inlinecode]\r\n[/td]\r\n[td][bgcolor=black]EXCELLENT. TRULY EXCELLENT.[/bgcolor][/td]\r\n[/tr]\r\n[tr][td]Glow text[br][br]Makes text glow.[/td]\r\n[td][inlinecode][glow=red]YOUR TAKING TOO LONG[/glow][/inlinecode]\r\n[/td]\r\n[td][glow=red]YOUR TAKING TOO LONG[/glow][/td]\r\n[/tr]\r\n[tr][td]Hover text[br][br]Give text on hover.[/td]\r\n[td][inlinecode][hover=A school cross country shirt with a tear in it.]The drawer is mostly empty, except for...[/hover][/inlinecode]\r\n[/td]\r\n[td][hover=A school cross country shirt with a tear in it.]The drawer is mostly empty, except for...[/hover][/td]\r\n[/tr]\r\n[tr][td]In-line Spoiler[br][br]A spoiler that is in-line.[/td]\r\n[td][inlinecode][spoilertxt]In this land, only eyes blinded by darkness can see the way...[/spoilertxt][/inlinecode]\r\n[/td]\r\n[td][spoilertxt]In this land, only eyes blinded by darkness can see the way...[/spoilertxt][/td]\r\n[/tr]\r\n[tr][td]Title[br][br]Represent the styling of a special title.[/td]\r\n[td][inlinecode]Your rank was upgraded to &quot;[title=26]Bed Inspector[/title].&quot;[/inlinecode]\r\n[/td]\r\n[td]Your rank was upgraded to &quot;[title=26]Bed Inspector[/title].&quot;[/td]\r\n[/tr]\r\n[tr][td]Tag[br][br]Put a tag in the body of a post[/td]\r\n[td][inlinecode][tag]Pizza[/tag][/inlinecode]\r\n[/td]\r\n[td][tag]Pizza[/tag][/td]\r\n[/tr]\r\n[tr][td]Preformatted Text[br][br]Turns text into a monospace font, also preserves formatting.[/td]\r\n[td][inlinecode]\r\n[pre]THIS ISLAND IS A WORLD HERITAGE SITE![/pre]\r\n\r\n\r\n[/inlinecode]\r\n[/td]\r\n[td]\r\n[pre]THIS ISLAND IS A WORLD HERITAGE SITE![/pre]\r\n\r\n\r\n[/td]\r\n[/tr]\r\n[tr][td]No BBCode[br][br]Prevent BBCode styling.[/td]\r\n[td][inlinecode][nobbc][b]This is not bold.[/b][/nobbc][/inlinecode]\r\n[/td]\r\n[td][nobbc][b]This is not bold.[/b][/nobbc][/td]\r\n[/tr]\r\n[tr][td]In-line Code[br][br]Represent code in-line. Note: The [nobbc][nobbc][/nobbc] tag is used for demonstration purposes only.[/td]\r\n[td][inlinecode][nobbc][inlinecode]BUT YOU COLORED EACH OF US IN WITH CARE.[/inlinecode][/nobbc][/inlinecode]\r\n[/td]\r\n[td][inlinecode]BUT YOU COLORED EACH OF US IN WITH CARE.[/inlinecode][/td]\r\n[/tr]\r\n[/table]\r\n[/souptable]\r\n\r\n[hr]\r\n\r\n[center][size=6][font=Determination Mono]Media[/font][/size][/center]\r\n[souptable]\r\n[table][tr][td]Link[br][br]Makes a hyperlink.[/td]\r\n[td][inlinecode][url=&quot;https://deltarune.com/&quot;]DELTARUNE[/url][/inlinecode]\r\n[/td]\r\n[td][url=&quot;https://deltarune.com/&quot;]DELTARUNE[/url][/td]\r\n[/tr]\r\n[tr][td]Image[br][br]Inserts an image.[/td]\r\n[td][inlinecode][img]https://deltaruneboards.net/avatars/characters/jigsawry.png[/img][/inlinecode]\r\n[/td]\r\n[td][img]https://deltaruneboards.net/avatars/characters/jigsawry.png[/img][/td]\r\n[/tr]\r\n[tr][td]Smooth Image[br][br]Makes an image render with smooth rendering.[/td]\r\n[td][inlinecode][smooth][img]https://deltaruneboards.net/avatars/characters/jackenstein.png[/smooth][/img][/inlinecode][/td]\r\n[td][smooth][img]https://deltaruneboards.net/avatars/characters/jackenstein.png[/img][/smooth][/td]\r\n[/tr]\r\n[tr][td]Audio[br][br]Inserts an audio file.[/td]\r\n[td][inlinecode][audio]https://deltaruneboards.net/assets/audio/tropic.mp3[/audio][/inlinecode]\r\n[/td]\r\n[td][audio]https://deltaruneboards.net/assets/audio/tropic.mp3[/audio][/td]\r\n[/tr]\r\n[tr][td]Youtube[br][br]Embeds a Youtube video.[/td]\r\n[td][inlinecode]\r\n[youtube]YLeid-bIRQA[/youtube]\r\n[/inlinecode]\r\n[/td]\r\n[td][youtube]YLeid-bIRQA[/youtube]\r\n[/td]\r\n[/tr]\r\n[tr][td]Video[br][br]Embeds a video.[/td]\r\n[td][inlinecode]\r\n[video]https://deltarune.com/assets/sweepstakes/auction-berdly-video.webm[/video]\r\n[/inlinecode]\r\n[/td]\r\n[td][video]https://deltarune.com/assets/sweepstakes/auction-berdly-video.webm[/video]\r\n[/td]\r\n[/tr]\r\n[tr][td]Code[br][br]Inserts a codeblock (allows you to type BBCode without it formatting).[/td]\r\n[td][inlinecode]\r\n[code][b]ILOVEMOUSE[/b][/code]\r\n[/inlinecode][/td]\r\n[td][code][b]ILOVEMOUSE[/b][/code]\r\n[/td]\r\n[/tr]\r\n[tr][td]Quote[br][br]Quotes users. (Try to use the quote button on another&#39;s post whenever possible, it&#39;s much easier.)[/td]\r\n[td][inlinecode]\r\n[quote author=tobyfox]You&#39;re the Annoying now Dog![/quote]\r\n[/inlinecode][/td]\r\n[td][quote author=tobyfox]You&#39;re the Annoying now Dog![/quote]\r\n[/td]\r\n[/tr]\r\n[tr][td]Email[br][br]Inserts a link to an email.[/td]\r\n[td][inlinecode]\r\n[email]admin@deltaruneboards.net[/email]\r\n[/inlinecode][/td]\r\n[td][email]admin@deltaruneboards.net[/email]\r\n[/td]\r\n[/tr]\r\n[tr][td]Anchor[br][br]Creates an anchor to link to a part of a post. Requires a iurl tag.[/td]\r\n[td][inlinecode][anchor=anchor_example]Anchor example[/anchor][/inlinecode]\r\n[/td]\r\n[td][anchor=anchor_example]Anchor example[/anchor][/td]\r\n[/tr]\r\n[tr][td]Iurl[br][br]Creates a link to an anchor. Requires an anchor tag.[/td]\r\n[td][inlinecode][iurl=&quot;https://deltaruneboards.net/anchor_example&quot;]Anchor example[/iurl]\r\n[/inlinecode][/td]\r\n[td][iurl=&quot;https://deltaruneboards.net/anchor_example&quot;]Anchor example[/iurl]\r\n[/td]\r\n[/tr]\r\n[/table]\r\n[/souptable]\r\n\r\n[hr]\r\n\r\n[center][size=6][font=Determination Mono]Alignment[/font][/size][/center]\r\n\r\n[souptable]\r\n\r\n[table][tr][td]Aligns text to the left of the post.[/td]\r\n[td][inlinecode]\r\n[left]Come follow me into the dark\r\nWith your heart as the ark\r\nWhich shall shine you the way\r\nBecause I&#39;m with you in the dark[/left]\r\n[/inlinecode]\r\n[/td]\r\n[td]Come follow me into the dark\r\nWith your heart as the ark\r\nWhich shall shine you the way\r\nBecause I&#39;m with you in the dark[/left]\r\n[/td]\r\n[/tr]\r\n[tr][td]Align Center[br][br]Aligns text to the center of the post.[/td]\r\n[td][inlinecode]\r\n[center]With your hеart as my mark\r\nWhich shall guide you the way, through the wavеs\r\nCome follow me into the dark\r\nWith your heart as the ark\r\n[/center]\r\n[/inlinecode][/td]\r\n[td][center]With your hеart as my mark\r\nWhich shall guide you the way, through the wavеs\r\nCome follow me into the dark\r\nWith your heart as the ark[/center]\r\n[/td]\r\n[/tr]\r\n[tr][td]Align Right[br][br]Aligns text to the right of the post.[/td]\r\n[td][inlinecode]\r\n[right]Which shall shine you the way\r\nBecause I&#39;m with you in the dark\r\nWith your heart as my mark\r\nWhich shall guide you the way, through the waves[/right]\r\n[/inlinecode]\r\n[/td]\r\n[td][right]Which shall shine you the way\r\nBecause I&#39;m with you in the dark\r\nWith your heart as my mark\r\nWhich shall guide you the way, through the waves[/right]\r\n[/td]\r\n[/tr]\r\n[tr][td]Justify Alignment[br][br]Aligns text to take up both sides of the post.[/td]\r\n[td]\r\n[inlinecode]\r\n[justify]IF YOU WILL IT, WE SHALL MEET AGAIN AT THAT PLACE... WHETHER 11 HOURS OR 11 YEARS, DELTARUNE WILL BE WAITING. SO TAKE YOUR TIME, WASH YOUR FACE, AND GET DRESSED![/justify]\r\n[/inlinecode][/td]\r\n[td][justify]IF YOU WILL IT, WE SHALL MEET AGAIN AT THAT PLACE... WHETHER 11 HOURS OR 11 YEARS, DELTARUNE WILL BE WAITING. SO TAKE YOUR TIME, WASH YOUR FACE, AND GET DRESSED![/justify]\r\n[/td]\r\n[/tr]\r\n[tr][td]Float Left[br][br]Floats content to the left.[/td]\r\n[td][inlinecode]\r\n[float=left max=45%][img]https://deltaruneboards.net/avatars/characters/smallmike.png[/img][/float]\r\nIt&#39;s me, Motormouth Mike! The Micro Phone who croons and groans! Nice of you to drop by... NOT! NOT AT ALL, NO no no![/inlinecode]\r\n[/td]\r\n[td][float=left max=45%][img]https://deltaruneboards.net/avatars/characters/smallmike.png[/img][/float]\r\nIt&#39;s me, Motormouth Mike! The Micro Phone who croons and groans! Nice of you to drop by... NOT! NOT AT ALL, NO no no![/td]\r\n[/tr]\r\n[tr][td]Float Right[br][br]Floats content to the right.[/td]\r\n[td][inlinecode]\r\n[float=right max=45%][img]https://deltaruneboards.net/avatars/characters/cowboymike.png[/img][/float]\r\nNice to meet ya. It&#39;s me. Big mouth Mike. Dey calls me dat, &#39;cause I don&#39;ts shaddup, see?\r\n[/inlinecode][/td]\r\n[td][float=right max=45%][img]https://deltaruneboards.net/avatars/characters/cowboymike.png[/img][/float]\r\nNice to meet ya. It&#39;s me. Big mouth Mike. Dey calls me dat, &#39;cause I don&#39;ts shaddup, see?[/td]\r\n[/tr]\r\n[tr][td]Vertical Align[br][br]Vertically aligns an image. Options include top, middle, bottom.[/td]\r\n[td][inlinecode]\r\n[valign=bottom][img]https://deltaruneboards.net/avatars/characters/cuptain.png[/img][/valign][valign=middle][img]https://deltaruneboards.net/avatars/characters/missmizzle.png[/img][/valign][valign=top][img]https://deltaruneboards.net/avatars/characters/cuptain.png[/img][/valign]\r\n[/inlinecode]\r\n[/td]\r\n[td]\r\n[valign=bottom][img]https://deltaruneboards.net/avatars/characters/cuptain.png[/img][/valign][valign=middle][img]https://deltaruneboards.net/avatars/characters/missmizzle.png[/img][/valign][valign=top][img]https://deltaruneboards.net/avatars/characters/cuptain.png[/img][/valign][/td]\r\n[/tr]\r\n[/table]\r\n[/souptable]\r\n\r\n[hr]\r\n\r\n[center][size=6][font=Determination Mono]Tables[/font][/size][/center]\r\n\r\n[souptable]\r\n[table][tr][td]Table[br][br] tr is a table row, td is table data.[/td]\r\n[td][inlinecode]\r\n[table][tr][td]This is a table[/td]\r\n[td]This is a table[/td]\r\n[/tr]\r\n[/table]\r\n[/inlinecode]\r\n[/td]\r\n[td]\r\n[table][tr][td]This is a table[/td]\r\n[td]This is a table[/td]\r\n[/tr]\r\n[/table]\r\n[/td]\r\n[/tr]\r\n[tr][td]Simple Table[br][br]A simpler way to define tables.[/td]\r\n[td][inlinecode]\r\n[columns]This is a table[nextcol]This is a table[/columns]\r\n[/inlinecode]\r\n[/td]\r\n[td]\r\n[columns]This is a table[nextcol]This is a table[/columns]\r\n[/td]\r\n[/tr]\r\n[tr][td]Souptable[br][br]Adds border lines to a table.[/td]\r\n[td][inlinecode]\r\n[souptable][columns]This is a table[nextcol]This is a table[/columns][/souptable]\r\n[/inlinecode][/td]\r\n[td]\r\n[souptable][columns]This is a table[nextcol]This is a table[/columns][/souptable]\r\n[/td]\r\n[/tr]\r\n[/table]\r\n[/souptable]\r\n\r\n[hr]\r\n\r\n[center][size=6][font=Determination Mono]Misc[/font][/size][/center]\r\n[souptable]\r\n[table][tr][td]Bulleted List[br][br]Creates a bullet list.[/td]\r\n[td][inlinecode]There are many books.\r\n[list]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list]\r\n[/inlinecode]\r\n[/td]\r\n[td]There are many books.\r\n[list]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list]\r\n[/td]\r\n[/tr]\r\n[tr][td]Numbered List[br][br]Creates a number list.[/td]\r\n[td][inlinecode]There are many books.\r\n[list type=decimal]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list]\r\n[/inlinecode]\r\n[/td]\r\n[td]There are many books.\r\n[list type=decimal]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list]\r\n[/td]\r\n[/tr]\r\n[tr][td]None-styled List[br][br]Creates a list that is neither bulleted or numbered.[/td]\r\n[td][inlinecode]There are many books.\r\n[list type=none]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list]\r\n[/inlinecode]\r\n[/td]\r\n[td]There are many books.\r\n[list type=none]\r\n[li]Tales of Snails - A Story Book.[/li]\r\n[li]Snails Do Not Have Tails - A Scientific Refutation.[/li]\r\n[li]Can Snails Help Your Garden? Um, Not Really.[/li]\r\n[/list]\r\n[/td]\r\n[/tr]\r\n[tr][td]Deltarune Box[br][br]Creates a Deltarune-styled text box.[/td]\r\n[td][inlinecode][txtbox]* It&#39;s only you.[/txtbox][/inlinecode][/td]\r\n[td][txtbox]* It&#39;s only you.[/txtbox][/td]\r\n[/tr]\r\n[tr][td]Undertale Box[br][br]Creates a Undertale-styled text box.[/td]\r\n[td][inlinecode][utxtbox]* It&#39;s you![/utxtbox][/inlinecode][/td]\r\n[td][utxtbox]* It&#39;s you![/utxtbox][/td]\r\n[/tr]\r\n[tr][td]Roll[br][br]Rolls a dice.[/td]\r\n[td][nobbc][roll]1d20[/roll][/nobbc][/td]\r\n[td][dicerolled]Rolled 1d20 : 12, total 12[/dicerolled][/td]\r\n[/tr]\r\n[tr][td]Horizontal Rule[br][br]Creates a horizontal rule.[/td]\r\n[td][inlinecode]\r\n[hr]\r\n[/inlinecode][/td]\r\n[td][hr]\r\n[/td]\r\n[/tr]\r\n[tr][td]Time[br][br]Displays Unix timestamp.[/td]\r\n[td][inlinecode][time]1540988700[/time][/inlinecode][/td]\r\n[td][time]1540988700[/time][/td]\r\n[/tr]\r\n[tr][td]Member[br][br]Links to a member without notifying them. If you wish to notify them, use @[/td]\r\n[td][inlinecode][member=2]Antquinox[/member][/inlinecode][/td]\r\n[td][member=2]Antquinox[/member][/td]\r\n[/tr]\r\n[/table]\r\n[/souptable]',1788920896,0),
+(3,1,'Credits','The [color=cyan]DELTARUNE Unofficial Message Boards[/color] are a fan-made website, and do not have or claim to have any affiliation to Toby Fox or the DELTARUNE/UNDERTALE development teams. (That&#39;s why we have &quot;Unofficial&quot; in the name!)\r\n\r\nThis forum makes use of game assets from DELTARUNE/UNDERTALE (namely sprites), as well as assets created for or allowed for use on the forum.\r\n\r\n[center][size=6][font=Determination Mono]Smilies[/font][/size][/center]\r\nThe smilies below were created for the DELTARUNE Unofficial Message Boards. They may be used off-site with attribution.\r\n\r\n[souptable]\r\n[columns][member=34]FloweryScarf[/member] [nextcol] :aqua: :aquaConfused: :aquaEye: :aquaGiggle: :aquaWave: :berdly: :berdlyDepressed: :berdlyNervous: :berdlyShock: :berdlySmug: :blue: :blueSideEye: :blueSwoon: :flowery: :floweryBishie: :floweryBlush: :floweryFlip: :floweryPeace: :floweryXD: :green: :greenShrug: :hackerThink: :hathyCute: :IMAGE_CHILL: :IMAGE_FRIEND: :IMAGE_HATER: :jigsawry: :jigsHappy: :jigSowwy: :knight: :knightCry: :knightLaugh: :knightRoar: :kris: :krisBlush: :krisEvilEye: :krisPeace: :lancer: :mrButterfly: :mrButterflyAngry: :mrButterflyHappy: :noelle: :noelleBlush: :noelleQuestion: :noelleShock: :noelleWhat: :noelleX3: :old: :oldman: :orange: :orangeAngry: :orangeApprove: :orangeBleh: :orangeBrave: :orangeCry: :orangeDisapprove: :pink: :pinkLaugh: :pinkMad: :pinkPeace: :pinkShock: :pinkSweatdrop: :pippinsConcern: :pippinsCool: :pippinsWink: :queenLMAO: :queenSurprise: :queenTrue: :ralsei: :ralseiAngry: :ralseiGrim: :ralseiHappy: :ralseiOkay: :ralseiSad: :ralseiUnimpressed: :rudinnSleepy: :rudinnSparkle: :seth: :sethAnguish: :sethDrool: :sethExasperated: :sethGlasses: :susie: :susieHappy: :susieIrate: :susiePolite: :susieSurprise: :susieSus: :tenna: :tennaFlower: :tennaGlooby: :tennaNormal: :virovirokun: :viroviroSick: :yellow: :yellowCry: :yellowGun: :yellowShock:\r\n[nextrow][member=259]34521509436720948and2[/member] [nextcol] :hateWins: :loveWins:\r\n[nextrow][member=1210]Werewerewire[/member] [nextcol] :werewerewire:\r\n[nextrow][member=59]seavil[/member] [nextcol] :lancerSquish: :queenEvil:\r\n[nextrow][member=61]PUPPET[/member] [nextcol] :spamton: :spamtonApprove: :spamtonPlease: :spamtonIsForMe: :spamtonKissy:\r\n[nextrow][member=103]ViveeFox[/member] [nextcol] :rouxlsSobbeth: :rouxlsPirate: \r\n[nextrow][member=718]CAR[/member] [nextcol] :annoyingYummy:\r\n[nextrow][member=41]Paradise, Paradise[/member] [nextcol] :berdlyRose: :jigShock: :oldmanThink: :queenJoy:\r\n[nextrow][member=267]ralsusie[/member] [nextcol] :ralseiPleading:\r\n[nextrow][member=25]elf-hollow[/member] [nextcol] :krisApprove: :rouxlsWinketh: :rouxlsSayeth: :rouxlsLaugh: :spamtonStatic: :tennaBindle:\r\n[nextrow][member=56]HEROs_SWORD[/member] [nextcol] :tennaSalute:\r\n[/columns]\r\n[/souptable]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Badges[/font][/size][/center]\r\n[souptable]\r\n[columns][member=420]JoJo[/member] [nextcol] ENEMY_MANAGER, ENEMY_SPAWN, NPC_ADVERT\r\n[nextrow][member=34]FloweryScarf[/member] [nextcol] HERO_RING, HERO_????, ENEMY_CANDLE, ENEMY_HALBERD, ENEMY_HOLYWATER, ENEMY_JOKER, ENEMY_MIC, ENEMY_MICROPHONE, ENEMY_MIKE, ENEMY_MOUSE, ENEMY_REMOTE, NPC_CASSETTE, NPC_CD, NPC_EMAIL, NPC_PALETTE, NPC_SPEAKER, NPC_STUFFEDTOY, NPC_POWERSTRIP, BOSS_FLOWER, ENEMY_FLOWER_A, ENEMY_FLOWER_P, ENEMY_FLOWER_O, ENEMY_FIGURE, ENEMY_GHOST\r\n[nextrow][member=274]penumbraPhantism[/member] [nextcol] BOSS_COMPUTER*, BOSS_KNIGHT*, BOSS_SPADE*, ENEMY_ANTIVIRUS*, ENEMY_BLOCKS, ENEMY_CAMERA*, ENEMY_CHECKER*, ENEMY_COLOR*, ENEMY_COOLWATER*, ENEMY_CROWNED*, ENEMY_DIAMONDX*, ENEMY_DIRT, ENEMY_DUST*, ENEMY_HEART*, ENEMY_HEARTX*, ENEMY_JIGSAW*, ENEMY_PAWN*, ENEMY_POPUP*, ENEMY_VIRUS*, ENEMY_WIRE*, ENEMY_WIRELESS*, NPC_HAMMER*, NPC_OUTLET*, NPC_TRAFFIC*, ENEMY_TASK*\r\n[nextrow][member=59]seavil[/member] [nextcol] ENEMY_BELL*, ENEMY_INCENSE*, ENEMY_QUILL*, NPC_HALLOWEEN*, NPC_METRONOME*, NPC_CUP*, NPC_ORGAN, NPC_WAFER\r\n[nextrow][member=118]fluffyflowers[/member] [nextcol] ENEMY_FLOWER_G\r\n[nextrow][member=21]battat[/member] [nextcol] ENEMY_FLOWER_Y, ENEMY_FLOWER_B, ENEMY_FLOWERCARD, ENEMY_WOODCARVING, ENEMY_LEAF\r\n[nextrow][member=100]ant tenna[/member] [nextcol] ENEMY_SHEARS, ENEMY_PINECONE\r\n[nextrow][member=12]anothermedium[/member] [nextcol] ENEMY_BEETLE\r\n[nextrow][member=30]candycanearter07[/member] [nextcol] ENEMY_SCARECROW, ENEMY_FLOWERPOT\r\n[nextrow][member=25]elf-hollow[/member] [nextcol] NPC_ZEN\r\n[nextrow][member=111]Happy_Town[/member] [nextcol] ENEMY_ROYALWATER\r\n[nextrow][member=437]eleki-sparkle[/member] [nextcol] ENEMY_PINNEDLEAF\r\n[nextrow][url=&quot;https://www.spriters-resource.com/custom_edited/deltarunecustoms/asset/475419/&quot;]Burger Gaming (Spriters Resource)[/url] [nextcol] NPC_STAR, ENEMY_STAR\r\n[/columns]\r\n[/souptable]\r\n[i]Sprites edited by site administration are denoted with an asterisk.[/i]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Titles[/font][/size][/center]\r\n\r\n[souptable]\r\n[columns][member=420]JoJo[/member] [nextcol] [img]https://deltaruneboards.net/assets/titles/tropic_full.gif[/img] [img]https://deltaruneboards.net/shop_items/items/bigshot.gif[/img] [img]https://deltaruneboards.net/shop_items/items/tactician.png[/img] [img]https://deltaruneboards.net/shop_items/items/monster.png[/img] [img]https://deltaruneboards.net/shop_items/items/TOOLONG.gif[/img] [img]https://deltaruneboards.net/shop_items/items/snowcaster.png[/img] [img]https://deltaruneboards.net/shop_items/items/roommate.png[/img] [img]https://deltaruneboards.net/shop_items/items/moss_finder.gif[/img] [img]https://deltaruneboards.net/shop_items/items/milk_looker.png[/img] [img]https://deltaruneboards.net/shop_items/items/mewmewfan.png[/img] [img]https://deltaruneboards.net/shop_items/items/LUCKY.gif[/img] [img]https://deltaruneboards.net/shop_items/items/lightner.gif[/img] [img]https://deltaruneboards.net/shop_items/items/joker.gif[/img] [img]https://deltaruneboards.net/shop_items/items/icetrancer.gif[/img] [img]https://deltaruneboards.net/shop_items/items/ice_blazer.gif[/img] [img]https://deltaruneboards.net/shop_items/items/human.png[/img] [img]https://deltaruneboards.net/shop_items/items/horse.png[/img] [img]https://deltaruneboards.net/shop_items/items/glooby.png[/img] [img]https://deltaruneboards.net/shop_items/items/frostmancer.gif[/img] [img]https://deltaruneboards.net/shop_items/items/forecaster.gif[/img][img]https://deltaruneboards.net/shop_items/items/exhorse.png[/img] [img]https://deltaruneboards.net/shop_items/items/enjoying.png[/img][img]https://deltaruneboards.net/shop_items/items/determination.gif[/img] [img]https://deltaruneboards.net/shop_items/items/darkner.gif[/img] [img]https://deltaruneboards.net/shop_items/items/dark_prince.gif[/img] [img]https://deltaruneboards.net/shop_items/items/dark_knight.gif[/img] [img]https://deltaruneboards.net/shop_items/items/blazer.png[/img] [img]https://deltaruneboards.net/shop_items/items/bed_inspector.png[/img]\r\n[nextrow][member=34]FloweryScarf[/member][nextcol][img]https://deltaruneboards.net/shop_items/items/meangirl.png[/img] [img]https://deltaruneboards.net/shop_items/items/lonelyprince.png[/img] [img]https://deltaruneboards.net/shop_items/items/hopesanddreams.gif[/img]\r\n[nextrow][member=106]vizabel[/member][nextcol][img]https://deltaruneboards.net/shop_items/items/milklooker_Supreme.png[/img]\r\n[nextrow][member=21]battat[/member]\r\n[nextcol][img]https://deltaruneboards.net/shop_items/items/seapkeeper.gif[/img] [img]https://deltaruneboards.net/shop_items/items/angel_title.gif[/img]\r\n[nextrow][member=25]elf-hollow[/member]\r\n[nextcol][img]https://deltaruneboards.net/shop_items/items/princess.gif[/img]\r\n[nextrow][member=139]dreamwatchers[/member]\r\n[nextcol][img]https://deltaruneboards.net/shop_items/items/his_best_friend.gif[/img] [img]https://deltaruneboards.net/shop_items/items/their_best_friend.gif[/img]\r\n[nextrow][member=4]Mohtrek[/member]\r\n[nextcol][img]https://deltaruneboards.net/shop_items/items/frozen_title.png[/img]\r\n[/columns]\r\n[/souptable]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Banners[/font][/size][/center]\r\n\r\n[souptable]\r\n[columns]Default Banner by [member=134]SNEO[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/Beheeyemite.png[/img]\r\n[nextrow]DUMB Classic by [member=420]JoJo[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/classic.png[/img]\r\n[nextrow]toriel&#39;s Banner by [member=68]Petrikov[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/toriel.png[/img]\r\n[nextrow]sheepydwagon&#39;s Banner by sheepydwagon\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/sheepydwagon.png[/img]\r\n[nextrow]333&#39;s Banner by [member=84]333[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/333.png[/img]\r\n[nextrow]stylish-fish&#39;s Banners by stylish-fish\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/stylish-fish_dark.png[/img]\r\n[img]https://deltaruneboards.net/assets/banners/stylish-fish_light.png[/img]\r\n[nextrow]daydreamycrustacean&#39;s Banner by [member=314]daydreamycrustacean[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/daydreamycrustacean.png[/img]\r\n[nextrow]Chapter 5 Banner by [member=34]FloweryScarf[/member]\r\n[nextcol][img]https://deltaruneboards.net/assets/banners/ch5.png[/img]\r\n[/columns]\r\n[/souptable]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Interface assets[/font][/size][/center]\r\nThe following contributors helped create assets for the forum theme.\r\n[souptable]\r\n[columns][member=61]PUPPET[/member] [nextcol] BBCode editor icons\r\n[nextrow][member=48]bloxy97[/member] [nextcol] [url=&quot;https://github.com/deltaruneboards/forum/pull/12&quot;]Board icons[/url]\r\n[nextrow]Anonymous [nextcol] Spoiler icon\r\n[nextrow][member=73]mus_toomuch.ogg[/member] [nextcol] [img]https://deltaruneboards.net/assets/ui/stats.png[/img] [img]https://deltaruneboards.net/assets/ui/drafts.png[/img]\r\n[nextrow][member=489]Lost_In_Soliptism[/member] [nextcol] [img]https://deltaruneboards.net/assets/ui/addbuddy.png[/img] [img]https://deltaruneboards.net/assets/ui/removebuddy.png[/img]\r\n[nextrow][member=387]liveR[/member] [nextcol] [img]https://deltaruneboards.net/assets/ui/ignore.png[/img] [img]https://deltaruneboards.net/Themes/DUMBDefault/images/membericons/banned.png[/img]\r\n[/columns]\r\n[/souptable]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Theme[/font][/size][/center]\r\nThe following contributors helped with frontend and theme development.\r\n[souptable]\r\n[columns][url=&quot;https://web.archive.org/web/20070227004747/http://www.kskins.nbsdesignz.com/invisionfree.html&quot;]Kman of Kskins[/url] [nextcol] Base for the original DELTARUNE Unofficial Message Boards theme\r\n[nextrow][member=420]JoJo[/member] [nextcol] Original DELTARUNE Unofficial Message Boards theme\r\n[nextrow][url=&quot;https://deltaruneboards.net/index.php?action=credits&quot;]SMF contributors[/url] [nextcol] SMF default theme, used as a base for the current theme\r\n[nextrow][member=2]Antquinox[/member] [nextcol] Reworking the SMF default theme to be closer to the original theme\r\n[nextrow][member=34]FloweryScarf[/member] [nextcol] Various theme adjustments\r\n[nextrow][member=84]333[/member] [nextcol] Light mode and various theme adjustments\r\n[nextrow][member=32]crushpunchh[/member] [nextcol] Various theme adjustments\r\n[nextrow][member=1]KockaAdmiralac[/member] [nextcol] Various theme adjustments\r\n[/columns]\r\n[/souptable]\r\n\r\n\r\n[center][size=6][font=Determination Mono]Backend[/font][/size][/center]\r\n[souptable]\r\n[columns]\r\n[url=&quot;https://deltaruneboards.net/index.php?action=credits&quot;]SMF contributors[/url] [nextcol] Simple Machines Forum, used as a base for this forum\r\n[nextrow]\r\n[member=2]Antquinox[/member] [nextcol] Forum management and adjustments\r\n[nextrow]\r\n[member=1]KockaAdmiralac[/member] [nextcol] Configuration, infrastructure, general backend development\r\n[nextrow]\r\n[member=13]mycringefactory[/member] [nextcol] Implementing [url=&quot;https://github.com/deltaruneboards/forum/pull/14&quot;]thread tags[/url], [url=&quot;https://github.com/deltaruneboards/forum/pull/18&quot;]user statuses[/url], and improvements around ignoring [url=&quot;https://github.com/deltaruneboards/forum/pull/20&quot;]search results[/url] and [url=&quot;https://github.com/deltaruneboards/forum/pull/21&quot;]topics[/url]\r\n[nextrow]\r\n[member=23]checkmaster[/member] [nextcol] Username system changes, hiding unnecessary personal data elements\r\n[nextrow]\r\n[member=30]candycanearter07[/member] [nextcol] Shop system modules, custom titles, badges\r\n[/columns]\r\n[/souptable]',1788922019,0),
 (4,1,'User help','This page is an index of all helpful advice on navigating the forum, posting, etc. [b]It is still a work in progress![/b]\r\n\r\n[h2]Posting guides[/h2]\r\n[list]\r\n[*][url=&quot;https://deltaruneboards.net/index.php/topic,1.0.html&quot;]Rules and etiquette[/url]\r\n[*][url=&quot;https://deltaruneboards.net/index.php?action=pages;sa=view;id=1&quot;]BBCode help[/url]\r\n[*][url=&quot;https://deltaruneboards.net/index.php/topic,1017.0.html&quot;]List of post flairs[/url]\r\n[*][url=&quot;https://deltaruneboards.net/index.php/topic,3153.0.html&quot;]Image embed guide[/url]\r\n[*][url=&quot;https://deltaruneboards.net/index.php?action=pages;sa=view;id=6&quot;]List of posting levels[/url]\r\n[/list]\r\n\r\n\r\n[h2]Shop guide[/h2]\r\nHelp with the [url=&quot;https://deltaruneboards.net/index.php?action=shop&quot;]shop[/url] can be found on [url=&quot;https://deltaruneboards.net/index.php?action=pages;sa=view;id=5&quot;]this page[/url].\r\n\r\n[h2]Meta[/h2]\r\n[list]\r\n[*][url=&quot;https://deltaruneboards.net/index.php?action=pages;sa=view;id=3&quot;]List of all site contributors[/url]\r\n[*][url=&quot;https://deltaruneboards.net/index.php/topic,2900.0.html&quot;]Changelog[/url]\r\n[*][url=&quot;https://deltaruneboards.net/index.php/topic,1840.0.html&quot;]Guide to site contribution[/url]\r\n[/list]\r\n',1788922216,0),
 (5,1,'Shop Guide','[center][size=6][font=Determination Mono]The Shop[/font][/size]\r\n[sup][font=Determination Mono]It&#39;s pronounced &quot;Seap&quot;.[/font][/sup][/center]\r\n\r\n[center]You can spend your hard-earned [b]D$[/b] here to buy things such as badges and titles to decorate your profile.[/center]\r\n\r\n\r\n[center][img]https://deltaruneboards.net/assets/announcements/seap.png[/img][/center]\r\n\r\n[center][size=5][font=Determination Mono]Dark Dollars (D$)[/font][/size][/center]\r\n\r\nOur forum currency, [b]&quot;Dark Dollars&quot;[/b] (or D$), is accrued as you post and participate in the forums. You earn a different amount of dark dollars depending on which board you are in:\r\n\r\n[b]Deltarune, Undertale, Off-topic discussions:[/b][list]\r\n[li]Creating a new topic: 3 D$[/li]\r\n[li]Replying to a topic: 5 D$[/li]\r\n[/list]\r\n\r\n[b]Deltarune, Undertale, Off-topic Creative Works:[/b][list]\r\n[li]Creating a new topic: 4 D$[/li]\r\n[li]Replying to a topic: 6 D$[/li]\r\n[/list]\r\n\r\n[b]Roleplay:[/b][list]\r\n[li]Creating a new topic: 5 D$[/li]\r\n[li]Replying to a topic: 7 D$[/li]\r\n[/list]\r\n\r\nEverywhere else you will earn 1 D$ per new topic and 2 D$ per new post.\r\n\r\nAdditionally, you are able to deposit earned D$ into the [url=&quot;https://deltaruneboards.net/index.php?action=shop;sa=bank&quot;]Bank[/url]. Your 2% interest automatically collects every day at [b]00:00 UTC[/b], as long as you log in. You may also be able to earn D$ through forum events and contests.\r\n\r\nIt is possible to send D$ to other users through the [url=&quot;https://deltaruneboards.net/index.php?action=shop;sa=sendmoney&quot;]Send Gift[/url] page, if you are feeling particularly charitable.\r\n\r\n\r\n[center][img]https://deltaruneboards.net/assets/announcements/seapbg.png[/img][/center]\r\n\r\n[center][size=5][font=Determination Mono]Badges and Titles[/font][/size]\r\n[sup]You can buy badges and titles from the [url=&quot;https://deltaruneboards.net/index.php?action=shop&quot;]Shop[/url]![/sup][/center]\r\n\r\nAfter purchasing a badge or title from the shop, you may then [b][color=cyan]use[/color][/b] it to equip it to your profile. If you end up with an item you do not want, there are many ways to get rid of it. You may [b][color=cyan]send[/color][/b] it to another user using the [url=&quot;https://deltaruneboards.net/index.php?action=shop;sa=sendmoney&quot;]Send Gift[/url] page or trade it for D$ using the [url=&quot;https://deltaruneboards.net/index.php?action=shop;sa=trade&quot;]Trade Center[/url].\r\n\r\nYou may re-arrange your badges using the [b][color=cyan]Badge Management[/color][/b] page. A link to this page is located under the [b]Forum Settings[/b] dropdown menu in your profile. In addition, this page lets you unequip your badges. [b][i]You may equip a maximum of [color=red]100[/color] badges at a time.[/i][/b] This limit exists because having an large number of badges will cause pages to lag.\r\n\r\nTitles can be removed using the [color=yellow]RESET[/color] item. Your removed title will be placed back in your inventory, so you don&#39;t need to worry about losing it.\r\n\r\nSome items have limited stock, or may only be available seasonally. Get them before they&#39;re gone!\r\n\r\n[center][b]Note: [i]You may hold a maximum of [color=red]2000[/color] items in your inventory.[/i][/b][/center]\r\n\r\n\r\n[center][img]https://deltaruneboards.net/assets/announcements/gachapon.png[/img][/center]\r\n\r\n[center][size=5][font=Determination Mono]Miscellaneous Items[/font][/size]\r\n[sup]Some items are neither titles or badges.[/sup][/center]\r\n\r\n\r\nThe [b]MYSTERY CAPSULE[/b]s offer you the chance to obtain Legend of Tenna inspired badges, along with the &quot;Big Shot&quot; title. Maybe you can obtain a different, special title if you are [color=yellow]lucky[/color] enough..?\r\n\r\nThe [b]Flower Bouquet[/b] allows you to put a badge on someone else&#39;s profile, along with a on-hover message.\r\n\r\nThere exist other items that give you a message when you [b][color=cyan]use[/color][/b] them, or perhaps they will let you view an image. Or perhaps the item in question is just a [b]JUNK[/b] item that does absolutely nothing.\r\n\r\n\r\n[center][size=5][font=Determination Mono]FAQ[/font][/size][/center]\r\n\r\n\r\n[b]Q: How do I know if I collected my interest?[/b]\r\nAs long as you logged in, your interest will be collected. It is automatically deposited into your bank. If your money does not appear to increase, try waiting a few minutes before reloading the page.\r\n\r\n\r\n[b]Q: Can I use D$ to trade for things other than Shop items?[/b] (e.g. Drawings, favors, offsite items)\r\nYes! The only thing you cannot trade for is [i]real-world currency.[/i]\r\n\r\n\r\n[b]Q: How do I remove equipped badges? How do I rearrange the order of badges?[/b]\r\nYou can remove and rearrange badges on the &quot;Badge Management&quot; page. This page is located under the &quot;Forum Settings&quot; dropdown menu in your profile.\r\n\r\n\r\n[hr]\r\n\r\n[center][size=3]If you have any issues and/or questions, feel free to make a post in the [url=&quot;https://deltaruneboards.net/index.php/board,2.0.html&quot;]Help &amp; Suggestions board[/url]![/size]\r\n[sup]Unless you are encountering a major bug, in which case please [url=&quot;https://deltaruneboards.net/index.php?action=pm;sa=send;g=1,2&quot;]contact us directly[/url].[/sup]\r\n[/center]\r\n',1789452865,0),
-(6,1,'Posting levels','Forum members get different [b]posting levels[/b] depending on how many posts they have. A member&#39;s posting level can be seen under their avatar on every post. It does not currently have any other function.\r\n\r\n[h2]List of levels[/h2]\r\n[souptable][columns]\r\nLevel [nextcol] Required posts [nextrow]\r\nLV1 [nextcol] 0 [nextrow]\r\nLV2 [nextcol] 50 [nextrow]\r\nLV3 [nextcol] 150 [nextrow]\r\nLV4 [nextcol] 300 [nextrow]\r\nLV5 [nextcol] 500 [nextrow]\r\nLV6 [nextcol] 750 [nextrow]\r\nLV7 [nextcol] 1500 [nextrow]\r\nLV8 [nextcol] 3000 [nextrow]\r\nLV9 [nextcol] 5000 [nextrow]\r\nLV10 [nextcol] 7500 [nextrow]\r\nLV11 [nextcol] 10000 [nextrow]\r\nLV12 [nextcol] 12500 [nextrow]\r\nLV13 [nextcol] 15000 [nextrow]\r\nLV14 [nextcol] 17500 [nextrow]\r\nLV15 [nextcol] 20000 [nextrow]\r\nLV16 [nextcol] 25000 [nextrow]\r\nLV17 [nextcol] 30000 [nextrow]\r\nLV18 [nextcol] 40000 [nextrow]\r\nLV19 [nextcol] 50000 [nextrow]\r\nLV20 [nextcol] 99999\r\n[/columns][/souptable]',1794431154,0);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(6,1,'Posting levels','Forum members get different [b]posting levels[/b] depending on how many posts they have. A member&#39;s posting level can be seen under their avatar on every post. It does not currently have any other function.\r\n\r\n[h2]List of levels[/h2]\r\n[souptable][columns]\r\nLevel [nextcol] Required posts [nextrow]\r\nLV1 [nextcol] 0 [nextrow]\r\nLV2 [nextcol] 50 [nextrow]\r\nLV3 [nextcol] 150 [nextrow]\r\nLV4 [nextcol] 300 [nextrow]\r\nLV5 [nextcol] 500 [nextrow]\r\nLV6 [nextcol] 750 [nextrow]\r\nLV7 [nextcol] 1500 [nextrow]\r\nLV8 [nextcol] 3000 [nextrow]\r\nLV9 [nextcol] 5000 [nextrow]\r\nLV10 [nextcol] 7500 [nextrow]\r\nLV11 [nextcol] 10000 [nextrow]\r\nLV12 [nextcol] 12500 [nextrow]\r\nLV13 [nextcol] 15000 [nextrow]\r\nLV14 [nextcol] 17500 [nextrow]\r\nLV15 [nextcol] 20000 [nextrow]\r\nLV16 [nextcol] 25000 [nextrow]\r\nLV17 [nextcol] 30000 [nextrow]\r\nLV18 [nextcol] 40000 [nextrow]\r\nLV19 [nextcol] 50000 [nextrow]\r\nLV20 [nextcol] 99999\r\n[/columns][/souptable]',1794431154,0),
+(7,2,'History of the DUMB','[center][font=Determination Mono][size=7]This page is incomplete![/size][/font][/center]\r\n\r\nAt the moment, this page only includes the circumstances around the closure of the old DUMB site. This page will be updated in the future to include events on the old DUMB as well as the current one. Thank you for your patience.\r\n\r\n[hr]\r\n\r\n[center][font=Determination Mono][size=5]The Closure of Old DUMB[/size][/font]\r\nA.K.A. DUMB 1[/center]\r\n\r\nThe moderation team on the old DUMB was very small. It only had two active mods and the admin herself. When Deltarune chapter 5 released, the old DUMB gained many new members. This put a lot of strain on the three people moderating the site. In addition, the admin was having health issues and the stress issues of running the site made this worse. \r\nOn September 5th 2026, İlimon (going by Kiiro at the time) made a post detailing how it saw that non-overt forms of bigotry went unaddressed on the site. The post included a long callout post on Lucie (going by loveletterworm at the time). In response, the previous moderation team removed the post, along with several related ones, and the admin locked the site for a couple of hours. The site reopened [url=&quot;https://deltaruneboards.jcink.net/index.php?showtopic=18338&quot;]and the admin created a news post about the site&#39;s indefinite closure on September 12th 2026[/url]. \r\n[url=&quot;https://deltaruneboards.jcink.net/index.php?showtopic=18372&quot;]Lucie (loveletterworm) created a post to apologize about her previous behavior that İlimon outlined in its post[/url]. This post was deleted later to prevent it from being scraped by AI (as such, we would be very thankful if anyone has an archive of it). ',1797616279,0);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_permission_profiles` (
   `id_profile` smallint(6) NOT NULL AUTO_INCREMENT,
   `profile_name` varchar(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`id_profile`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_permission_profiles` VALUES
 (1,'default'),
 (2,'no_polls'),
 (3,'reply_only'),
 (4,'read_only'),
 (5,'Real Reply Only');
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_permissions` (
   `id_group` smallint(6) NOT NULL DEFAULT 0,
   `permission` varchar(50) NOT NULL DEFAULT '''''',
   `add_deny` tinyint(4) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id_group`,`permission`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_permissions` VALUES
 (-1,'arcade_play',1),
 (-1,'arcade_view',1),
@@ -10620,9 +10936,267 @@ INSERT INTO `smf_permissions` VALUES
 (63,'view_mlist',1),
 (63,'view_pages',1),
 (63,'view_stats',1),
-(63,'who_view',1);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(63,'who_view',1),
+(64,'arcade_comment_own',1),
+(64,'arcade_create_match',1),
+(64,'arcade_edit_settings_own',1),
+(64,'arcade_join_invite_match',1),
+(64,'arcade_join_match',1),
+(64,'arcade_online',1),
+(64,'arcade_play',1),
+(64,'arcade_report',1),
+(64,'arcade_submit',1),
+(64,'arcade_user_stats_any',1),
+(64,'arcade_user_stats_own',1),
+(64,'arcade_view',1),
+(64,'breeze_deleteOwnComments',1),
+(64,'breeze_deleteOwnStatus',1),
+(64,'breeze_deleteProfileComments',1),
+(64,'breeze_deleteProfileStatus',1),
+(64,'breeze_postComments',1),
+(64,'breeze_postStatus',1),
+(64,'breeze_viewGeneralWall',1),
+(64,'calendar_view',1),
+(64,'mention',1),
+(64,'personalized_bbc_audio_use',1),
+(64,'personalized_bbc_audio_view',1),
+(64,'personalized_bbc_bgcolor_use',1),
+(64,'personalized_bbc_bgcolor_view',1),
+(64,'personalized_bbc_columns_use',1),
+(64,'personalized_bbc_columns_view',1),
+(64,'personalized_bbc_fixedwidthsig_use',1),
+(64,'personalized_bbc_fixedwidthsig_view',1),
+(64,'personalized_bbc_glow_use',1),
+(64,'personalized_bbc_glow_view',1),
+(64,'personalized_bbc_h2_use',1),
+(64,'personalized_bbc_h2_view',1),
+(64,'personalized_bbc_hover_use',1),
+(64,'personalized_bbc_hover_view',1),
+(64,'personalized_bbc_inlinecode_use',1),
+(64,'personalized_bbc_inlinecode_view',1),
+(64,'personalized_bbc_nextcol_use',1),
+(64,'personalized_bbc_nextcol_view',1),
+(64,'personalized_bbc_nextrow_use',1),
+(64,'personalized_bbc_nextrow_view',1),
+(64,'personalized_bbc_smooth_use',1),
+(64,'personalized_bbc_smooth_view',1),
+(64,'personalized_bbc_souptable_use',1),
+(64,'personalized_bbc_souptable_view',1),
+(64,'personalized_bbc_spoilertxt_use',1),
+(64,'personalized_bbc_spoilertxt_view',1),
+(64,'personalized_bbc_tamanotchi_use',1),
+(64,'personalized_bbc_tamanotchi_view',1),
+(64,'personalized_bbc_txtbox_use',1),
+(64,'personalized_bbc_txtbox_view',1),
+(64,'personalized_bbc_utxtbox_use',1),
+(64,'personalized_bbc_utxtbox_view',1),
+(64,'personalized_bbc_valign_use',1),
+(64,'personalized_bbc_valign_view',1),
+(64,'personalized_bbc_video_use',1),
+(64,'personalized_bbc_video_view',1),
+(64,'pm_draft',1),
+(64,'pm_read',1),
+(64,'pm_send',1),
+(64,'profile_blurb_own',1),
+(64,'profile_displayed_name_own',1),
+(64,'profile_extra_own',1),
+(64,'profile_forum_own',1),
+(64,'profile_identity_own',1),
+(64,'profile_password_own',1),
+(64,'profile_remote_avatar',1),
+(64,'profile_server_avatar',1),
+(64,'profile_signature_own',1),
+(64,'profile_upload_avatar',1),
+(64,'profile_view',1),
+(64,'profile_website_own',1),
+(64,'QuickReply_behavior',1),
+(64,'report_user',1),
+(64,'search_posts',1),
+(64,'shop_canAccess',1),
+(64,'shop_canBank',1),
+(64,'shop_canBuy',1),
+(64,'shop_canGift',1),
+(64,'shop_canTrade',1),
+(64,'shop_viewInventory',1),
+(64,'shop_viewStats',1),
+(64,'view_mlist',1),
+(64,'view_pages',1),
+(64,'view_stats',1),
+(64,'who_view',1),
+(65,'arcade_comment_own',1),
+(65,'arcade_create_match',1),
+(65,'arcade_edit_settings_own',1),
+(65,'arcade_join_invite_match',1),
+(65,'arcade_join_match',1),
+(65,'arcade_online',1),
+(65,'arcade_play',1),
+(65,'arcade_report',1),
+(65,'arcade_submit',1),
+(65,'arcade_user_stats_any',1),
+(65,'arcade_user_stats_own',1),
+(65,'arcade_view',1),
+(65,'breeze_deleteOwnComments',1),
+(65,'breeze_deleteOwnStatus',1),
+(65,'breeze_deleteProfileComments',1),
+(65,'breeze_deleteProfileStatus',1),
+(65,'breeze_postComments',1),
+(65,'breeze_postStatus',1),
+(65,'breeze_viewGeneralWall',1),
+(65,'calendar_view',1),
+(65,'mention',1),
+(65,'personalized_bbc_audio_use',1),
+(65,'personalized_bbc_audio_view',1),
+(65,'personalized_bbc_bgcolor_use',1),
+(65,'personalized_bbc_bgcolor_view',1),
+(65,'personalized_bbc_columns_use',1),
+(65,'personalized_bbc_columns_view',1),
+(65,'personalized_bbc_fixedwidthsig_use',1),
+(65,'personalized_bbc_fixedwidthsig_view',1),
+(65,'personalized_bbc_glow_use',1),
+(65,'personalized_bbc_glow_view',1),
+(65,'personalized_bbc_h2_use',1),
+(65,'personalized_bbc_h2_view',1),
+(65,'personalized_bbc_hover_use',1),
+(65,'personalized_bbc_hover_view',1),
+(65,'personalized_bbc_inlinecode_use',1),
+(65,'personalized_bbc_inlinecode_view',1),
+(65,'personalized_bbc_nextcol_use',1),
+(65,'personalized_bbc_nextcol_view',1),
+(65,'personalized_bbc_nextrow_use',1),
+(65,'personalized_bbc_nextrow_view',1),
+(65,'personalized_bbc_smooth_use',1),
+(65,'personalized_bbc_smooth_view',1),
+(65,'personalized_bbc_souptable_use',1),
+(65,'personalized_bbc_souptable_view',1),
+(65,'personalized_bbc_spoilertxt_use',1),
+(65,'personalized_bbc_spoilertxt_view',1),
+(65,'personalized_bbc_tamanotchi_use',1),
+(65,'personalized_bbc_tamanotchi_view',1),
+(65,'personalized_bbc_txtbox_use',1),
+(65,'personalized_bbc_txtbox_view',1),
+(65,'personalized_bbc_utxtbox_use',1),
+(65,'personalized_bbc_utxtbox_view',1),
+(65,'personalized_bbc_valign_use',1),
+(65,'personalized_bbc_valign_view',1),
+(65,'personalized_bbc_video_use',1),
+(65,'personalized_bbc_video_view',1),
+(65,'pm_draft',1),
+(65,'pm_read',1),
+(65,'pm_send',1),
+(65,'profile_blurb_own',1),
+(65,'profile_displayed_name_own',1),
+(65,'profile_extra_own',1),
+(65,'profile_forum_own',1),
+(65,'profile_identity_own',1),
+(65,'profile_password_own',1),
+(65,'profile_remote_avatar',1),
+(65,'profile_server_avatar',1),
+(65,'profile_signature_own',1),
+(65,'profile_upload_avatar',1),
+(65,'profile_view',1),
+(65,'profile_website_own',1),
+(65,'QuickReply_behavior',1),
+(65,'report_user',1),
+(65,'search_posts',1),
+(65,'shop_canAccess',1),
+(65,'shop_canBank',1),
+(65,'shop_canBuy',1),
+(65,'shop_canGift',1),
+(65,'shop_canTrade',1),
+(65,'shop_viewInventory',1),
+(65,'shop_viewStats',1),
+(65,'view_mlist',1),
+(65,'view_pages',1),
+(65,'view_stats',1),
+(65,'who_view',1),
+(66,'arcade_comment_own',1),
+(66,'arcade_create_match',1),
+(66,'arcade_edit_settings_own',1),
+(66,'arcade_join_invite_match',1),
+(66,'arcade_join_match',1),
+(66,'arcade_online',1),
+(66,'arcade_play',1),
+(66,'arcade_report',1),
+(66,'arcade_submit',1),
+(66,'arcade_user_stats_any',1),
+(66,'arcade_user_stats_own',1),
+(66,'arcade_view',1),
+(66,'breeze_deleteOwnComments',1),
+(66,'breeze_deleteOwnStatus',1),
+(66,'breeze_deleteProfileComments',1),
+(66,'breeze_deleteProfileStatus',1),
+(66,'breeze_postComments',1),
+(66,'breeze_postStatus',1),
+(66,'breeze_viewGeneralWall',1),
+(66,'calendar_view',1),
+(66,'mention',1),
+(66,'personalized_bbc_audio_use',1),
+(66,'personalized_bbc_audio_view',1),
+(66,'personalized_bbc_bgcolor_use',1),
+(66,'personalized_bbc_bgcolor_view',1),
+(66,'personalized_bbc_columns_use',1),
+(66,'personalized_bbc_columns_view',1),
+(66,'personalized_bbc_fixedwidthsig_use',1),
+(66,'personalized_bbc_fixedwidthsig_view',1),
+(66,'personalized_bbc_glow_use',1),
+(66,'personalized_bbc_glow_view',1),
+(66,'personalized_bbc_h2_use',1),
+(66,'personalized_bbc_h2_view',1),
+(66,'personalized_bbc_hover_use',1),
+(66,'personalized_bbc_hover_view',1),
+(66,'personalized_bbc_inlinecode_use',1),
+(66,'personalized_bbc_inlinecode_view',1),
+(66,'personalized_bbc_nextcol_use',1),
+(66,'personalized_bbc_nextcol_view',1),
+(66,'personalized_bbc_nextrow_use',1),
+(66,'personalized_bbc_nextrow_view',1),
+(66,'personalized_bbc_smooth_use',1),
+(66,'personalized_bbc_smooth_view',1),
+(66,'personalized_bbc_souptable_use',1),
+(66,'personalized_bbc_souptable_view',1),
+(66,'personalized_bbc_spoilertxt_use',1),
+(66,'personalized_bbc_spoilertxt_view',1),
+(66,'personalized_bbc_tamanotchi_use',1),
+(66,'personalized_bbc_tamanotchi_view',1),
+(66,'personalized_bbc_txtbox_use',1),
+(66,'personalized_bbc_txtbox_view',1),
+(66,'personalized_bbc_utxtbox_use',1),
+(66,'personalized_bbc_utxtbox_view',1),
+(66,'personalized_bbc_valign_use',1),
+(66,'personalized_bbc_valign_view',1),
+(66,'personalized_bbc_video_use',1),
+(66,'personalized_bbc_video_view',1),
+(66,'pm_draft',1),
+(66,'pm_read',1),
+(66,'pm_send',1),
+(66,'profile_blurb_own',1),
+(66,'profile_displayed_name_own',1),
+(66,'profile_extra_own',1),
+(66,'profile_forum_own',1),
+(66,'profile_identity_own',1),
+(66,'profile_password_own',1),
+(66,'profile_remote_avatar',1),
+(66,'profile_server_avatar',1),
+(66,'profile_signature_own',1),
+(66,'profile_upload_avatar',1),
+(66,'profile_view',1),
+(66,'profile_website_own',1),
+(66,'QuickReply_behavior',1),
+(66,'report_user',1),
+(66,'search_posts',1),
+(66,'shop_canAccess',1),
+(66,'shop_canBank',1),
+(66,'shop_canBuy',1),
+(66,'shop_canGift',1),
+(66,'shop_canTrade',1),
+(66,'shop_viewInventory',1),
+(66,'shop_viewStats',1),
+(66,'view_mlist',1),
+(66,'view_pages',1),
+(66,'view_stats',1),
+(66,'who_view',1);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_personal_messages` (
   `id_pm` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_pm_head` int(10) unsigned NOT NULL DEFAULT 0,
@@ -10637,9 +11211,9 @@ CREATE TABLE `smf_personal_messages` (
   KEY `idx_msgtime` (`msgtime`),
   KEY `idx_id_pm_head` (`id_pm_head`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_personalized_bbc` (
   `bbc_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
@@ -10658,7 +11232,7 @@ CREATE TABLE `smf_personalized_bbc` (
   `url_fix` varchar(255) NOT NULL DEFAULT 'rfc0',
   PRIMARY KEY (`bbc_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_personalized_bbc` VALUES
 (2,'audio','Play audio.','<audio src=\"$1\" controls preload=\"none\"></audio>','personalizedBBC/audio','<audio src=\"','\" controls preload=\"none\"></audio>',0,0,0,0,1,1,1,'rfc0'),
 (3,'bgcolor','Changes the background color.','<span class=\"bgcolor\" data-bgcolor=\"$2\">$1</span>','personalizedBBC/bgcolor','<span class=\"bgcolor\" data-bgcolor=\"$1\">','</span>',1,0,1,0,1,1,1,'rfc0'),
@@ -10679,25 +11253,25 @@ INSERT INTO `smf_personalized_bbc` VALUES
 (22,'fixedwidthsig','Makes a signature exactly 800px wide on all layouts.','<div style=\"white-space: nowrap; width: 800px;\">$1</div>','personalizedBBC/no_image','<div style=\"white-space: nowrap; width: 800px;\">','</div>',2,0,0,1,1,0,1,'rfc0'),
 (23,'align','Legacy tag from Jcink.','<div align=\"$2\">$1</div>','personalizedBBC/no_image','<div align=\"$1\">','</div>',1,0,1,1,1,0,1,'rfc0'),
 (24,'smooth','Makes an image render with smooth rendering.','<span class=\"smooth\">$1</span>','personalizedBBC/smooth','<span class=\"smooth\">','</span>',1,0,0,0,1,1,1,'rfc0');
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_pm_labeled_messages` (
   `id_label` int(10) unsigned NOT NULL DEFAULT 0,
   `id_pm` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_label`,`id_pm`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_pm_labels` (
   `id_label` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `name` varchar(30) NOT NULL DEFAULT '',
   PRIMARY KEY (`id_label`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_pm_recipients` (
   `id_pm` int(10) unsigned NOT NULL DEFAULT 0,
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -10709,9 +11283,9 @@ CREATE TABLE `smf_pm_recipients` (
   PRIMARY KEY (`id_pm`,`id_member`),
   UNIQUE KEY `idx_id_member` (`id_member`,`deleted`,`id_pm`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_pm_rules` (
   `id_rule` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -10724,9 +11298,9 @@ CREATE TABLE `smf_pm_rules` (
   KEY `idx_id_member` (`id_member`),
   KEY `idx_delete_pm` (`delete_pm`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_poll_choices` (
   `id_poll` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `id_choice` tinyint(3) unsigned NOT NULL DEFAULT 0,
@@ -10734,9 +11308,9 @@ CREATE TABLE `smf_poll_choices` (
   `votes` smallint(5) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_poll`,`id_choice`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_polls` (
   `id_poll` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `question` varchar(255) NOT NULL DEFAULT '',
@@ -10752,9 +11326,9 @@ CREATE TABLE `smf_polls` (
   `poster_name` varchar(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`id_poll`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_qanda` (
   `id_question` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
   `lngfile` varchar(255) NOT NULL DEFAULT '',
@@ -10763,9 +11337,9 @@ CREATE TABLE `smf_qanda` (
   PRIMARY KEY (`id_question`),
   KEY `idx_lngfile` (`lngfile`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_scheduled_tasks` (
   `id_task` smallint(6) NOT NULL AUTO_INCREMENT,
   `next_time` int(11) NOT NULL DEFAULT 0,
@@ -10780,7 +11354,7 @@ CREATE TABLE `smf_scheduled_tasks` (
   KEY `idx_next_time` (`next_time`),
   KEY `idx_disabled` (`disabled`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_scheduled_tasks` VALUES
 (3,0,60,1,'d',0,'daily_maintenance',''),
 (5,0,0,1,'d',0,'daily_digest',''),
@@ -10794,23 +11368,23 @@ INSERT INTO `smf_scheduled_tasks` VALUES
 (13,0,240,1,'d',0,'remove_old_drafts',''),
 (14,0,0,1,'w',0,'prune_log_topics',''),
 (15,0,0,1,'d',0,'shop_bank_interest','$sourcedir/Shop/Tasks/Scheduled.php|Shop\\Tasks\\Scheduled::bank_interest#');
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_sessions` (
   `session_id` varchar(128) NOT NULL DEFAULT '',
   `last_update` int(10) unsigned NOT NULL DEFAULT 0,
   `data` text NOT NULL,
   PRIMARY KEY (`session_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_settings` (
   `variable` varchar(255) NOT NULL DEFAULT '',
   `value` text NOT NULL,
   PRIMARY KEY (`variable`(30))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_settings` VALUES
 ('additional_options_collapsable','1'),
 ('adminlog_enabled','1'),
@@ -10928,7 +11502,7 @@ INSERT INTO `smf_settings` VALUES
 ('enable_ajax_alerts','1'),
 ('enable_buddylist','1'),
 ('enable_mentions','1'),
-('export_dir','/srv/dumb/exports'),
+('export_dir','/tmp/dumb_exports'),
 ('export_expiry','7'),
 ('export_min_diskspace_pct','5'),
 ('export_rate','250'),
@@ -11017,14 +11591,14 @@ INSERT INTO `smf_settings` VALUES
 ('mostOnline','1'),
 ('mostOnlineToday','1'),
 ('mostOnlineUpdated','2000-01-01'),
-('news','[url=&quot;https://deltaruneboards.net/index.php/topic,2900.0.html&quot;]See the DUMB changelog![/url]\n[url=&quot;https://deltaruneboards.net/index.php/topic,3190.0.html&quot;]A special badge for Old DUMBies![/url]\n[url=&quot;https://deltaruneboards.net/index.php/topic,5656.new.html&quot;]Check out the news post![/url]'),
+('news','[url=&quot;https://deltaruneboards.net/index.php/topic,2900.0.html&quot;]See the DUMB changelog![/url]\n[url=&quot;https://deltaruneboards.net/index.php/topic,6726.0.html&quot;]See the &quot;Make Your Own Chapter&quot; contest![/url]\n[b][color=cyan][url=&quot;https://deltaruneboards.net/index.php/topic,6732.0.html&quot;]Check out the December news![/url][/color][/b]\n[b][color=limegreen][url=&quot;https://deltaruneboards.net/index.php/topic,7750.0.html&quot;]Mod applications are open![/url][/color][/b]\n[url=&quot;https://deltaruneboards.net/index.php/topic,7771.0.html&quot;]What should happen to certain site assets?[/url]'),
 ('number_format','1234.00'),
 ('oldTopicDays','0'),
 ('onlineEnable','0'),
 ('package_make_backups','1'),
 ('permission_enable_deny','1'),
 ('permission_enable_postgroups','0'),
-('pm_spam_settings','10,5,10'),
+('pm_spam_settings','15,5,10'),
 ('policy_english','The Site collects, stores, processes and discloses your data in accordance with this policy, whether you participate with or without an account. [b]We do not use your data for sales, marketing, or training artificial intelligence models.[/b]\n\n[h2]Data we collect upon registration[/h2]\nRegistering for an account is required to participate in discussions on the Site. We collect the following information about registered users:\n\n[list]\n[*] [b]Username:[/b] Upon registration, you provide a username that is associated with all posts, comments and other actions your account takes on the Site. You may change your username in your Account Settings.\n[*] [b]Email address:[/b] Registration requires your email address, which is later used for email notifications pertaining to your use of the site, and optionally important news about the site. Your email is not displayed publicly, but only to moderators and administrators of the site. You can control your email notifications under your Notification Preferences, or change your email address under Account Settings.\n[*] [b]Profile information:[/b] Your user profile includes many other optional fields, such as your birthdate or pronouns. This information is displayed publicly, and you may change or remove it under Profile Details.\n[/list]\n\nProcessing this information is necessary for the performance of a contract to which you are a party. If you would like to delete your account, you may use the &quot;Delete your account&quot; option under the profile area, or contact us using the link from the footer.\n\n[h2]Data we collect automatically[/h2]\nThe following information is sent to us automatically by your web browser when you access the Site:\n\n[list]\n[*] IP address and geolocation data\n[*] Browser version and type\n[*] Operating system version and type\n[*] Pages that you visit and download on the Site\n[*] Pages that referred you to the Site\n[/list]\n\nWe use this information to combat abuse and address technical issues. This information is not displayed publicly, but only to moderators and administrators of the Site. Unless involved in an anti-abuse measure, this information is automatically deleted after 30 to 90 days.\n\n[h2]Data collected by third parties[/h2]\nWe use NearlyFreeSpeech.NET as our web host, and Cloudflare as our CDN. They describe how they handle your data in their privacy policies [url=https://www.nearlyfreespeech.net/policies/privacy#public]here (NearlyFreeSpeech.NET)[/url] and [url=https://www.cloudflare.com/privacypolicy/]here (Cloudflare)[/url]. By continuing to use the Site, you also agree to these policies.\n\nWhile we do not use other third parties to operate the Site, we allow members of the Site to embed content from other sites, namely image, audio and video hosts. These privacy policies can be found on their websites, and this privacy policy not does not cover such embedded content.\n\n[h2]Rights[/h2]\nWe aim to provide you with as much control as possible over the data we collect on you. In case any clarification or assistance is needed, contact us using the link from the footer.\n\n[list]\n[*] To access, update or delete your data, visit your account settings or contact us.\n[*] To request we correct inaccurate or incomplete information about you, please contact us.\n[*] To object to our processing of, request that we restrict the processing of, or request a copy of your personal data, please contact us.\n[*] You may lodge a complaint with the relevant supervisory authority.\n[*] We take reasonable effort to discourage children from disclosing any kind of personal information on the Site, and remove it when we notice it. If you are a parent or guardian aware that your child has provided us with personal information without your consent, please contact us.\n[/list]\n\n[h2]Cookies[/h2]\nCookies we use are divided in two categories: [b]preference[/b] cookies that allow you to customize certain features (e.g. website theme), and [b]authentication[/b] cookies that allow you to access your account on the Site. We do not use cookies for analytics or tracking.\n\n[h2]Sharing[/h2]\nWe may disclose your personal information if we believe that it is required to satisfy a legal warrant, subpoena, court order, law, regulation or other judicial or administrative order in our operating countries.\n\n[h2]Security[/h2]\nThe security of your data is important to us. We use all methods available to us to ensure that it is protected against access, use or disclosure by unauthorized parties. In the event of a data breach, we will inform all affected users, as well as relevant authorities, through private communication or a public notice.'),
 ('policy_updated_english','1789370708'),
 ('pollMode','1'),
@@ -11124,15 +11698,15 @@ INSERT INTO `smf_settings` VALUES
 ('who_enabled','0'),
 ('xmlnews_enable','1'),
 ('xmlnews_maxlen','0');
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_smiley_files` (
   `id_smiley` smallint(6) NOT NULL DEFAULT 0,
   `smiley_set` varchar(48) NOT NULL DEFAULT '',
   `filename` varchar(48) NOT NULL DEFAULT '',
   PRIMARY KEY (`id_smiley`,`smiley_set`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_smiley_files` VALUES
 (1,'dumb','annoyingYummy.png'),
 (2,'dumb','aquaConfused.png'),
@@ -11271,9 +11845,10 @@ INSERT INTO `smf_smiley_files` VALUES
 (135,'dumb','greenpippinsWait.png'),
 (136,'dumb','ralseiThink.png'),
 (137,'dumb','TOOLONG.png'),
-(138,'dumb','TOOBRIGHT.png');
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(138,'dumb','TOOBRIGHT.png'),
+(139,'dumb','snowflake.png');
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_smileys` (
   `id_smiley` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
   `code` varchar(30) NOT NULL DEFAULT '',
@@ -11283,7 +11858,7 @@ CREATE TABLE `smf_smileys` (
   `hidden` tinyint(3) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_smiley`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_smileys` VALUES
 (1,':annoyingYummy:','annoyingYummy',0,41,2),
 (2,':aquaConfused:','aquaConfused',0,26,2),
@@ -11422,9 +11997,10 @@ INSERT INTO `smf_smileys` VALUES
 (135,':greenpippinsWait:','greenpippinsWait',0,6,2),
 (136,':ralseiThink:','ralseiThink',0,1,2),
 (137,':TOOLONG:','TOOLONG',0,35,2),
-(138,':TOOBRIGHT:','TOOBRIGHT',0,36,2);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(138,':TOOBRIGHT:','TOOBRIGHT',0,36,2),
+(139,':snow:','',0,0,1);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_spiders` (
   `id_spider` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
   `spider_name` varchar(255) NOT NULL DEFAULT '',
@@ -11432,7 +12008,7 @@ CREATE TABLE `smf_spiders` (
   `ip_info` varchar(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`id_spider`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_spiders` VALUES
 (1,'Google','googlebot',''),
 (2,'Yahoo!','slurp',''),
@@ -11456,8 +12032,8 @@ INSERT INTO `smf_spiders` VALUES
 (20,'Omgili','omgilibot',''),
 (21,'EntireWeb','Speedy Spider',''),
 (22,'Yandex','yandex','');
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_stshop_categories` (
   `catid` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(50) NOT NULL,
@@ -11465,7 +12041,7 @@ CREATE TABLE `smf_stshop_categories` (
   `description` varchar(255) NOT NULL,
   PRIMARY KEY (`catid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_stshop_categories` VALUES
 (2,'BADGES','blank.gif','Badges you can equip to your profile!'),
 (3,'TITLES','blank.gif','Titles below your avatar that can change your username color!'),
@@ -11482,8 +12058,8 @@ INSERT INTO `smf_stshop_categories` VALUES
 (14,'HOLIDAY','blank.gif','Only available during the winter holiday season.'),
 (15,'VALENTINES DAY','blank.gif','Only available around Valentine&#39;s Day.'),
 (16,'APRIL FOOLS','blank.gif','Only available around April Fool&#39;s day.');
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_stshop_inventory` (
   `id` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `userid` mediumint(8) unsigned NOT NULL,
@@ -11496,9 +12072,9 @@ CREATE TABLE `smf_stshop_inventory` (
   PRIMARY KEY (`id`,`userid`,`trading`),
   KEY `date_fav_tradedate` (`date`,`fav`,`tradedate`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_stshop_items` (
   `itemid` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(50) NOT NULL,
@@ -11520,7 +12096,7 @@ CREATE TABLE `smf_stshop_items` (
   PRIMARY KEY (`itemid`),
   KEY `status_can_use_item_module_input_needed_stock` (`status`,`can_use_item`,`module`,`input_needed`,`stock`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_stshop_items` VALUES
 (1,'Banana','banana.gif','Contains POTASSIUM.',500,1000,24,0,0,0,0,0,1,1,2,1,0),
 (2,'Cuptain','cuptain.png','Your CUPTAIN runneth over.',100,1000,24,0,0,0,0,0,1,1,2,1,0),
@@ -11642,9 +12218,9 @@ INSERT INTO `smf_stshop_items` VALUES
 (118,'ENEMY_STAR','ENEMY_STAR.gif','STAR BIRD.',0,0,24,0,0,0,0,0,1,1,9,1,0),
 (119,'____CHILL','____CHILL.png','HONESTLY JUST A CHILL GUY WHO LOVES TO HAVE A GOOD TIME',0,0,24,0,0,0,0,0,1,1,9,1,0),
 (120,'ENEMY_DIE','ENEMY_DIE.png','STONE-COLD HATER.',0,0,24,0,0,0,0,0,1,1,9,1,0),
-(121,'ENEMY_FLOWER_A','ENEMY_FLOWER_A.gif','IMPATIENT IRIS',0,0,24,0,0,0,0,0,1,1,9,1,0),
-(122,'ENEMY_FLOWER_O','ENEMY_FLOWER_O.gif','BRAVE MARIGOLD',0,0,24,0,0,0,0,0,1,1,9,1,0),
-(123,'ENEMY_FLOWER_P','ENEMY_FLOWER_P.gif','PERSEVERING VIOLET',0,0,24,0,0,0,0,0,1,1,9,1,0),
+(121,'ENEMY_FLOWER_A','ENEMY_FLOWER_A.gif','IMPATIENT IRIS',0,0,24,0,0,0,0,0,1,1,8,1,0),
+(122,'ENEMY_FLOWER_O','ENEMY_FLOWER_O.gif','BRAVE MARIGOLD.',0,0,24,0,0,0,0,0,1,1,8,1,0),
+(123,'ENEMY_FLOWER_P','ENEMY_FLOWER_P.gif','PERSEVERING VIOLET.',0,0,24,0,0,0,0,0,1,1,8,1,0),
 (124,'Bed Inspector','bed_inspector.png','',0,0,26,26,0,0,0,0,1,1,15,1,0),
 (125,'BLAZER','blazer.png','Become a [title=27]BLAZER[/title].',100,0,26,27,0,0,0,0,1,1,13,1,0),
 (126,'Dark Knight','dark_knight.gif','Become a [title=28]DARK KNIGHT[/title].',125,1000,26,28,0,0,0,0,1,1,3,1,0),
@@ -11655,13 +12231,13 @@ INSERT INTO `smf_stshop_items` VALUES
 (131,'Ex-Horse','exhorse.png','',0,0,26,33,0,0,0,0,1,1,16,1,0),
 (132,'Forecaster (°C)','forecaster.gif','',0,0,26,34,0,0,0,0,1,1,15,1,0),
 (133,'Forecaster (°F)','forecaster.gif','',0,0,26,35,0,0,0,0,1,1,15,1,0),
-(134,'Frostmancer','frostmancer.gif','Become a [title=36]FROSTMANCER[/title].',125,0,26,36,0,0,0,0,1,1,14,1,0),
+(134,'Frostmancer','frostmancer.gif','Become a [title=36]FROSTMANCER[/title].',125,1000,26,36,0,0,0,0,1,1,14,1,0),
 (135,'Glooby :(','glooby.png','',0,0,26,37,0,0,0,0,1,1,11,1,0),
 (136,'Hopes & Dreams','hopesanddreams.gif','Hold onto your [title=38]HOPES &amp; DREAMS[/title].',150,1000,26,38,0,0,0,0,1,1,3,1,0),
 (137,'Horse','horse.png','',0,0,26,39,0,0,0,0,1,1,16,1,0),
 (138,'Human','human.png','Become a [title=40]HUMAN[/title].',75,1000,26,40,0,0,0,0,1,1,3,1,0),
 (139,'ICE BLAZER','ice_blazer.gif','Become an [title=41]ICE BLAZER[/title].',125,0,26,41,0,0,0,0,1,1,13,1,0),
-(140,'Ice Trancer','icetrancer.gif','Become an [title=42]ICE TRANCER[/title].',175,0,26,42,0,0,0,0,1,1,14,1,0),
+(140,'Ice Trancer','icetrancer.gif','Become an [title=42]ICE TRANCER[/title].',175,1000,26,42,0,0,0,0,1,1,14,1,0),
 (141,'JOKER','joker.gif','',0,0,26,43,0,0,0,0,1,1,16,1,0),
 (142,'Lightner','lightner.gif','Become a [title=44]LIGHTNER[/title].',125,1000,26,44,0,0,0,0,1,1,3,1,0),
 (143,'Lucky!','LUCKY.gif','You got [title=45]LUCKY![/title]',0,0,26,45,0,0,0,0,1,1,5,1,0),
@@ -11669,7 +12245,7 @@ INSERT INTO `smf_stshop_items` VALUES
 (145,'Milk Looker','milk_looker.png','Become a [title=47]MILK LOOKER[/title].',75,1000,26,47,0,0,0,0,1,1,3,1,0),
 (146,'Moss Finder','moss_finder.gif','Become a [title=48]MOSS FINDER[/title].',125,1000,26,48,0,0,0,0,1,1,3,1,0),
 (148,'Roommate','roommate.png','Become a [title=50]ROOMMATE[/title].',999,1000,26,50,0,0,0,0,1,1,3,1,0),
-(149,'Snowcaster','snowcaster.png','Become a [title=51]SNOWCASTER[/title].',100,0,26,51,0,0,0,0,1,1,14,1,0),
+(149,'Snowcaster','snowcaster.png','Become a [title=51]SNOWCASTER[/title].',100,1000,26,51,0,0,0,0,1,1,14,1,0),
 (150,'YOUR TAKING TOO LONG','TOOLONG.gif','Take [title=52]TOO LONG[/title].',200,0,26,52,0,0,0,0,1,1,13,1,0),
 (151,'Lonely Prince','lonelyprince.png','Become a [title=53]LONELY PRINCE[/title].',75,1000,26,53,0,0,0,0,1,1,3,1,0),
 (152,'Mean Girl','meangirl.png','Become a [title=54]MEAN GIRL[/title].',75,1000,26,54,0,0,0,0,1,1,3,1,0),
@@ -11714,13 +12290,13 @@ INSERT INTO `smf_stshop_items` VALUES
 (191,'[UNCOMMON] MYSTERY CAPSULE','gachaBlue.png','Receive UNCOMMON or RARE!',150,1000,27,0,0,0,0,0,1,1,5,1,0),
 (193,'Site Contributor','swatchling_contributor.png','Contributed to site graphics, theme, or code.',8388607,0,24,0,0,0,0,0,1,1,11,1,1),
 (194,'999x Pipis','999.gif','Congrats! You have bought 999 Pipis or Ms. Pipis badges.',1,0,24,0,0,0,0,0,1,1,11,1,0),
-(195,'Angel Doll','angeldoll.png','It&#39;s an angel doll.',1,0,24,0,0,0,0,0,1,1,14,1,0),
+(195,'Angel Doll','angeldoll.png','It&#39;s an angel doll.',75,1000,24,0,0,0,0,0,1,1,14,1,0),
 (196,'Heart Pillow','heart.png','Red HEART-SHAPED object.',1,0,24,0,0,0,0,0,1,1,15,1,0),
 (197,'Itsy Bitsy Spider','itsybitsyspider.gif','A cute PET for spiders.',150,0,24,0,0,0,0,0,1,1,13,1,0),
 (198,'Pumpkin Dancer','pumpkin_dancer.gif','Happy Halloween!',150,0,24,0,0,0,0,0,1,1,13,1,0),
 (199,'Seam Plush','seam_plush.png','PLUSH for display.',75,0,24,0,0,0,0,0,1,1,13,1,0),
-(200,'Dancing Santa','minisanta.gif','Ho ho ho!',1,0,24,0,0,0,0,0,1,1,14,1,0),
-(201,'Dancing Santa (Deluxe)','dancingsanta.gif','HO HO HO!',1,0,24,0,0,0,0,0,1,1,14,1,0),
+(200,'Dancing Santa','minisanta.gif','Ho ho ho!',100,1000,24,0,0,0,0,0,1,1,14,1,0),
+(201,'Dancing Santa (Deluxe)','dancingsanta.gif','HO HO HO!',125,1000,24,0,0,0,0,0,1,1,14,1,0),
 (202,'Flowey Fan','flowey.png','Happy April Fools!',1,0,24,0,0,0,0,0,1,1,16,1,0),
 (203,'Egg','whategg.png','Not too important, not too unimportant.',1,0,24,0,0,0,0,0,1,1,11,1,0),
 (204,'Financial contributor','cherub.gif','Thank you for your financial contribution! Here&#39;s a little Spamton angel as a gift.',1,0,24,0,0,0,0,0,1,1,11,1,1),
@@ -11738,9 +12314,31 @@ INSERT INTO `smf_stshop_items` VALUES
 (216,'Burger Discovery','glamburger.png','#1 Burger Discoverer!',0,0,24,0,0,0,0,0,1,1,11,1,0),
 (217,'Princess','princess.gif','Become a [title=61]PRINCESS[/title].',125,1000,26,61,0,0,0,0,1,1,3,1,0),
 (218,'His Best Friend','his_best_friend.gif','Stay [title=62]friends[/title] for 999 years.',125,1000,26,62,0,0,0,0,1,1,3,1,0),
-(219,'Their Best Friend','their_best_friend.gif','Stay [title=63]friends[/title] for 999 more years.',125,1000,26,63,0,0,0,0,1,1,3,1,0);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+(219,'Their Best Friend','their_best_friend.gif','Stay [title=63]friends[/title] for 999 more years.',125,1000,26,63,0,0,0,0,1,1,3,1,0),
+(220,'Mystery Gift','present.png','Open for a RANDOM SHOP ITEM!',175,1000,27,0,0,0,0,0,1,1,14,1,0),
+(221,'BOSS_FLOWER','BOSS_FLOWER.gif','CAPRICIOUS CORSAGE.',0,0,24,0,0,0,0,0,1,1,7,1,0),
+(222,'ENEMY_FLOWER_G','ENEMY_FLOWER_G.gif','KIND CARNATION.',0,0,24,0,0,0,0,0,1,1,8,1,0),
+(223,'ENEMY_FLOWER_Y','ENEMY_FLOWER_Y.gif','CRIMINELL SUNFLOWER.',0,0,24,0,0,0,0,0,1,1,8,1,0),
+(224,'ENEMY_FLOWER_B','ENEMY_FLOWER_B.gif','SUPPORTIVE CORNFLOWER.',0,0,24,0,0,0,0,0,1,1,8,1,0),
+(225,'ENEMY_FIGURE','ENEMY_FIGURE.gif','PRETTIEST FLOWER.',0,0,24,0,0,0,0,0,1,1,7,1,0),
+(226,'ENEMY_GHOST','ENEMY_GHOST.gif','IRRITABLE GHOST.',0,0,24,0,0,0,0,0,1,1,7,1,0),
+(227,'ENEMY_FLOWERCARD','ENEMY_FLOWERCARD.png','BLOSSOMING FLORA.',0,0,24,0,0,0,0,0,1,1,6,1,0),
+(228,'ENEMY_SHEARS','ENEMY_SHEARS.png','SCISSOR DANCER.',0,0,24,0,0,0,0,0,1,1,6,1,0),
+(229,'ENEMY_WOODCARVING','ENEMY_WOODCARVING.png','FLUFFY TRICKSTER.',0,0,24,0,0,0,0,0,1,1,6,1,0),
+(230,'ENEMY_WOODCARVING_S','ENEMY_WOODCARVING_S.png','TINY TRICKSTER.',0,0,24,0,0,0,0,0,1,1,6,1,0),
+(231,'ENEMY_BEETLE','ENEMY_BEETLE.png','NERDY NINJA.',0,0,24,0,0,0,0,0,1,1,6,1,0),
+(232,'ENEMY_SCARECROW','ENEMY_SCARECROW.png','IMMOBILE FARMER.',0,0,24,0,0,0,0,0,1,1,6,1,0),
+(233,'ENEMY_PINECONE','ENEMY_PINECONE.png','CONICAL CROW.',0,0,24,0,0,0,0,0,1,1,6,1,0),
+(234,'ENEMY_LEAF','ENEMY_LEAF.png','CAREFREE LEAF.',0,0,24,0,0,0,0,0,1,1,6,1,0),
+(235,'ENEMY_PINNEDLEAF','ENEMY_PINNEDLEAF.png','PINNED DOWN.',0,0,24,0,0,0,0,0,1,1,6,1,0),
+(236,'ENEMY_FLOWERPOT','ENEMY_FLOWERPOT.png','TERRACOTTA GUARDIAN.',0,0,24,0,0,0,0,0,1,1,6,1,0),
+(237,'NPC_ZEN','NPC_ZEN.png','ZEN LOOKER.',0,0,24,0,0,0,0,0,1,1,9,1,0),
+(238,'ENEMY_ROYALWATER','ENEMY_ROYALWATER.png','REVERED PRINCESS.',0,0,24,0,0,0,0,0,1,1,7,1,0),
+(239,'Angel','angel_title.gif','Become an [title=64]ANGEL[/title].',125,1000,26,64,0,0,0,0,1,1,14,1,0),
+(240,'Frozen','frozen_title.png','Become [title=65]FROZEN[/title].',75,0,26,65,0,0,0,0,1,1,11,1,0),
+(241,'Ice Cube','iceblock.png','Makes you a little [b][color=blue]colder[/color][/b].',75,0,24,0,0,0,0,0,1,1,11,1,0);
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_stshop_log_bank` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `userid` mediumint(8) unsigned NOT NULL,
@@ -11751,9 +12349,9 @@ CREATE TABLE `smf_stshop_log_bank` (
   `date` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`,`userid`,`type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_stshop_log_buy` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `itemid` int(10) unsigned NOT NULL,
@@ -11766,18 +12364,18 @@ CREATE TABLE `smf_stshop_log_buy` (
   PRIMARY KEY (`id`,`userid`,`itemid`),
   KEY `date_sellerid_invid` (`date`,`sellerid`,`invid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_stshop_log_content` (
   `id_msg` int(10) unsigned NOT NULL,
   `id_member` mediumint(8) unsigned NOT NULL,
   `content` varchar(25) NOT NULL,
   PRIMARY KEY (`id_msg`,`id_member`,`content`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_stshop_log_games` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `userid` mediumint(8) unsigned NOT NULL,
@@ -11787,9 +12385,9 @@ CREATE TABLE `smf_stshop_log_games` (
   PRIMARY KEY (`id`,`userid`),
   KEY `date` (`date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_stshop_log_gift` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `userid` mediumint(8) unsigned NOT NULL,
@@ -11803,9 +12401,9 @@ CREATE TABLE `smf_stshop_log_gift` (
   PRIMARY KEY (`id`,`userid`,`receiver`),
   KEY `date_itemid_is_admin` (`date`,`itemid`,`is_admin`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_stshop_modules` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(50) NOT NULL,
@@ -11821,7 +12419,7 @@ CREATE TABLE `smf_stshop_modules` (
   PRIMARY KEY (`id`),
   KEY `can_use_item_require_input` (`can_use_item`,`require_input`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_stshop_modules` VALUES
 (1,'Increase Post Count','Increase the post count by \'x\'',50,'Daniel15','dansoft@dansoftaustralia.net',0,1,1,'https://github.com/Daniel15','IncreasePostCount'),
 (2,'Change Display Name','Change your display name',50,'Daniel15','dansoft@dansoftaustralia.net',1,1,1,'https://github.com/Daniel15','ChangeDisplayName'),
@@ -11840,8 +12438,8 @@ INSERT INTO `smf_stshop_modules` VALUES
 (25,'Badge Remover','Removes any number of duplicate badges and refunds them',1,'candycanearter','candy@candyether.space',1,1,0,'candyether.space','DUMBBadgeRM'),
 (26,'Grant Title','Grants a specified title',100,'candycanearter','candy@candyether.space',0,1,1,'candyether.space','DUMBUserGroup'),
 (27,'DUMB Gambling','lets go gambling!!!',50,'candycanearter','candy@candyether.space',0,1,1,'candyether.space','DUMBGambling');
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_subscriptions` (
   `id_subscribe` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(60) NOT NULL DEFAULT '',
@@ -11858,9 +12456,9 @@ CREATE TABLE `smf_subscriptions` (
   PRIMARY KEY (`id_subscribe`),
   KEY `idx_active` (`active`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_themes` (
   `id_member` mediumint(9) NOT NULL DEFAULT 0,
   `id_theme` tinyint(3) unsigned NOT NULL DEFAULT 1,
@@ -11869,7 +12467,7 @@ CREATE TABLE `smf_themes` (
   PRIMARY KEY (`id_theme`,`id_member`,`variable`(30)),
   KEY `idx_id_member` (`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_themes` VALUES
 (-1,1,'display_quick_mod','0'),
 (-1,1,'drafts_autosave_enabled','1'),
@@ -11950,8 +12548,8 @@ INSERT INTO `smf_themes` VALUES
 (0,2,'theme_templates','index'),
 (0,2,'theme_url','/Themes/DUMBDefault'),
 (0,2,'version','1.0');
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_topics` (
   `id_topic` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `is_sticky` tinyint(4) NOT NULL DEFAULT 0,
@@ -11981,9 +12579,9 @@ CREATE TABLE `smf_topics` (
   KEY `idx_last_message_sticky` (`id_board`,`is_sticky`,`id_last_msg`),
   KEY `idx_board_news` (`id_board`,`id_first_msg`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_user_alerts` (
   `id_alert` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `alert_time` int(10) unsigned NOT NULL DEFAULT 0,
@@ -12001,16 +12599,16 @@ CREATE TABLE `smf_user_alerts` (
   KEY `idx_member_type_content_time` (`id_member`,`content_type`,`content_id`,`alert_time`),
   KEY `idx_unread_alerts` (`id_member`,`is_read`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_user_alerts_prefs` (
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `alert_pref` varchar(32) NOT NULL DEFAULT '',
   `alert_value` tinyint(4) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_member`,`alert_pref`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 INSERT INTO `smf_user_alerts_prefs` VALUES
 (0,'alert_timeout',10),
 (0,'announcements',0),
@@ -12050,8 +12648,8 @@ INSERT INTO `smf_user_alerts_prefs` VALUES
 (0,'unapproved_post',3),
 (0,'unapproved_reply',3),
 (0,'warn_any',0);
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_user_drafts` (
   `id_draft` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_topic` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -12070,9 +12668,9 @@ CREATE TABLE `smf_user_drafts` (
   PRIMARY KEY (`id_draft`),
   UNIQUE KEY `idx_id_member` (`id_member`,`id_draft`,`type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET character_set_client = @saved_cs_client;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `smf_user_likes` (
   `id_member` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `content_type` char(6) NOT NULL DEFAULT '',
@@ -12082,4 +12680,4 @@ CREATE TABLE `smf_user_likes` (
   KEY `content` (`content_id`,`content_type`),
   KEY `liker` (`id_member`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;

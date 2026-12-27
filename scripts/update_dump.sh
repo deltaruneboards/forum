@@ -244,7 +244,7 @@ UPDATE smf_scheduled_tasks SET next_time = 0;
 UPDATE smf_settings SET value = '{\"1\":\"/srv/dumb/attachments\"}' WHERE variable = 'attachmentUploadDir';
 UPDATE smf_settings SET value = '/srv/dumb/avatars' WHERE variable = 'avatar_directory';
 UPDATE smf_settings SET value = '/srv/dumb/custom_avatar' WHERE variable = 'custom_avatar_dir';
-UPDATE smf_settings SET value = '/srv/dumb/exports' WHERE variable = 'export_dir';
+UPDATE smf_settings SET value = '/tmp/dumb_exports' WHERE variable = 'export_dir';
 UPDATE smf_settings SET value = '/srv/dumb/Smileys' WHERE variable = 'smileys_dir';
 UPDATE smf_settings SET value = '' WHERE variable = 'censor_proper' OR variable = 'censor_vulgar';
 UPDATE smf_settings SET value = '0' WHERE
