@@ -251,6 +251,7 @@ $tasksdir = __DIR__ . '/Sources/tasks';
 $cachedir_sqlite = __DIR__ . '/cache';
 
 $cron_key = '';
+$minify_dir = $_ENV['FORUM_MINIFY_DIR'] ?? '';
 
 # Make sure the paths are correct... at least try to fix them.
 if (!is_dir(realpath($boarddir)) && file_exists(dirname(__FILE__) . '/agreement.txt'))

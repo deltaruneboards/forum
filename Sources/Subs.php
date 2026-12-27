@@ -5030,7 +5030,7 @@ function template_css()
  */
 function custMinify($data, $type)
 {
-	global $settings, $txt;
+	global $settings, $txt, $minify_dir;
 
 	$types = array('css', 'js');
 	$type = !empty($type) && in_array($type, $types) ? $type : false;
@@ -5067,13 +5067,24 @@ function custMinify($data, $type)
 
 	// Did we already do this?
 	$minified_file = $settings['theme_dir'] . '/' . ($type == 'css' ? 'css' : 'scripts') . '/minified_' . $hash . '.' . $type;
+	$minified_url = $settings['theme_url'] . '/' . ($type == 'css' ? 'css' : 'scripts') . '/' . basename($minified_file);
+	if (!empty($minify_dir))
+	{
+		if (!file_exists($minify_dir))
+		{
+			// Ignoring error because fopen will fail below if this fails.
+			mkdir($minify_dir, recursive: true);
+		}
+		$minified_file = "$minify_dir/minified_$hash.$type";
+		$minified_url = "/minify/minified_$hash.$type";
+	}
 	$already_exists = file_exists($minified_file);
 
 	// Already done?
 	if ($already_exists)
 	{
 		return array('smf_minified' => array(
-			'fileUrl' => $settings['theme_url'] . '/' . ($type == 'css' ? 'css' : 'scripts') . '/' . basename($minified_file),
+			'fileUrl' => $minified_url,
 			'filePath' => $minified_file,
 			'fileName' => basename($minified_file),
 			'options' => array('async' => !empty($async), 'defer' => !empty($defer)),
@@ -5126,7 +5137,7 @@ function custMinify($data, $type)
 	}
 
 	return array('smf_minified' => array(
-		'fileUrl' => $settings['theme_url'] . '/' . ($type == 'css' ? 'css' : 'scripts') . '/' . basename($minified_file),
+		'fileUrl' => $minified_url,
 		'filePath' => $minified_file,
 		'fileName' => basename($minified_file),
 		'options' => array('async' => $async, 'defer' => $defer),
