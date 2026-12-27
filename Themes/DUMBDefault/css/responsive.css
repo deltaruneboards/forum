@@ -1,8 +1,5 @@
 /* Some very big stuff? Dunno... */
 @media (min-width: 856px) and (max-width: 1024px) {
-	.lastpost {
-		margin: 3px 0 0 5px;
-	}
 	#alerts .alert_time {
 		display: none;
 	}
@@ -327,6 +324,9 @@
 	.info_block div .icons {
 		grid-column: 2;
 		grid-row: 1 / span 2;
+	}
+	.icons > .profile_sm {
+		display:block;
 	}
 	.info_block div small {
 		grid-column: 1;

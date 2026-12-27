@@ -402,6 +402,9 @@ div.topic_info_grid {
 	text-align: right;
 	grid-area: icons;
 }
+.icons > .profile_sm {
+	display:none;
+}
 
 .info_block div small {
 	font-style: normal;
@@ -3179,7 +3182,7 @@ h3 .collapse {
 .board_icon, .info, .board_stats, .lastpost {
 	display: inline-block;
 	align-self: center;
-	justify-self: stretch;
+	word-wrap:anywhere;
 }
 .main_container {
 	background-color: var(--ter-bg-color);
@@ -4441,7 +4444,6 @@ img.theme_thumbnail {
 	max-width: 152px;
 	overflow-y: auto;
 }
-
 .dumb_badge img, .dumb_badge canvas {
 	align-self: center;
 	flex: 0 0 auto;
@@ -4454,19 +4456,16 @@ li.avatar > a, .avatar_holder {
 	position: relative;
 	text-align: center;
 }
-
 .post_wrapper:has(li.avatar > a > .birthday) > .poster > h4 {
 	position: relative;
 	z-index: 1;
 }
-
 li.avatar > a > .birthday, .avatar_holder > .birthday {
 	position: absolute;
 	right: 0;
 	top: -30px;
 	transform: rotate(45deg);
 }
-
 .avatar_holder > .birthday {
 	left: 0;
 	transform: rotate(-45deg);

@@ -208,6 +208,7 @@ function template_main()
 			if ($topic['is_poll'])
 				echo '
 								<span class="main_icons poll"></span>';
+			echo $topic['is_posted_in'] ? '<div class="main_icons profile_sm"></div>' : '';
 
 			echo '
 							</div>';
