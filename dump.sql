@@ -11460,7 +11460,7 @@ INSERT INTO `smf_settings` VALUES
 ('cookieTime','3153600'),
 ('coppaAge','16'),
 ('countChildPosts','1'),
-('cron_is_real_cron','0'),
+('cron_is_real_cron','1'),
 ('currentAttachmentUploadDir','1'),
 ('custom_avatar_dir','/var/dumb/avatars'),
 ('custom_avatar_url','/custom_avatar'),

@@ -27,6 +27,25 @@ services:
       - db-socket:/var/run/mariadb/:rw
     restart: always
 
+  cron:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.php
+    user: "0:0"
+    entrypoint: ["crond"]
+    command: ["-f"]
+    init: true
+    environment:
+      FORUM_DATABASE_USER: root
+      FORUM_MINIFY_DIR: /var/cache/dumb_minify
+    volumes:
+      - ./:/srv/dumb/:ro
+      - ./custom_avatar/:/var/dumb/avatars/:rw
+      - minify-dir:/var/cache/dumb_minify/:rw
+      - php-socket:/run/php/:rw
+      - db-socket:/var/run/mariadb/:rw
+    restart: always
+
   mariadb:
     image: mariadb:11-ubi
     user: "0:0"

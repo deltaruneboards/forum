@@ -28,6 +28,9 @@ COPY docker/fpm-pool-regular.ini /usr/local/etc/php-fpm.d/zz-pool-regular.conf
 COPY docker/fpm-pool-slow.ini /usr/local/etc/php-fpm.d/zz-pool-slow.conf
 RUN sed -i "s|^;error_log = .*|error_log = /proc/self/fd/2|" /usr/local/etc/php-fpm.conf
 
+COPY docker/crontab /etc/crontabs/www-data
+RUN chmod 0600 /etc/crontabs/www-data
+
 COPY docker/php-fpm-entrypoint.sh /usr/local/bin/php-fpm-entrypoint
 RUN chmod +x /usr/local/bin/php-fpm-entrypoint
 ENTRYPOINT ["/usr/local/bin/php-fpm-entrypoint"]
