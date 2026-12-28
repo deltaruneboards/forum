@@ -35,6 +35,7 @@ $editortxt['insert_table'] = 'Insert a table';
 $editortxt['insert_horizontal_rule'] = 'Insert a horizontal rule';
 $editortxt['code'] = 'Code';
 $editortxt['insert_quote'] = 'Insert a Quote';
+$editortxt['alt'] = 'Alt Text:';
 $editortxt['width'] = 'Width (optional):';
 $editortxt['height'] = 'Height (optional):';
 $editortxt['insert_image'] = 'Insert an image';

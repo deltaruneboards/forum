@@ -369,9 +369,12 @@ sceditor.command.set(
 				editor,
 				caller,
 				'',
-				function (url, width, height)
+				function (url, alt, width, height)
 				{
 					var attrs = ['src="' + sceditor.escapeEntities(url) + '"'];
+
+					if (alt)
+						attrs.push('alt="' + sceditor.escapeEntities(alt, true) + '"');
 
 					if (width)
 						attrs.push('width="' + sceditor.escapeEntities(width, true) + '"');
@@ -605,12 +608,12 @@ sceditor.formats.bbcode.set(
 				return content;
 
 			// only add width and height if one is specified
+			if (element.attr('alt'))
+				attribs += " alt=" + element.attr('alt');
 			if (element.attr('width') || style('width'))
 				attribs += " width=" + element.attr('width');
 			if (element.attr('height') || style('height'))
 				attribs += " height=" + element.attr('height');
-			if (element.attr('alt'))
-				attribs += " alt=" + element.attr('alt');
 
 			// Is this an attachment?
 			if (element.attr('data-attachment'))
@@ -631,12 +634,12 @@ sceditor.formats.bbcode.set(
 				attribs = '';
 
 			// handle [img width=340 height=240]url[/img]
+			if (typeof attrs.alt !== "undefined")
+				attribs += ' alt="' + attrs.alt + '"';
 			if (typeof attrs.width !== "undefined")
 				attribs += ' width="' + attrs.width + '"';
 			if (typeof attrs.height !== "undefined")
 				attribs += ' height="' + attrs.height + '"';
-			if (typeof attrs.alt !== "undefined")
-				attribs += ' alt="' + attrs.alt + '"';
 			if (typeof attrs.title !== "undefined")
 				attribs += ' title="' + attrs.title + '"';
 
@@ -667,12 +670,12 @@ sceditor.formats.bbcode.set(
 				index;
 
 			attribs += " id=" + element.attr('data-attachment');
+			if (element.attr('alt'))
+				attribs += " alt=" + element.attr('alt');
 			if (element.attr('width') || style('width'))
 				attribs += " width=" + element.attr('width');
 			if (element.attr('height') || style('height'))
 				attribs += " height=" + element.attr('height');
-			if (element.attr('alt'))
-				attribs += " alt=" + element.attr('alt');
 
 			if (typeof current_attachments !== "undefined")
 				for (index = 0; index < current_attachments.length; ++index) {
@@ -715,12 +718,12 @@ sceditor.formats.bbcode.set(
 			if (!$.isNumeric(id) || Math.floor(id) != +id || +id <= 0) {
 
 				attribs += ' id=' + id;
+				if (typeof attrs.alt !== "undefined")
+					attribs += ' alt=' + attrs.alt;
 				if (typeof attrs.width !== "undefined")
 					attribs += ' width=' + attrs.width;
 				if (typeof attrs.height !== "undefined")
 					attribs += ' height=' + attrs.height;
-				if (typeof attrs.alt !== "undefined")
-					attribs += ' alt=' + attrs.alt;
 
 				return '[attach' + attribs + ']' + content + '[/attach]';
 			}
@@ -732,6 +735,8 @@ sceditor.formats.bbcode.set(
 			// Is this an image?
 			if ((typeof attach_type !== "undefined" && attach_type.indexOf("image") === 0)) {
 				attribs += ' title="' + content + '"';
+				if (typeof attrs.alt !== "undefined")
+					attribs += ' alt="' + attrs.alt + '"';
 				if (typeof attrs.width !== "undefined")
 					attribs += ' width="' + attrs.width + '"';
 				if (typeof attrs.height !== "undefined")

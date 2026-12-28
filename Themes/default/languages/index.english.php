@@ -104,7 +104,7 @@ $txt['choose_pass'] = 'Choose Password';
 $txt['verify_pass'] = 'Verify Password';
 $txt['notify_announcements'] = 'Allow the administrators to send me important news by email';
 
-$txt['position'] = 'Position';
+$txt['position'] = 'Group';
 
 // argument(s): username
 $txt['view_profile_of_username'] = 'View the profile of %1$s';
