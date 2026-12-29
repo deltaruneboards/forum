@@ -28,7 +28,50 @@ function registerAutoloader() {
 	});
 }
 
+function dumbActions(&$actionArray) {
+	$actionArray['dumbdeploy'] = ['DUMB.php', 'dumbDeploy'];
+}
+
+function dumbDeploy() {
+	global $deploy_secret, $deploy_ref, $deploy_file;
+	if (empty($deploy_secret) || empty($deploy_ref) || empty($deploy_file)) {
+		send_http_status(501);
+		exit('Deployment not supported');
+	}
+	if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+		send_http_status(405);
+		exit('Method not allowed');
+	}
+	$header = $_SERVER['HTTP_X_HUB_SIGNATURE_256'] ?? '';
+	if (!str_starts_with($header, 'sha256=')) {
+		send_http_status(400);
+		exit('Missing header');
+	}
+	$body = file_get_contents('php://input');
+	$signature = hash_hmac('sha256', $body, $deploy_secret);
+	if (!hash_equals("sha256=$signature", $header)) {
+		send_http_status(400);
+		exit('Wrong header');
+	}
+	if (($_SERVER['HTTP_X_GITHUB_EVENT'] ?? '') !== 'push') {
+		send_http_status(204);
+		exit();
+	}
+	$parsedBody = json_decode($body, true);
+	if ($deploy_ref !== $parsedBody['ref']) {
+		send_http_status(204);
+		exit();
+	}
+	if (!touch($deploy_file)) {
+		send_http_status(500);
+		exit('Failed to create file');
+	}
+	send_http_status(204);
+	exit();
+}
+
 function dumbHooks() {
+	add_integration_function('integrate_actions', 'dumbActions', false);
 }
 
 const TAG_ALIASES = [

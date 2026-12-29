@@ -1,5 +1,9 @@
 <?php
 
+$deploy_secret = $_ENV['FORUM_DEPLOY_SECRET'] ?? '';
+$deploy_ref = $_ENV['FORUM_DEPLOY_REF'] ?? 'refs/heads/main';
+$deploy_file = $_ENV['FORUM_DEPLOY_FILE'] ?? '/tmp/dumbdeploy';
+
 require_once(dirname(__FILE__) . '/Settings_private.php');
 
 /**

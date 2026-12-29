@@ -97,8 +97,8 @@ loadDatabase();
 
 // Load the settings from the settings table, and perform operations like optimizing.
 $context = array();
-dumbHooks();
 reloadSettings();
+dumbHooks();
 registerAutoloader();
 
 // Clean the request variables, add slashes, etc.
