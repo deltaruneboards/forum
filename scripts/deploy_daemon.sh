@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 cd /home/public
 source /home/protected/deploy_secrets.sh
 
