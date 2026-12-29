@@ -112,6 +112,8 @@ a.tag-suggestive:visited,
 a.tag-flashing,
 a.tag-flashing:visited,
 a.tag-spoilers,
+a.tag-spoilers:visited,
+a.tag-unreality,
 a.tag-spoilers:visited {
 	background: #ddd;
 	color: firebrick;
