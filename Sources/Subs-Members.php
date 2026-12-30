@@ -1453,6 +1453,43 @@ function BuddyListToggle()
 }
 
 /**
+ * This simple function adds/removes the passed user from the current users ignore list.
+ * Requires profile_identity_own permission.
+ * Called by ?action=ignore;u=x;session_id=y.
+ * Redirects to ?action=profile;area=lists;sa=ignore;u=x
+ */
+function IgnoreListToggle()
+{
+	global $user_info;
+
+	checkSession('get');
+
+	isAllowedTo('profile_extra_own');
+	is_not_guest();
+
+	$userReceiver = (int) !empty($_REQUEST['u']) ? $_REQUEST['u'] : 0;
+
+	if (empty($userReceiver))
+		fatal_lang_error('no_access', false);
+
+	// Remove if it's already there...
+	if (in_array($userReceiver, $user_info['ignoreusers']))
+		$user_info['ignoreusers'] = array_diff($user_info['ignoreusers'], array($userReceiver));
+
+	// ...or add if it's not and if it's not you.
+	elseif ($user_info['id'] != $userReceiver)
+	{
+		$user_info['ignoreusers'][] = $userReceiver;
+	}
+
+	// Update the settings.
+	updateMemberData($user_info['id'], array('pm_ignore_list' => implode(',', $user_info['ignoreusers'])));
+
+	// Redirect
+	redirectexit('action=profile;area=lists;sa=ignore;u=' . $user_info['id']);
+}
+
+/**
  * Callback for createList().
  *
  * @param int $start Which item to start with (for pagination purposes)

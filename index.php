@@ -305,6 +305,7 @@ function smf_main()
 		'announce' => array('Post.php', 'AnnounceTopic'),
 		'attachapprove' => array('ManageAttachments.php', 'ApproveAttach'),
 		'buddy' => array('Subs-Members.php', 'BuddyListToggle'),
+		'ignore' => array('Subs-Members.php', 'IgnoreListToggle'),
 		'calendar' => array('Calendar.php', 'CalendarMain'),
 		'clock' => array('Calendar.php', 'clock'),
 		'coppa' => array('Register.php', 'CoppaForm'),

@@ -254,7 +254,7 @@ function template_summary()
 	// Don't show an icon if they haven't specified a website.
 	if ($context['member']['website']['url'] !== '' && !isset($context['disabled_fields']['website']))
 		echo '<a href="', $context['member']['website']['url'], '" title="' . $context['member']['website']['title'] . '" target="_blank" rel="noopener"><img src="/assets/ui/website.png" alt="'.$context['member']['website']['title'].'"></a>';
-	
+
 	// Can they add this member as a buddy?
 	if (!empty($context['can_have_buddy']) && !$context['user']['is_owner'])
 		echo '<a href="', $scripturl, '?action=buddy;u=', $context['id_member'], ';', $context['session_var'], '=', $context['session_id'], '"><img src="/assets/ui/'.($context['member']['is_buddy'] ? 'remove' : 'add').'buddy.png" alt="', $txt['buddy_' . ($context['member']['is_buddy'] ? 'remove' : 'add')], '"></a>';
@@ -271,6 +271,8 @@ function template_summary()
 		<a href="', $scripturl, '?action=profile;area=statistics;u=', $context['id_member'], '" class="infolinks"><img src="/assets/ui/stats.png" alt="', $txt['statPanel'], '"></a>
 		<a href="', $scripturl, '?action=shop;sa=inventory;u=', $context['id_member'], '" class="infolinks"><img src="/assets/ui/inventory.png" alt="'.$txt['Shop_main_inventory'].'"></a>';
 	
+	if(!empty($context['can_have_buddy']) && !empty(!$context['user']['is_owner']))
+		echo '<a href="', $scripturl, '?action=ignore;u=', $context['id_member'], ';', $context['session_var'], '=', $context['session_id'], '"><img src="/assets/ui/'.($context['member']['is_ignored'] ? 'remove' : 'add').'ignore.png" alt="', $txt['ignore_' . ($context['member']['is_ignored'] ? 'remove' : 'add')], '"></a>';
 	
 	echo '</div>
 	<div id="detailedinfo">
