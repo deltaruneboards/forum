@@ -1265,6 +1265,7 @@ section#banner_effects {
 	width:100%;
 	height:100%;
 	position:absolute;
+	background: url("/assets/special/fireworks.gif");
 }
 
 /* Even guests need to be aligned */

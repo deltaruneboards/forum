@@ -87,6 +87,8 @@ class DUMBUsergroup extends Module
             return;                             // zero ugroup means there will never be any conflict or special info needed!
         if ($curgroup == 1 || $curgroup == 2)   // specil message for admins/mods specifically
             fatal_error(Shop::getText("dumbgroup_admin_use"), false);
+        if ($curgroup == 66)
+            fatal_error(Shop::getText("dumbgroup_planner_use"), false);
 
         $requestDUMBIE = $smcFunc['db_query']('', '
             SELECT image, name FROM {db_prefix}stshop_items
@@ -128,6 +130,8 @@ class DUMBUsergroup extends Module
         // not sure how exactly they got past the use screen error but sure...
         if ($curgroup == 1 || $curgroup == 2)
             fatal_error(Shop::getText("dumbgroup_admin_use"), false);
+        if ($curgroup == 66)
+            fatal_error(Shop::getText("dumbgroup_planner_use"), false);
 
         if ($curgroup > 0) {
             $requestDUMBIE = $smcFunc['db_query']('', '
