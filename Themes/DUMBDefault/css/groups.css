@@ -8,6 +8,7 @@
 	--forecaster-color: linear-gradient(90deg, rgba(242, 200, 90, 1) 13%, rgba(204, 254, 255, 1) 55%, rgba(148, 188, 241, 1) 87%);;
 	--snowcaster-color: #96f1ff;
 	--ex-horse-color: linear-gradient(180deg, rgb(227, 227, 227) 0%, rgb(250, 255, 211) 30%, rgb(171, 171, 171) 50%, rgb(81, 106, 49) 90%, rgb(37, 61, 30) 100%);
+	--theorist-color: linear-gradient(180deg, rgb(100, 188, 91) 0%, rgb(212, 255, 208) 10%, rgb(255, 255, 255) 37%, #64bc5b 90%, rgb(54, 114, 69) 100%);
 
 	--hover-color: white;
 }
@@ -22,6 +23,7 @@ body.color-scheme-light {
 	--forecaster-color: linear-gradient(90deg, rgb(218, 166, 31) 25%, rgb(31, 184, 187) 55%, rgb(116, 171, 245) 100%);
 	--snowcaster-color: #0293FD;
 	--ex-horse-color: linear-gradient(180deg, rgb(132, 132, 132) 0%, rgb(160, 164, 125) 30%, rgb(171, 171, 171) 50%, rgb(81, 106, 49) 90%, rgb(37, 61, 30) 100%);
+	--theorist-color: linear-gradient(180deg, rgb(8, 8, 1) 37%, rgb(100, 188, 91) 90%, rgb(54, 114, 69) 100%);
 
 	--hover-color: #D5390D;
 }
@@ -37,6 +39,7 @@ body.color-scheme-light {
 		--forecaster-color: linear-gradient(90deg, rgb(218, 166, 31) 25%, rgb(31, 184, 187) 55%, rgb(116, 171, 245) 100%);
 		--snowcaster-color: #0293FD;
 		--ex-horse-color: linear-gradient(180deg, rgb(132, 132, 132) 0%, rgb(160, 164, 125) 30%, rgb(171, 171, 171) 50%, rgb(81, 106, 49) 90%, rgb(37, 61, 30) 100%);
+		--theorist-color: linear-gradient(180deg, rgb(8, 8, 1) 37%, rgb(100, 188, 91) 90%, rgb(54, 114, 69) 100%);
 
 		--hover-color: #D5390D;
 	}
@@ -335,6 +338,15 @@ span.group-66, a.group-66, a.group-66:visited {
     text-shadow: 0 0 5px #ab0e86, 0 0 5px #ab0e86;
     -webkit-text-stroke: 3px #141135;
     paint-order: stroke fill;
+}
+
+/* Theorist */
+span.group-67, a.group-67, a.group-67:visited {
+	-webkit-background-clip:text;
+	-webkit-text-fill-color:transparent;
+	background-clip: text;
+	background-image: var(--theorist-color);
+	font-weight:700;
 }
 
 /* BLAZER, ICE BLAZER, SOUTH OF THE BORDER, The Youthful Days */
