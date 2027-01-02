@@ -484,8 +484,10 @@ function Login2()
 			// We'll give you another chance...
 			else
 			{
+				/* DUMB change: we don't need this actually
 				// Log an error so we know that it didn't go well in the error log.
 				log_error($txt['incorrect_password'] . ' - <span class="remove">' . $user_settings['member_name'] . '</span>', 'user');
+				*/
 
 				$context['login_errors'] = array($txt['incorrect_password']);
 				return;
