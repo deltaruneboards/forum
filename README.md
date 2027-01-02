@@ -1,70 +1,49 @@
 # DUMB forum files
 
-This repository hosts forum files for the DELTARUNE Unofficial Message Boards revival. All commits to this repository are automatically synchronized to the server hosting the forum.
+This repository hosts forum files for the DELTARUNE Unofficial Message Boards. All commits to this repository are automatically synchronized to the server hosting the forum.
 
 ## Installation
 
 If you want to contribute to this repository, you might want to set up a local instance of the DUMB to run on your computer. (If you're contributing exclusively JavaScript and CSS you may not need to do that! You can test your changes through browser extensions.)
 
-This guide is more suited towards Unix-based operating systems, so it'd be recommended to use WSL to follow these instructions on Windows.
-
-### Prerequisites
-
-Install these things before you continue:
-
-- [Git](https://git-scm.com/)
-- [Git LFS](https://git-lfs.github.com/)
-- [PHP](https://www.php.net/) with `mbstring`, `mysqli` and `zip` extensions
-- [MariaDB](https://mariadb.com/) (or MySQL)
-
-For Debian-based distributions, you can install the dependencies with:
-
-```
-sudo apt-get install -y git git-lfs mariadb-server php php-mbstring php-mysql php-zip
-```
+It is recommended to use WSL to run the forum on Windows.
 
 ### Clone the repository
 
-Clone this repository into `/srv/dumb` on your system. (If you'd like to clone it into a different directory, make sure to change references to `/srv/dumb` in `dump.sql`.)
+Install [Git](https://git-scm.com/) and [Git LFS](https://git-lfs.github.com/), then clone this repository:
 
-```
-git clone https://github.com/deltaruneboards/forum.git /srv/dumb
-cd /srv/dumb
+```sh
+git clone https://github.com/deltaruneboards/forum.git
+cd forum
 git lfs install
 git lfs pull
 ```
 
-### Configure the forum
+### Run the forum
 
-Copy `Settings_private.template.php` to `Settings_private.php`. The settings should work out of the box, aside from potential directory changes you might want to do.
+Install [Docker Engine](https://docs.docker.com/get-docker/engine/), then open the forum repository and run:
 
-### Set up the database
-
-In the MariaDB CLI (e.g. `sudo mariadb`) run:
-
-```sql
--- Creates the database and the user
-CREATE DATABASE IF NOT EXISTS deltaruneboards;
-CREATE USER IF NOT EXISTS 'dumb'@'localhost' IDENTIFIED BY 'aaaaaaaaaaaaaaaa';
-GRANT ALL PRIVILEGES ON deltaruneboards.* TO 'dumb'@'localhost';
-USE deltaruneboards;
--- Imports the database
-SOURCE dump.sql;
+```sh
+docker-compose up -d
 ```
 
-### Running the forum
+You can then view the forum at http://localhost:4000/. Log in using the account `admin` with password `aaaabbbb`. Your changes to the code are automatically visible. If you want to stop running the forum, run:
 
-You can use the PHP built-in webserver to serve the forum. Use port 4000:
-
-```
-php -S 127.0.0.1:4000
+```sh
+docker-compose down
 ```
 
-You can then view the forum at http://localhost:4000/. Log in using the account `admin` with password `aaaabbbb`.
+If you happen to change any files specifically in the `docker/` directory, you will need to rebuild the Docker images, and then restart the containers:
+
+```sh
+docker-compose down
+docker-compose build
+docker-compose up -d
+```
 
 ## Scripts
 
-This repository comes with some maintenance scripts in the `scripts` directory, meant to be run by administrators:
+This repository comes with some maintenance scripts you can run:
 
-- `backup.sh`: backs up the uploaded avatars and database
-- `update_dump.sh`: updates `dump.sql` with new values from production (make sure to check there are no secrets in there)
+- `./scripts/enter_db.sh`: enters the MariaDB console of the locally-running forum instance
+- `./scripts/update_dump.sh`: (to be run by administrators) updates `dump.sql` with new values from production (make sure to check there are no secrets in there)
