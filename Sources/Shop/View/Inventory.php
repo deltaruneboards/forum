@@ -588,7 +588,7 @@ class Inventory
 		$listOptions = [
 			'id' => 'who_list',
 			'items_per_page' => !empty($modSettings['Shop_items_perpage']) ? $modSettings['Shop_items_perpage'] : 15,
-			'base_href' => $scripturl.'?action=shop;sa=whohas;id='.$itemid,
+			'base_href' => $scripturl.'?action=shop;sa=owners;id='.$itemid,
 			'default_sort_col' => 'item_count',
 			'default_sort_dir' => 'DESC',
 			'get_items' => [
