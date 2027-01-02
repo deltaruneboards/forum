@@ -479,6 +479,7 @@ function display_db_error()
 	require_once($sourcedir . '/Logging.php');
 	set_fatal_error_headers();
 
+	/* DUMB change: log database errors to stderr
 	// For our purposes, we're gonna want this on if at all possible.
 	$cache_enable = '1';
 
@@ -493,9 +494,13 @@ function display_db_error()
 			logLastDatabaseError();
 
 		// Language files aren't loaded yet :(.
+		*/
 		$db_error = @$smcFunc['db_error']($db_connection);
+		/* DUMB change: log database errors to stderr
 		@mail($webmaster_email, $mbname . ': SMF Database Error!', 'There has been a problem with the database!' . ($db_error == '' ? '' : "\n" . $smcFunc['db_title'] . ' reported:' . "\n" . $db_error) . "\n\n" . 'This is a notice email to let you know that SMF could not connect to the database, contact your host if this continues.');
 	}
+	*/
+	error_log("Database connection error: $db_error");
 
 	// What to do?  Language files haven't and can't be loaded yet...
 	echo '<!DOCTYPE html>

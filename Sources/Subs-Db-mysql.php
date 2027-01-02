@@ -672,6 +672,9 @@ function smf_db_error($db_string, $connection = null)
 		}
 	}
 
+	// SMF change: log database errors to stderr
+	error_log('Database error (' . $query_errno . '): ' . $query_error . ' in ' . $file . ':' . $line . (!empty($modSettings['enableErrorQueryLogging']) ? "\n" . $db_string : ''));
+
 	// Nothing's defined yet... just die with it.
 	if (empty($context) || empty($txt))
 		die($query_error);
